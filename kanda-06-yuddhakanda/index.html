@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kāṇḍa 6: Yuddhakāṇḍa — Vālmīki Rāmāyaṇa</title>
+<style>:root{
+  --paper:#faf6ee; --ink:#2b241c; --muted:#6f6355;
+  --accent:#9a3b1e; --accent-soft:#f5e7d2; --card:#fffdf8;
+  --border:#e5d9c3; --gold:#a8791f;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:Georgia,'Times New Roman','Noto Serif Devanagari','Tiro Devanagari Sanskrit',serif;
+  line-height:1.7;font-size:17px}
+.deva{font-family:'Tiro Devanagari Sanskrit','Noto Sans Devanagari','Noto Serif Devanagari','Kokila','Mangal',serif}
+.wrap{max-width:780px;margin:0 auto;padding:1.25rem 1.25rem 4rem}
+a{color:var(--accent)}
+.apphead{display:flex;align-items:center;justify-content:space-between;gap:.6rem;
+  padding:.9rem 0;border-bottom:1px solid var(--border);margin-bottom:1.2rem}
+.apphead a.brand{text-decoration:none;color:var(--ink);font-weight:bold;font-size:1.1rem}
+.apphead a.brand span{color:var(--accent)}
+.topbar{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;
+  font-size:.95rem;margin-bottom:.6rem}
+.topbar .crumb{color:var(--muted);text-decoration:none}
+.topbar .crumb:hover{color:var(--accent)}
+.topbar .here{font-weight:bold}
+.speaker{display:inline-block;background:var(--accent-soft);color:var(--accent);
+  border-radius:20px;padding:.25rem 1rem;font-size:.95rem;margin-bottom:.8rem}
+.verse-block{background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:1.75rem 1.5rem;text-align:center;margin:1.5rem 0;box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.verse-deva{font-size:1.65rem;line-height:2.1;color:var(--ink)}
+.verse-iast{font-style:italic;color:var(--muted);margin-top:.9rem;line-height:1.9}
+.verse-trans{margin-top:1rem;padding-top:1rem;border-top:1px dashed var(--border);
+  font-size:1.05rem;text-align:left}
+.verse-vigraha{margin-top:.9rem;padding:.8rem 1rem;background:#f7f1e3;border-radius:8px;text-align:left}
+.verse-vigraha .lbl{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:.3rem}
+.verse-vigraha .deva{font-size:1.15rem;line-height:2}
+.vig-iast{font-style:italic;color:var(--muted);font-size:.9rem;margin-top:.3rem}
+.trans-label{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:.2rem}
+.lang-mr{margin-top:.7rem}
+body[data-lang="en"] .lang-mr{display:none}
+body[data-lang="mr"] .lang-en{display:none}
+body[data-lang="en"] .lang-sep,body[data-lang="mr"] .lang-sep{display:none}
+h2 .lang-mr,h3 .lang-mr{font-weight:normal}
+.langset{display:flex;gap:.25rem;background:var(--accent-soft);border-radius:20px;padding:.2rem}
+.langset button{border:0;background:transparent;border-radius:14px;padding:.25rem .7rem;
+  font-size:.8rem;cursor:pointer;color:var(--muted);font-family:inherit}
+.langset button.on{background:var(--card);color:var(--accent);font-weight:bold;
+  box-shadow:0 1px 3px rgba(0,0,0,.12)}
+h1{font-size:1.9rem;margin:.4rem 0 .2rem}
+h2{font-size:1.3rem;color:var(--accent);margin:2.2rem 0 .8rem;
+  padding-bottom:.3rem;border-bottom:2px solid var(--accent-soft)}
+.meta{color:var(--muted);font-size:.95rem}
+.themes{margin:0 0 1rem;padding-left:1.2rem}
+.themes li{margin:.3rem 0}
+.word{background:var(--card);border:1px solid var(--border);border-radius:10px;
+  padding:1rem 1.1rem;margin:0 0 .9rem}
+.word-head{display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap}
+.word-deva{font-size:1.35rem;font-weight:bold;color:var(--accent)}
+.word-iast{font-style:italic;color:var(--muted)}
+.word-grammar{display:inline-block;font-size:.8rem;background:var(--accent-soft);
+  color:#7a4a12;border-radius:20px;padding:.1rem .7rem;margin:.5rem 0}
+.word-meaning{margin:.4rem 0}
+.word-form{font-size:.85rem;color:var(--muted);font-style:italic}
+.word-usage{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:.7rem .9rem;margin-top:.7rem}
+.word-usage .deva{font-size:1.1rem}
+.usage-iast{font-style:italic;color:var(--muted);font-size:.92rem}
+.usage-meaning{font-size:.95rem}
+.commentary{background:var(--card);border:1px solid var(--border);border-radius:10px;
+  padding:1rem 1.2rem;margin:0 0 .9rem}
+.commentary .src{font-weight:bold;color:var(--accent);font-size:.95rem;
+  text-transform:uppercase;letter-spacing:.04em}
+.ch-card{display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:1.4rem;margin:0 0 1rem;text-decoration:none;color:var(--ink);
+  box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.ch-card:hover{border-color:var(--accent)}
+.ch-card h3{margin:0 0 .2rem;font-size:1.4rem;color:var(--accent)}
+.ch-card .deva{font-size:1.2rem;color:var(--muted)}
+.verse-link{display:flex;gap:1rem;align-items:baseline;background:var(--card);
+  border:1px solid var(--border);border-radius:10px;padding:.9rem 1.1rem;
+  margin:0 0 .7rem;text-decoration:none;color:var(--ink)}
+.verse-link:hover{border-color:var(--accent)}
+.verse-num{font-weight:bold;color:var(--accent);min-width:5.5rem;flex-shrink:0}
+.verse-first{font-size:1.05rem}
+.pagenav{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:2.5rem}
+.pagenav a{display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:10px;padding:.8rem 1rem;text-decoration:none;color:var(--ink)}
+.pagenav a:hover{border-color:var(--accent)}
+.pagenav .lbl{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.pagenav .next{text-align:right}
+.footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);
+  color:var(--muted);font-size:.85rem;text-align:center}
+.catch{font-size:1.25rem;color:var(--accent);margin:2.2rem 0 .7rem;
+  padding-bottom:.25rem;border-bottom:2px solid var(--accent-soft)}
+.recnote{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:.7rem .9rem;margin:1rem 0;font-size:.95rem}
+@media (max-width:600px){ .verse-deva{font-size:1.35rem} h1{font-size:1.5rem} }
+@media print{ .apphead,.pagenav{display:none} }
+.jayjay{text-align:center;color:var(--accent);font-size:1.2rem;letter-spacing:.02em;margin:.2rem 0 1.1rem}
+.jayjay.end{margin:2rem 0 1rem}
+.goto{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin:.9rem 0 .4rem;font-size:.92rem;color:var(--muted)}
+.goto select,.goto input{font:inherit;font-size:.92rem;padding:.2rem .5rem;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--ink)}
+.goto input{width:4.5rem}.goto button{font:inherit;font-size:.88rem;border:0;border-radius:14px;padding:.25rem .9rem;background:var(--accent);color:#fff;cursor:pointer}
+body[data-lang="both"] .goto .bl-mr{display:inline;margin:0}body[data-lang="both"] .goto .bl-mr::before{content:" / ";opacity:.6}
+body[data-lang="both"] .verse-num .bl-mr,body[data-lang="both"] .meta .bl-mr{display:inline;margin-top:0}
+body[data-lang="both"] .verse-num .bl-mr::before,body[data-lang="both"] .meta .bl-mr::before{content:" / ";font-weight:normal;opacity:.6}
+body[data-lang="both"] .tag .bl-mr,body[data-lang="both"] .toc a .bl-mr{display:inline;margin:0}
+body[data-lang="both"] .tag .bl-mr::before,body[data-lang="both"] .toc a .bl-mr::before{content:" / ";opacity:.6}
+body[data-lang="both"] .verse-link{flex-wrap:wrap;row-gap:.3rem}body[data-lang="both"] .verse-link .verse-num{min-width:0}
+body[data-lang="both"] .verse-link>span:last-child{flex:1 1 16rem}
+/*CSS-POLISH-2*/body[data-lang="both"] .bl-mr{display:block;margin-top:.12em}/*CSS-BLOCK*/</style>
+</head>
+<body data-lang="both">
+<div class="wrap">
+<div class="apphead">
+  <a class="brand" href="../index.html"><span>&#x0950;</span> <span class="lang-en">Vālmīki Rāmāyaṇa Study</span><span class="lang-sep"> &middot; </span><span class="lang-mr">वाल्मीकि रामायण अभ्यास</span></a>
+  <div class="langset" role="group" aria-label="Language">
+    <button type="button" data-setlang="en">EN</button><button type="button" data-setlang="both" class="on">EN + मराठी</button><button type="button" data-setlang="mr">मराठी</button>
+  </div>
+</div>
+<div class="jayjay deva">॥ श्रीरामजयम् ॥</div>
+
+<div class="topbar">
+  <a class="crumb" href="../index.html"><span class="lang-en">Vālmīki Rāmāyaṇa</span><span class="lang-sep"> &middot; </span><span class="lang-mr">वाल्मीकि रामायण</span></a><span>&rsaquo;</span>
+  <span class="here"><span class="lang-en">Kāṇḍa 6</span><span class="lang-sep"> &middot; </span><span class="lang-mr">काण्ड 6</span></span>
+</div>
+<h1><span class="bl-en lang-en">Kāṇḍa 6: Yuddhakāṇḍa</span><span class="bl-mr lang-mr">काण्ड 6: युद्धकाण्ड</span></h1>
+<div class="deva" style="font-size:1.4rem;color:var(--muted)">युद्धकाण्डम्</div>
+<p class="meta"><span class="lang-en">The Book of War</span><span class="lang-sep"> &middot; </span><span class="lang-mr">युद्धकाण्ड</span><span class="lang-sep"> &middot; </span><span class="lang-en">131 sargas &middot; 5759 verses deep-dived</span><span class="lang-sep"> &middot; </span><span class="lang-mr">131 सर्ग · 5759 श्लोक अभ्यासित</span></p>
+<div class="lang-en"><div class="trans-label">English</div><p>The Book of War. Rāma&#x27;s army marches south; Vibhīṣaṇa, rejected by Rāvaṇa, seeks refuge and is crowned king of Laṅkā in advance. On Varuṇa&#x27;s counsel Rāma builds the Setu — the bridge of stones that float — across the ocean. The great battle rages: Kumbhakarṇa is roused and falls, Meghanāda&#x27;s sorcery fells Rāma and Lakṣmaṇa (revived by Hanumān&#x27;s sañjīvanī), and at last Rāma slays Rāvaṇa with the Brahmāstra on Vijayādaśamī. Sītā&#x27;s agniparikṣā proves her purity before gods and men; Daśaratha descends from heaven; and the exiles return to Ayodhyā in the Puṣpaka, where Rāma is crowned — the Rāmarājya begins.</p></div><div class="lang-mr"><div class="trans-label">मराठी</div><p>युद्धकाण्ड. रामाचे सैन्य दक्षिणेकडे कूच करते; रावणाने धुडकावलेला विभीषण शरण येतो आणि राम त्याला आधीच लंकेचा राजा म्हणून अभिषिक्त करतो. वरुणाच्या सल्ल्याने राम समुद्रावर सेतू बांधतो — तरंगणाऱ्या दगडांचा पूल. महायुद्ध धुमाकूळ घालते: कुंभकर्ण जागा होतो आणि पडतो; मेघनादाच्या मायावी अस्त्रांनी राम-लक्ष्मण मूर्च्छित होतात (हनुमान् आणलेल्या संजीवनीने ते सावरतात); आणि शेवटी विजयादशमीच्या दिवशी राम ब्रह्मास्त्राने रावणाचा वध करतो. सीतेची अग्निपरीक्षा देव आणि मानवांसमक्ष तिचे पावित्र्य सिद्ध करते; दशरथ स्वर्गातून खाली येतो; आणि वनवासी पुष्पक विमानातून अयोध्येला परततात, जिथे रामाचा राज्याभिषेक होतो — रामराज्याचा आरंभ होतो.</p></div>
+<ul class="themes"><li><span class="lang-en">The Setu — devotion makes the impossible possible</span><span class="lang-sep"> &middot; </span><span class="lang-mr">सेतू — भक्तीमुळे अशक्य ते शक्य होते</span></li><li><span class="lang-en">Vibhīṣaṇa&#x27;s śaraṇāgati — refuge is never refused</span><span class="lang-sep"> &middot; </span><span class="lang-mr">विभीषणाची शरणागती — शरण आलेल्याला कधीही नाकारले जात नाही</span></li><li><span class="lang-en">The slaying of Rāvaṇa — dharma&#x27;s victory over adharma</span><span class="lang-sep"> &middot; </span><span class="lang-mr">रावणवध — अधर्मावर धर्माचा विजय</span></li><li><span class="lang-en">Agniparikṣā and the coronation — Rāmarājya established</span><span class="lang-sep"> &middot; </span><span class="lang-mr">अग्निपरीक्षा आणि राज्याभिषेक — रामराज्याची स्थापना</span></li></ul>
+
+<h2><span class="lang-en">Sargas</span><span class="lang-mr"><br>सर्ग</span></h2>
+
+<a class="verse-link" href="sarga-001/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 1</span><span class="bl-mr lang-mr">सर्ग 1</span></span>
+  <span><span class="verse-first"><span class="lang-en">Rāma Praises Hanumān — the Three Kinds of Servants</span><span class="lang-sep"> &middot; </span><span class="lang-mr">रामाची हनुमानाची प्रशंसा — सेवकांचे तीन प्रकार</span></span></span>
+</a>
+<a class="verse-link" href="sarga-002/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 2</span><span class="bl-mr lang-mr">सर्ग 2</span></span>
+  <span><span class="verse-first"><span class="lang-en">Sugrīva Comforts Rāma</span><span class="lang-sep"> &middot; </span><span class="lang-mr">सुग्रीवाचे रामाला सांत्वन</span></span></span>
+</a>
+<a class="verse-link" href="sarga-003/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 3</span><span class="bl-mr lang-mr">सर्ग 3</span></span>
+  <span><span class="verse-first"><span class="lang-en">Hanumān Describes Laṅkā&#x27;s Defences</span><span class="lang-sep"> &middot; </span><span class="lang-mr">हनुमानाचे लंकेच्या संरक्षणाचे वर्णन</span></span></span>
+</a>
+<a class="verse-link" href="sarga-004/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 4</span><span class="bl-mr lang-mr">सर्ग 4</span></span>
+  <span><span class="verse-first"><span class="lang-en">The March to the Sea</span><span class="lang-sep"> &middot; </span><span class="lang-mr">समुद्राकडे प्रयाण</span></span></span>
+</a>
+<a class="verse-link" href="sarga-005/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 5</span><span class="bl-mr lang-mr">सर्ग 5</span></span>
+  <span><span class="verse-first"><span class="lang-en">Rāma&#x27;s anguish of separation on the ocean shore</span><span class="lang-sep"> &middot; </span><span class="lang-mr">समुद्रकिनारी रामाची विरहवेदना</span></span></span>
+</a>
+<a class="verse-link" href="sarga-006/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 6</span><span class="bl-mr lang-mr">सर्ग 6</span></span>
+  <span><span class="verse-first"><span class="lang-en">Rāvaṇa takes counsel: the threefold doctrine of mantra</span><span class="lang-sep"> &middot; </span><span class="lang-mr">रावणाचा मंत्रविचार — मंत्राचा त्रिविध सिद्धांत</span></span></span>
+</a>
+<a class="verse-link" href="sarga-007/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 7</span><span class="bl-mr lang-mr">सर्ग 7</span></span>
+  <span><span class="verse-first"><span class="lang-en">The rākṣasas boast: flattery as counsel</span><span class="lang-sep"> &middot; </span><span class="lang-mr">राक्षसांची बढाई — मंत्र म्हणून खुशामत</span></span></span>
+</a>
+<a class="verse-link" href="sarga-008/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 8</span><span class="bl-mr lang-mr">सर्ग 8</span></span>
+  <span><span class="verse-first"><span class="lang-en">Boasts of the rākṣasa champions</span><span class="lang-sep"> &middot; </span><span class="lang-mr">राक्षस वीरांची बढाई</span></span></span>
+</a>
+<a class="verse-link" href="sarga-009/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 9</span><span class="bl-mr lang-mr">सर्ग 9</span></span>
+  <span><span class="verse-first"><span class="lang-en">Vibhīṣaṇa&#x27;s Counsel — Return Sītā</span><span class="lang-sep"> &middot; </span><span class="lang-mr">विभीषणाचा मंत्र — सीतेला परत करा</span></span></span>
+</a>
+<a class="verse-link" href="sarga-010/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 10</span><span class="bl-mr lang-mr">सर्ग 10</span></span>
+  <span><span class="verse-first"><span class="lang-en">Evil Omens — Vibhīṣaṇa&#x27;s Second Appeal</span><span class="lang-sep"> &middot; </span><span class="lang-mr">अशुभ शकुन — विभीषणाची दुसरी विनंती</span></span></span>
+</a>
+<a class="verse-link" href="sarga-011/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 11</span><span class="bl-mr lang-mr">सर्ग 11</span></span>
+  <span><span class="verse-first"><span class="lang-en">Rāvaṇa Convenes the War Council</span><span class="lang-sep"> &middot; </span><span class="lang-mr">रावण युद्धमंत्रणा बोलावतो</span></span></span>
+</a>
+<a class="verse-link" href="sarga-012/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 12</span><span class="bl-mr lang-mr">सर्ग 12</span></span>
+  <span><span class="verse-first"><span class="lang-en">The War Council — Kumbhakarṇa&#x27;s Blunt Counsel</span><span class="lang-sep"> &middot; </span><span class="lang-mr">युद्धमंत्रणा — कुंभकर्णाचा रोखठोक मंत्र</span></span></span>
+</a>
+<a class="verse-link" href="sarga-013/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 13</span><span class="bl-mr lang-mr">सर्ग 13</span></span>
+  <span><span class="verse-first"><span class="lang-en">Mahāpārśva&#x27;s counsel and Rāvaṇa&#x27;s secret curse</span><span class="lang-sep"> &middot; </span><span class="lang-mr">महापार्श्वाचा मंत्र आणि रावणाचा गुप्त शाप</span></span></span>
+</a>
+<a class="verse-link" href="sarga-014/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 14</span><span class="bl-mr lang-mr">सर्ग 14</span></span>
+  <span><span class="verse-first"><span class="lang-en">Vibhīṣaṇa&#x27;s warning and Prahasta&#x27;s defiance</span><span class="lang-sep"> &middot; </span><span class="lang-mr">विभीषणाची सूचना आणि प्रहस्ताचा तिरस्कार</span></span></span>
+</a>
+<a class="verse-link" href="sarga-015/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 15</span><span class="bl-mr lang-mr">सर्ग 15</span></span>
+  <span><span class="verse-first"><span class="lang-en">Indrajit mocks Vibhīṣaṇa; Vibhīṣaṇa answers</span><span class="lang-sep"> &middot; </span><span class="lang-mr">इंद्रजिताची विभीषणावर खिल्ली; विभीषणाचे उत्तर</span></span></span>
+</a>
+<a class="verse-link" href="sarga-016/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 16</span><span class="bl-mr lang-mr">सर्ग 16</span></span>
+  <span><span class="verse-first"><span class="lang-en">Rāvaṇa rebukes Vibhīṣaṇa; Vibhīṣaṇa departs</span><span class="lang-sep"> &middot; </span><span class="lang-mr">रावणाचा विभीषणावर धिक्कार; विभीषणाचे निर्गमन</span></span></span>
+</a>
+<a class="verse-link" href="sarga-017/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 17</span><span class="bl-mr lang-mr">सर्ग 17</span></span>
+  <span><span class="verse-first"><span class="lang-en">Vibhīṣaṇa seeks refuge — the council of the vānaras</span><span class="lang-sep"> &middot; </span><span class="lang-mr">विभीषण शरण येतो — वानरांची मंत्रणा</span></span></span>
+</a>
+<a class="verse-link" href="sarga-018/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 18</span><span class="bl-mr lang-mr">सर्ग 18</span></span>
+  <span><span class="verse-first"><span class="lang-en">Rāma&#x27;s vow of refuge — the dharma of śaraṇāgati</span><span class="lang-sep"> &middot; </span><span class="lang-mr">रामाची शरणागतीची प्रतिज्ञा — शरणागतीचा धर्म</span></span></span>
+</a>
+<a class="verse-link" href="sarga-019/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 19</span><span class="bl-mr lang-mr">सर्ग 19</span></span>
+  <span><span class="verse-first"><span class="lang-en">Vibhīṣaṇa&#x27;s surrender and consecration — counsel to propitiate the ocean</span><span class="lang-sep"> &middot; </span><span class="lang-mr">विभीषणाचे शरणागमन आणि अभिषेक — सागरप्रसादनाचा मंत्र</span></span></span>
+</a>
+<a class="verse-link" href="sarga-020/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 20</span><span class="bl-mr lang-mr">सर्ग 20</span></span>
+  <span><span class="verse-first"><span class="lang-en">Śuka&#x27;s embassy to Sugrīva — captured and released</span><span class="lang-sep"> &middot; </span><span class="lang-mr">सुग्रीवाकडे शुकाचे दूतकर्म — पकडला आणि सोडला</span></span></span>
+</a>
+<a class="verse-link" href="sarga-021/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 21</span><span class="bl-mr lang-mr">सर्ग 21</span></span>
+  <span><span class="verse-first"><span class="lang-en">Rāma&#x27;s Wrath Against the Ocean</span><span class="lang-sep"> &middot; </span><span class="lang-mr">सागरावर रामाचा क्रोध</span></span></span>
+</a>
+<a class="verse-link" href="sarga-022/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 22</span><span class="bl-mr lang-mr">सर्ग 22</span></span>
+  <span><span class="verse-first"><span class="lang-en">Sāgara Surrenders; Nala Builds the Setu</span><span class="lang-sep"> &middot; </span><span class="lang-mr">सागर शरण येतो; नल सेतू बांधतो</span></span></span>
+</a>
+<a class="verse-link" href="sarga-023/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 23</span><span class="bl-mr lang-mr">सर्ग 23</span></span>
+  <span><span class="verse-first"><span class="lang-en">Evil Portents; the March on Laṅkā</span><span class="lang-sep"> &middot; </span><span class="lang-mr">अशुभ उत्पात; लंकेवर कूच</span></span></span>
+</a>
+<a class="verse-link" href="sarga-024/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 24</span><span class="bl-mr lang-mr">सर्ग 24</span></span>
+  <span><span class="verse-first"><span class="lang-en">Laṅkā Admired; Śuka&#x27;s Report; Rāvaṇa&#x27;s Defiance</span><span class="lang-sep"> &middot; </span><span class="lang-mr">लंकेचे कौतुक; शुकाचा अहवाल; रावणाची अवज्ञा</span></span></span>
+</a>
+<a class="verse-link" href="sarga-025/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 25</span><span class="bl-mr lang-mr">सर्ग 25</span></span>
+  <span><span class="verse-first"><span class="lang-en">Rāvaṇa Sends Śuka and Sāraṇa as Spies; Rāma Releases Them with a Message</span><span class="lang-sep"> &middot; </span><span class="lang-mr">रावण शुक-सारणांना हेर म्हणून पाठवतो; राम त्यांना संदेशासह सोडतो</span></span></span>
+</a>
+<a class="verse-link" href="sarga-026/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 26</span><span class="bl-mr lang-mr">सर्ग 26</span></span>
+  <span><span class="verse-first"><span class="lang-en">Rāvaṇa Surveys the Vānara Army; Sāraṇa Names the Chiefs</span><span class="lang-sep"> &middot; </span><span class="lang-mr">रावण वानरसैन्याचे निरीक्षण करतो; सारण प्रमुखांची नावे सांगतो</span></span></span>
+</a>
+<a class="verse-link" href="sarga-027/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 27</span><span class="bl-mr lang-mr">सर्ग 27</span></span>
+  <span><span class="verse-first"><span class="lang-en"></span><span class="lang-sep"> &middot; </span><span class="lang-mr">वानर नायकांची सारणाची यादी</span></span></span>
+</a>
+<a class="verse-link" href="sarga-028/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 28</span><span class="bl-mr lang-mr">सर्ग 28</span></span>
+  <span><span class="verse-first"><span class="lang-en"></span><span class="lang-sep"> &middot; </span><span class="lang-mr">वानरसेनेचे शुकाचे वर्णन</span></span></span>
+</a>
+<a class="verse-link" href="sarga-029/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 29</span><span class="bl-mr lang-mr">सर्ग 29</span></span>
+  <span><span class="verse-first"><span class="lang-en">Rāvaṇa rebukes his spies; Śārdūla is caught and freed by Rāma</span><span class="lang-sep"> &middot; </span><span class="lang-mr">रावण हेरांना दटावतो; शार्दूल पकडला जातो आणि राम त्याला सोडतो</span></span></span>
+</a>
+<a class="verse-link" href="sarga-030/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 30</span><span class="bl-mr lang-mr">सर्ग 30</span></span>
+  <span><span class="verse-first"><span class="lang-en">Śārdūla&#x27;s report — the catalogue of the vānara heroes</span><span class="lang-sep"> &middot; </span><span class="lang-mr">शार्दूलाचा अहवाल — वानर वीरांची यादी</span></span></span>
+</a>
+<a class="verse-link" href="sarga-031/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 31</span><span class="bl-mr lang-mr">सर्ग 31</span></span>
+  <span><span class="verse-first"><span class="lang-en">Rāvaṇa&#x27;s ruse — the counterfeit head of Rāma</span><span class="lang-sep"> &middot; </span><span class="lang-mr">रावणाची युक्ती — रामाचे बनावट मस्तक</span></span></span>
+</a>
+<a class="verse-link" href="sarga-032/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 32</span><span class="bl-mr lang-mr">सर्ग 32</span></span>
+  <span><span class="verse-first"><span class="lang-en">Sītā&#x27;s lament and Rāvaṇa&#x27;s muster for war</span><span class="lang-sep"> &middot; </span><span class="lang-mr">सीतेचा विलाप आणि रावणाची युद्धासाठी जमवाजमव</span></span></span>
+</a>
+<a class="verse-link" href="sarga-033/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 33</span><span class="bl-mr lang-mr">सर्ग 33</span></span>
+  <span><span class="verse-first"><span class="lang-en">Saraṇā consoles Sītā — Rāma has crossed the ocean</span><span class="lang-sep"> &middot; </span><span class="lang-mr">सरणा सीतेला धीर देते — रामाने सागर ओलांडला आहे</span></span></span>
+</a>
+<a class="verse-link" href="sarga-034/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 34</span><span class="bl-mr lang-mr">सर्ग 34</span></span>
+  <span><span class="verse-first"><span class="lang-en">Sītā sends Saraṇā to learn Rāvaṇa&#x27;s resolve</span><span class="lang-sep"> &middot; </span><span class="lang-mr">रावणाचा निर्णय जाणण्यासाठी सीता सरणेला पाठवते</span></span></span>
+</a>
+<a class="verse-link" href="sarga-035/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 35</span><span class="bl-mr lang-mr">सर्ग 35</span></span>
+  <span><span class="verse-first"><span class="lang-en">Mālyavān&#x27;s counsel — the omens of doom</span><span class="lang-sep"> &middot; </span><span class="lang-mr">माल्यवानाचा उपदेश — विनाशाचे अपशकुन</span></span></span>
+</a>
+<a class="verse-link" href="sarga-036/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 36</span><span class="bl-mr lang-mr">सर्ग 36</span></span>
+  <span><span class="verse-first"><span class="lang-en">Rāvaṇa rejects counsel and fortifies Laṅkā</span><span class="lang-sep"> &middot; </span><span class="lang-mr">रावण उपदेश धिक्कारतो आणि लंकेचा बंदोबस्त करतो</span></span></span>
+</a>
+<a class="verse-link" href="sarga-037/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 37</span><span class="bl-mr lang-mr">सर्ग 37</span></span>
+  <span><span class="verse-first"><span class="lang-en">Vibhīṣaṇa&#x27;s spies report; Rāma stations the army at Lankā&#x27;s gates</span><span class="lang-sep"> &middot; </span><span class="lang-mr">विभीषणाचे हेर वृत्त आणतात; राम सेना लंकेच्या द्वारांवर उभी करतो</span></span></span>
+</a>
+<a class="verse-link" href="sarga-038/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 38</span><span class="bl-mr lang-mr">सर्ग 38</span></span>
+  <span><span class="verse-first"><span class="lang-en">The ascent of Mount Suvela</span><span class="lang-sep"> &middot; </span><span class="lang-mr">सुवेल पर्वताचे आरोहण</span></span></span>
+</a>
+<a class="verse-link" href="sarga-039/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 39</span><span class="bl-mr lang-mr">सर्ग 39</span></span>
+  <span><span class="verse-first"><span class="lang-en">Lankā descried from Suvela</span><span class="lang-sep"> &middot; </span><span class="lang-mr">सुवेलावरून दिसलेली लंका</span></span></span>
+</a>
+<a class="verse-link" href="sarga-040/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 40</span><span class="bl-mr lang-mr">सर्ग 40</span></span>
+  <span><span class="verse-first"><span class="lang-en">Sugrīva&#x27;s duel with Rāvaṇa</span><span class="lang-sep"> &middot; </span><span class="lang-mr">सुग्रीवाचे रावणाशी द्वंद्व</span></span></span>
+</a>
+<a class="verse-link" href="sarga-041/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 41</span><span class="bl-mr lang-mr">सर्ग 41</span></span>
+  <span><span class="verse-first"><span class="lang-en">The siege of Lankā — Angada&#x27;s embassy</span><span class="lang-sep"> &middot; </span><span class="lang-mr">लंकेचा वेढा — अंगदाचे दूतकार्य</span></span></span>
+</a>
+<a class="verse-link" href="sarga-042/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 42</span><span class="bl-mr lang-mr">सर्ग 42</span></span>
+  <span><span class="verse-first"><span class="lang-en">The armies clash — battle at the walls of Laṅkā</span><span class="lang-sep"> &middot; </span><span class="lang-mr">सैन्यांची टक्कर — लंकेच्या भिंतींपाशी युद्ध</span></span></span>
+</a>
+<a class="verse-link" href="sarga-043/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 43</span><span class="bl-mr lang-mr">सर्ग 43</span></span>
+  <span><span class="verse-first"><span class="lang-en">Duels of champions — Indrajit vs Aṅgada</span><span class="lang-sep"> &middot; </span><span class="lang-mr">महावीरांचे द्वंद्वयुद्ध — इंद्रजित विरुद्ध अंगद</span></span></span>
+</a>
+<a class="verse-link" href="sarga-044/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 44</span><span class="bl-mr lang-mr">सर्ग 44</span></span>
+  <span><span class="verse-first"><span class="lang-en">The night battle — Indrajit&#x27;s serpent-noose</span><span class="lang-sep"> &middot; </span><span class="lang-mr">निशायुद्ध — इंद्रजिताचा नागपाश</span></span></span>
+</a>
+<a class="verse-link" href="sarga-045/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 45</span><span class="bl-mr lang-mr">सर्ग 45</span></span>
+  <span><span class="verse-first"><span class="lang-en">The Nāga-noose Binding</span><span class="lang-sep"> &middot; </span><span class="lang-mr">नागपाशाचे बंधन</span></span></span>
+</a>
+<a class="verse-link" href="sarga-046/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 46</span><span class="bl-mr lang-mr">सर्ग 46</span></span>
+  <span><span class="verse-first"><span class="lang-en">The Lament of Sugrīva and Others</span><span class="lang-sep"> &middot; </span><span class="lang-mr">सुग्रीव व इतरांचा शोक</span></span></span>
+</a>
+<a class="verse-link" href="sarga-047/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 47</span><span class="bl-mr lang-mr">सर्ग 47</span></span>
+  <span><span class="verse-first"><span class="lang-en">Showing the Bound Rāma and Lakṣmaṇa</span><span class="lang-sep"> &middot; </span><span class="lang-mr">बंधलेले राम-लक्ष्मण सीतेला दाखवले जातात</span></span></span>
+</a>
+<a class="verse-link" href="sarga-048/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 48</span><span class="bl-mr lang-mr">सर्ग 48</span></span>
+  <span><span class="verse-first"><span class="lang-en">Consoling Sītā</span><span class="lang-sep"> &middot; </span><span class="lang-mr">सीतेला धीर देणे</span></span></span>
+</a>
+<a class="verse-link" href="sarga-049/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 49</span><span class="bl-mr lang-mr">सर्ग 49</span></span>
+  <span><span class="verse-first"><span class="lang-en">Rāma&#x27;s Lament over the Fallen Lakṣmaṇa</span><span class="lang-sep"> &middot; </span><span class="lang-mr">पडलेल्या लक्ष्मणावर रामाचा शोक</span></span></span>
+</a>
+<a class="verse-link" href="sarga-050/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 50</span><span class="bl-mr lang-mr">सर्ग 50</span></span>
+  <span><span class="verse-first"><span class="lang-en">Garuḍa frees Rāma and Lakṣmaṇa from the Nāgāstra</span><span class="lang-sep"> &middot; </span><span class="lang-mr">गरुड राम-लक्ष्मणांना नागास्त्रातून मुक्त करतो</span></span></span>
+</a>
+<a class="verse-link" href="sarga-051/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 51</span><span class="bl-mr lang-mr">सर्ग 51</span></span>
+  <span><span class="verse-first"><span class="lang-en">Rāvaṇa Sends Dhūmrākṣa to Battle</span><span class="lang-sep"> &middot; </span><span class="lang-mr">रावण धूम्राक्षाला युद्धास पाठवतो</span></span></span>
+</a>
+<a class="verse-link" href="sarga-052/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 52</span><span class="bl-mr lang-mr">सर्ग 52</span></span>
+  <span><span class="verse-first"><span class="lang-en">Hanumān Slays Dhūmrākṣa</span><span class="lang-sep"> &middot; </span><span class="lang-mr">हनुमान् धूम्राक्षाचा वध करतो</span></span></span>
+</a>
+<a class="verse-link" href="sarga-053/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 53</span><span class="bl-mr lang-mr">सर्ग 53</span></span>
+  <span><span class="verse-first"><span class="lang-en">Rāvaṇa sends Vajradaṃṣṭra; Aṅgada routs the rākṣasa host</span><span class="lang-sep"> &middot; </span><span class="lang-mr">रावण वज्रदंष्ट्राला पाठवतो; अंगद राक्षससेनेला पळवतो</span></span></span>
+</a>
+<a class="verse-link" href="sarga-054/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 54</span><span class="bl-mr lang-mr">सर्ग 54</span></span>
+  <span><span class="verse-first"><span class="lang-en">Aṅgada slays Vajradaṃṣṭra in single combat</span><span class="lang-sep"> &middot; </span><span class="lang-mr">अंगद द्वंद्वयुद्धात वज्रदंष्ट्राचा वध करतो</span></span></span>
+</a>
+<a class="verse-link" href="sarga-055/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 55</span><span class="bl-mr lang-mr">सर्ग 55</span></span>
+  <span><span class="verse-first"><span class="lang-en">Rāvaṇa sends Akampana; evil portents unheeded</span><span class="lang-sep"> &middot; </span><span class="lang-mr">रावण अकंपनाला पाठवतो; अपशकुन दुर्लक्षित</span></span></span>
+</a>
+<a class="verse-link" href="sarga-056/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 56</span><span class="bl-mr lang-mr">सर्ग 56</span></span>
+  <span><span class="verse-first"><span class="lang-en">Hanumān slays Akampana</span><span class="lang-sep"> &middot; </span><span class="lang-mr">हनुमान् अकंपनाचा वध करतो</span></span></span>
+</a>
+<a class="verse-link" href="sarga-057/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 57</span><span class="bl-mr lang-mr">सर्ग 57</span></span>
+  <span><span class="verse-first"><span class="lang-en">प्रहस्तवधपूर्वं युद्धवर्णनम् — The Battle Before Prahasta&#x27;s Fall</span><span class="lang-sep"> &middot; </span><span class="lang-mr">प्रहस्तवधपूर्वं युद्धवर्णनम् — प्रहस्ताच्या पतनापूर्वीचे युद्ध</span></span></span>
+</a>
+<a class="verse-link" href="sarga-058/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 58</span><span class="bl-mr lang-mr">सर्ग 58</span></span>
+  <span><span class="verse-first"><span class="lang-en">नीलप्रहस्तयुद्धम् — The Duel of Nīla and Prahasta</span><span class="lang-sep"> &middot; </span><span class="lang-mr">नीलप्रहस्तयुद्धम् — नील आणि प्रहस्ताचे द्वंद्व</span></span></span>
+</a>
+<a class="verse-link" href="sarga-059/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 59</span><span class="bl-mr lang-mr">सर्ग 59</span></span>
+  <span><span class="verse-first"><span class="lang-en">रावणनिर्गमनम् — Rāvaṇa&#x27;s March to Battle</span><span class="lang-sep"> &middot; </span><span class="lang-mr">रावणनिर्गमनम् — रावणाचे युद्धाला प्रयाण</span></span></span>
+</a>
+<a class="verse-link" href="sarga-060/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 60</span><span class="bl-mr lang-mr">सर्ग 60</span></span>
+  <span><span class="verse-first"><span class="lang-en">कुम्भकर्णविबोधनम् — The Awakening of Kumbhakarṇa</span><span class="lang-sep"> &middot; </span><span class="lang-mr">कुम्भकर्णविबोधनम् — कुंभकर्णाचे जागरण</span></span></span>
+</a>
+<a class="verse-link" href="sarga-061/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 61</span><span class="bl-mr lang-mr">सर्ग 61</span></span>
+  <span><span class="verse-first"><span class="lang-en">Vibhīṣaṇa narrates Kumbhakarṇa&#x27;s past; Rāma deploys the monkey host</span><span class="lang-sep"> &middot; </span><span class="lang-mr">विभीषण कुंभकर्णाचा पूर्ववृत्त सांगतो; राम वानरसेनेची मांडणी करतो</span></span></span>
+</a>
+<a class="verse-link" href="sarga-062/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 62</span><span class="bl-mr lang-mr">सर्ग 62</span></span>
+  <span><span class="verse-first"><span class="lang-en">Rāvaṇa pleads with Kumbhakarṇa</span><span class="lang-sep"> &middot; </span><span class="lang-mr">रावण कुंभकर्णाला विनवतो</span></span></span>
+</a>
+<a class="verse-link" href="sarga-063/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 63</span><span class="bl-mr lang-mr">सर्ग 63</span></span>
+  <span><span class="verse-first"><span class="lang-en">Kumbhakarṇa&#x27;s counsel and promise</span><span class="lang-sep"> &middot; </span><span class="lang-mr">कुंभकर्णाचा उपदेश आणि प्रतिज्ञा</span></span></span>
+</a>
+<a class="verse-link" href="sarga-064/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 64</span><span class="bl-mr lang-mr">सर्ग 64</span></span>
+  <span><span class="verse-first"><span class="lang-en">Mahodara&#x27;s stratagem</span><span class="lang-sep"> &middot; </span><span class="lang-mr">महोदराची युक्ती</span></span></span>
+</a>
+<a class="verse-link" href="sarga-065/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 65</span><span class="bl-mr lang-mr">सर्ग 65</span></span>
+  <span><span class="verse-first"><span class="lang-en">Kumbhakarṇa rebukes Mahodara and marches to battle</span><span class="lang-sep"> &middot; </span><span class="lang-mr">कुंभकर्ण महोदराला ठपकतो आणि युद्धाला कूच करतो</span></span></span>
+</a>
+<a class="verse-link" href="sarga-066/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 66</span><span class="bl-mr lang-mr">सर्ग 66</span></span>
+  <span><span class="verse-first"><span class="lang-en">Aṅgada rallies the fleeing vānaras</span><span class="lang-sep"> &middot; </span><span class="lang-mr">अंगद पळणाऱ्या वानरांना सावरतो</span></span></span>
+</a>
+<a class="verse-link" href="sarga-067/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 67</span><span class="bl-mr lang-mr">सर्ग 67</span></span>
+  <span><span class="verse-first"><span class="lang-en">The slaying of Kumbhakarna</span><span class="lang-sep"> &middot; </span><span class="lang-mr">कुंभकर्णाचा वध</span></span></span>
+</a>
+<a class="verse-link" href="sarga-068/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 68</span><span class="bl-mr lang-mr">सर्ग 68</span></span>
+  <span><span class="verse-first"><span class="lang-en">Rāvaṇa&#x27;s lament for Kumbhakarṇa</span><span class="lang-sep"> &middot; </span><span class="lang-mr">कुंभकर्णासाठी रावणाचा शोक</span></span></span>
+</a>
+<a class="verse-link" href="sarga-069/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 69</span><span class="bl-mr lang-mr">सर्ग 69</span></span>
+  <span><span class="verse-first"><span class="lang-en">Rāvaṇa&#x27;s sons march to battle — Aṅgada slays Naranthaka</span><span class="lang-sep"> &middot; </span><span class="lang-mr">रावणाचे पुत्र रणभूमीकडे — अंगद नरांतकाचा वध करतो</span></span></span>
+</a>
+<a class="verse-link" href="sarga-070/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 70</span><span class="bl-mr lang-mr">सर्ग 70</span></span>
+  <span><span class="verse-first"><span class="lang-en">Hanumān slays Devanthaka and Triśiras — Nīla slays Mahodara, Ṛṣabha slays Mahāpārśva</span><span class="lang-sep"> &middot; </span><span class="lang-mr">हनुमान देवांतक आणि त्रिशिरा यांचा वध करतो — नील महोदराचा, ऋषभ महापार्श्वाचा वध करतो</span></span></span>
+</a>
+<a class="verse-link" href="sarga-071/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 71</span><span class="bl-mr lang-mr">सर्ग 71</span></span>
+  <span><span class="verse-first"><span class="lang-en">Atikāya&#x27;s challenge — Lakṣmaṇa slays Atikāya</span><span class="lang-sep"> &middot; </span><span class="lang-mr">अतिकायाचे आव्हान — लक्ष्मण अतिकायाचा वध करतो</span></span></span>
+</a>
+<a class="verse-link" href="sarga-072/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 72</span><span class="bl-mr lang-mr">सर्ग 72</span></span>
+  <span><span class="verse-first"><span class="lang-en">Rāvaṇa&#x27;s anguish — Laṅkā ordered under guard</span><span class="lang-sep"> &middot; </span><span class="lang-mr">रावणाची व्यथा — लंकेला पहाऱ्याची आज्ञा</span></span></span>
+</a>
+<a class="verse-link" href="sarga-073/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 73</span><span class="bl-mr lang-mr">सर्ग 73</span></span>
+  <span><span class="verse-first"><span class="lang-en">Indrajit&#x27;s Brahmāstra Fells Rāma and Lakṣmaṇa</span><span class="lang-sep"> &middot; </span><span class="lang-mr">इंद्रजिताचे ब्रह्मास्त्र राम-लक्ष्मणांना पाडते</span></span></span>
+</a>
+<a class="verse-link" href="sarga-074/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 74</span><span class="bl-mr lang-mr">सर्ग 74</span></span>
+  <span><span class="verse-first"><span class="lang-en">Hanumān Brings the Healing Herbs</span><span class="lang-sep"> &middot; </span><span class="lang-mr">हनुमान संजीवनी औषधी आणतो</span></span></span>
+</a>
+<a class="verse-link" href="sarga-075/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 75</span><span class="bl-mr lang-mr">सर्ग 75</span></span>
+  <span><span class="verse-first"><span class="lang-en">The burning of Laṅkā — the night battle</span><span class="lang-sep"> &middot; </span><span class="lang-mr">लंकेचे दहन — रात्रियुद्ध</span></span></span>
+</a>
+<a class="verse-link" href="sarga-076/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 76</span><span class="bl-mr lang-mr">सर्ग 76</span></span>
+  <span><span class="verse-first"><span class="lang-en">Aṅgada&#x27;s duels — Sugrīva slays Kumbha</span><span class="lang-sep"> &middot; </span><span class="lang-mr">अंगदाची द्वंद्वे — सुग्रीव कुंभाचा वध करतो</span></span></span>
+</a>
+<a class="verse-link" href="sarga-077/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 77</span><span class="bl-mr lang-mr">सर्ग 77</span></span>
+  <span><span class="verse-first"><span class="lang-en">Hanumān slays Nikumbha</span><span class="lang-sep"> &middot; </span><span class="lang-mr">हनुमान निकुंभाचा वध करतो</span></span></span>
+</a>
+<a class="verse-link" href="sarga-078/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 78</span><span class="bl-mr lang-mr">सर्ग 78</span></span>
+  <span><span class="verse-first"><span class="lang-en">Rāvaṇa sends Makarākṣa to battle</span><span class="lang-sep"> &middot; </span><span class="lang-mr">रावण मकराक्षाला युद्धासाठी पाठवतो</span></span></span>
+</a>
+<a class="verse-link" href="sarga-079/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 79</span><span class="bl-mr lang-mr">सर्ग 79</span></span>
+  <span><span class="verse-first"><span class="lang-en">Rāma slays Makarākṣa</span><span class="lang-sep"> &middot; </span><span class="lang-mr">राम मकराक्षाचा वध करतो</span></span></span>
+</a>
+<a class="verse-link" href="sarga-080/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 80</span><span class="bl-mr lang-mr">सर्ग 80</span></span>
+  <span><span class="verse-first"><span class="lang-en">Indrajit enters battle invisible</span><span class="lang-sep"> &middot; </span><span class="lang-mr">इंद्रजित अदृश्य होऊन युद्धात प्रवेश करतो</span></span></span>
+</a>
+<a class="verse-link" href="sarga-081/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 81</span><span class="bl-mr lang-mr">सर्ग 81</span></span>
+  <span><span class="verse-first"><span class="lang-en">Indrajit slays the illusory Sītā</span><span class="lang-sep"> &middot; </span><span class="lang-mr">इंद्रजित मायावी सीतेचा वध करतो</span></span></span>
+</a>
+<a class="verse-link" href="sarga-082/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 82</span><span class="bl-mr lang-mr">सर्ग 82</span></span>
+  <span><span class="verse-first"><span class="lang-en">Hanumān rallies the vānaras; Indrajit begins the Nikumbhilā rite</span><span class="lang-sep"> &middot; </span><span class="lang-mr">हनुमान वानरांना सावरतो; इंद्रजित निकुंभिला यज्ञ सुरू करतो</span></span></span>
+</a>
+<a class="verse-link" href="sarga-083/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 83</span><span class="bl-mr lang-mr">सर्ग 83</span></span>
+  <span><span class="verse-first"><span class="lang-en">Rāma Swoons on Hearing of Sītā&#x27;s Death — Lakṣmaṇa&#x27;s Rousing Counsel</span><span class="lang-sep"> &middot; </span><span class="lang-mr">सीतेच्या मृत्यूची बातमी ऐकून राम मूर्च्छित — लक्ष्मणाचे जागवणारे उपदेश</span></span></span>
+</a>
+<a class="verse-link" href="sarga-084/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 84</span><span class="bl-mr lang-mr">सर्ग 84</span></span>
+  <span><span class="verse-first"><span class="lang-en">Vibhīṣaṇa Exposes the Illusion — The Resolve to Stop the Nikumbhilā Rite</span><span class="lang-sep"> &middot; </span><span class="lang-mr">विभीषण माया उघड करतो — निकुंभिला यज्ञ थांबवण्याचा निश्चय</span></span></span>
+</a>
+<a class="verse-link" href="sarga-085/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 85</span><span class="bl-mr lang-mr">सर्ग 85</span></span>
+  <span><span class="verse-first"><span class="lang-en">Rāma sends Lakṣmaṇa to Nikumbhilā to slay Indrajit</span><span class="lang-sep"> &middot; </span><span class="lang-mr">राम लक्ष्मणाला इंद्रजिताचा वध करण्यासाठी निकुंभिलेकडे पाठवतो</span></span></span>
+</a>
+<a class="verse-link" href="sarga-086/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 86</span><span class="bl-mr lang-mr">सर्ग 86</span></span>
+  <span><span class="verse-first"><span class="lang-en">Battle at Nikumbhilā — Indrajit rises from the rite; Hanumān&#x27;s challenge</span><span class="lang-sep"> &middot; </span><span class="lang-mr">निकुंभिलेजवळ युद्ध — इंद्रजित यज्ञातून उठतो; हनुमानाचे आव्हान</span></span></span>
+</a>
+<a class="verse-link" href="sarga-087/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 87</span><span class="bl-mr lang-mr">सर्ग 87</span></span>
+  <span><span class="verse-first"><span class="lang-en">Vibhīṣaṇa shows the rite; Indrajit&#x27;s rebuke and Vibhīṣaṇa&#x27;s answer</span><span class="lang-sep"> &middot; </span><span class="lang-mr">विभीषण यज्ञ दाखवतो; इंद्रजिताचा टोमणा आणि विभीषणाचे उत्तर</span></span></span>
+</a>
+<a class="verse-link" href="sarga-088/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 88</span><span class="bl-mr lang-mr">सर्ग 88</span></span>
+  <span><span class="verse-first"><span class="lang-en">The duel begins — Indrajit and Lakṣmaṇa trade taunts and arrows</span><span class="lang-sep"> &middot; </span><span class="lang-mr">द्वंद्व सुरू — इंद्रजित आणि लक्ष्मण टोमणे आणि बाणांची देवाणघेवाण करतात</span></span></span>
+</a>
+<a class="verse-link" href="sarga-089/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 89</span><span class="bl-mr lang-mr">सर्ग 89</span></span>
+  <span><span class="verse-first"><span class="lang-en">Vibhīṣaṇa spurs the vānaras — Lakṣmaṇa and Indrajit fight on</span><span class="lang-sep"> &middot; </span><span class="lang-mr">विभीषण वानरांना प्रोत्साहन देतो — लक्ष्मण आणि इंद्रजित लढत राहतात</span></span></span>
+</a>
+<a class="verse-link" href="sarga-090/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 90</span><span class="bl-mr lang-mr">सर्ग 90</span></span>
+  <span><span class="verse-first"><span class="lang-en">Lakṣmaṇa slays Indrajit</span><span class="lang-sep"> &middot; </span><span class="lang-mr">लक्ष्मण इंद्रजिताचा वध करतो</span></span></span>
+</a>
+<a class="verse-link" href="sarga-091/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 91</span><span class="bl-mr lang-mr">सर्ग 91</span></span>
+  <span><span class="verse-first"><span class="lang-en">Rāma honours Lakṣmaṇa; the wounded are healed</span><span class="lang-sep"> &middot; </span><span class="lang-mr">राम लक्ष्मणाचा गौरव करतो; जखमी बरे होतात</span></span></span>
+</a>
+<a class="verse-link" href="sarga-092/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 92</span><span class="bl-mr lang-mr">सर्ग 92</span></span>
+  <span><span class="verse-first"><span class="lang-en">Rāvaṇa&#x27;s lament; he rushes to kill Sītā</span><span class="lang-sep"> &middot; </span><span class="lang-mr">रावणाचा विलाप; तो सीतेचा वध करण्यासाठी धावतो</span></span></span>
+</a>
+<a class="verse-link" href="sarga-093/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 93</span><span class="bl-mr lang-mr">सर्ग 93</span></span>
+  <span><span class="verse-first"><span class="lang-en">Rāvaṇa’s sortie; Rāma’s gāndharva missile annihilates the rākṣasa host</span><span class="lang-sep"> &middot; </span><span class="lang-mr">रावणाची चढाई; रामाचे गांधर्वास्त्र राक्षससेनेचा नाश करते</span></span></span>
+</a>
+<a class="verse-link" href="sarga-094/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 94</span><span class="bl-mr lang-mr">सर्ग 94</span></span>
+  <span><span class="verse-first"><span class="lang-en">The rākṣasa women lament; Sītā the prophesied doom</span><span class="lang-sep"> &middot; </span><span class="lang-mr">राक्षसस्त्रियांचा विलाप; विनाशाची भविष्यवाणी झालेली सीता</span></span></span>
+</a>
+<a class="verse-link" href="sarga-095/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 95</span><span class="bl-mr lang-mr">सर्ग 95</span></span>
+  <span><span class="verse-first"><span class="lang-en">Rāvaṇa marshals his generals and marches out amid evil portents</span><span class="lang-sep"> &middot; </span><span class="lang-mr">रावण आपल्या सेनापतींना सज्ज करतो आणि अशुभ शकुनांत निघतो</span></span></span>
+</a>
+<a class="verse-link" href="sarga-096/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 96</span><span class="bl-mr lang-mr">सर्ग 96</span></span>
+  <span><span class="verse-first"><span class="lang-en">Rāvaṇa&#x27;s onslaught and Sugrīva&#x27;s slaying of Virūpākṣa</span><span class="lang-sep"> &middot; </span><span class="lang-mr">रावणाची चढाई आणि सुग्रीवाकडून विरूपाक्षाचा वध</span></span></span>
+</a>
+<a class="verse-link" href="sarga-097/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 97</span><span class="bl-mr lang-mr">सर्ग 97</span></span>
+  <span><span class="verse-first"><span class="lang-en">Sugrīva slays Mahodara</span><span class="lang-sep"> &middot; </span><span class="lang-mr">सुग्रीव महोदराचा वध करतो</span></span></span>
+</a>
+<a class="verse-link" href="sarga-098/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 98</span><span class="bl-mr lang-mr">सर्ग 98</span></span>
+  <span><span class="verse-first"><span class="lang-en">Aṅgada slays Mahāpārśva</span><span class="lang-sep"> &middot; </span><span class="lang-mr">अंगद महापार्श्वाचा वध करतो</span></span></span>
+</a>
+<a class="verse-link" href="sarga-099/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 99</span><span class="bl-mr lang-mr">सर्ग 99</span></span>
+  <span><span class="verse-first"><span class="lang-en">Rāvaṇa enters the battle</span><span class="lang-sep"> &middot; </span><span class="lang-mr">रावण युद्धात उतरतो</span></span></span>
+</a>
+<a class="verse-link" href="sarga-100/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 100</span><span class="bl-mr lang-mr">सर्ग 100</span></span>
+  <span><span class="verse-first"><span class="lang-en">The śakti hurled at Lakṣmaṇa</span><span class="lang-sep"> &middot; </span><span class="lang-mr">लक्ष्मणावर शक्तीचा मारा</span></span></span>
+</a>
+<a class="verse-link" href="sarga-101/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 101</span><span class="bl-mr lang-mr">सर्ग 101</span></span>
+  <span><span class="verse-first"><span class="lang-en">Suṣeṇa Revives Lakṣmaṇa</span><span class="lang-sep"> &middot; </span><span class="lang-mr">सुषेण लक्ष्मणाला पुनरुज्जीवित करतो</span></span></span>
+</a>
+<a class="verse-link" href="sarga-102/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 102</span><span class="bl-mr lang-mr">सर्ग 102</span></span>
+  <span><span class="verse-first"><span class="lang-en">Indra Sends His Chariot to Rāma</span><span class="lang-sep"> &middot; </span><span class="lang-mr">इंद्र आपला रथ रामाला पाठवतो</span></span></span>
+</a>
+<a class="verse-link" href="sarga-103/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 103</span><span class="bl-mr lang-mr">सर्ग 103</span></span>
+  <span><span class="verse-first"><span class="lang-en">Rāvaṇa&#x27;s Charioteer Withdraws from Battle</span><span class="lang-sep"> &middot; </span><span class="lang-mr">रावणाचा सारथी युद्धातून रथ मागे घेतो</span></span></span>
+</a>
+<a class="verse-link" href="sarga-104/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 104</span><span class="bl-mr lang-mr">सर्ग 104</span></span>
+  <span><span class="verse-first"><span class="lang-en">Rāvaṇa Returns to the Battlefield</span><span class="lang-sep"> &middot; </span><span class="lang-mr">रावण रणांगणात परत येतो</span></span></span>
+</a>
+<a class="verse-link" href="sarga-105/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 105</span><span class="bl-mr lang-mr">सर्ग 105</span></span>
+  <span><span class="verse-first"><span class="lang-en">Agastya teaches Rāma the Āditya-hṛdaya hymn to the Sun</span><span class="lang-sep"> &middot; </span><span class="lang-mr">अगस्त्य रामाला सूर्याचा आदित्यहृदय स्तोत्र शिकवतात</span></span></span>
+</a>
+<a class="verse-link" href="sarga-106/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 106</span><span class="bl-mr lang-mr">सर्ग 106</span></span>
+  <span><span class="verse-first"><span class="lang-en">The great chariot-duel begins; omens for Rāvaṇa&#x27;s ruin and Rāma&#x27;s victory</span><span class="lang-sep"> &middot; </span><span class="lang-mr">महान रथद्वंद्व सुरू होते; रावणाच्या नाशाची आणि रामाच्या विजयाची चिन्हे</span></span></span>
+</a>
+<a class="verse-link" href="sarga-107/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 107</span><span class="bl-mr lang-mr">सर्ग 107</span></span>
+  <span><span class="verse-first"><span class="lang-en">The duel of Rāma and Rāvaṇa — the flagstaff falls</span><span class="lang-sep"> &middot; </span><span class="lang-mr">राम आणि रावणाचे द्वंद्व — ध्वजस्तंभ पडतो</span></span></span>
+</a>
+<a class="verse-link" href="sarga-108/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 108</span><span class="bl-mr lang-mr">सर्ग 108</span></span>
+  <span><span class="verse-first"><span class="lang-en">The brahmāstra — Rāvaṇa&#x27;s death</span><span class="lang-sep"> &middot; </span><span class="lang-mr">ब्रह्मास्त्र — रावणाचा मृत्यू</span></span></span>
+</a>
+<a class="verse-link" href="sarga-109/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 109</span><span class="bl-mr lang-mr">सर्ग 109</span></span>
+  <span><span class="verse-first"><span class="lang-en">Vibhīṣaṇa&#x27;s lament and Rāma&#x27;s consolation</span><span class="lang-sep"> &middot; </span><span class="lang-mr">विभीषणाचा विलाप आणि रामाचे सांत्वन</span></span></span>
+</a>
+<a class="verse-link" href="sarga-110/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 110</span><span class="bl-mr lang-mr">सर्ग 110</span></span>
+  <span><span class="verse-first"><span class="lang-en">The Lament of Rāvaṇa&#x27;s Wives</span><span class="lang-sep"> &middot; </span><span class="lang-mr">रावणाच्या पत्नींचा विलाप</span></span></span>
+</a>
+<a class="verse-link" href="sarga-111/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 111</span><span class="bl-mr lang-mr">सर्ग 111</span></span>
+  <span><span class="verse-first"><span class="lang-en">mandodarīvilāpaḥ</span><span class="lang-sep"> &middot; </span><span class="lang-mr">मन्दोदरीविलापः</span></span></span>
+</a>
+<a class="verse-link" href="sarga-112/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 112</span><span class="bl-mr lang-mr">सर्ग 112</span></span>
+  <span><span class="verse-first"><span class="lang-en">Vibhīṣaṇa&#x27;s consecration; Hanumān sent to Sītā</span><span class="lang-sep"> &middot; </span><span class="lang-mr">विभीषणाचा राज्याभिषेक; हनुमान् सीतेकडे पाठविला</span></span></span>
+</a>
+<a class="verse-link" href="sarga-113/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 113</span><span class="bl-mr lang-mr">सर्ग 113</span></span>
+  <span><span class="verse-first"><span class="lang-en">Hanumān brings Rāma&#x27;s victory tidings to Sītā</span><span class="lang-sep"> &middot; </span><span class="lang-mr">हनुमान् सीतेला रामाच्या विजयाची वार्ता देतो</span></span></span>
+</a>
+<a class="verse-link" href="sarga-114/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 114</span><span class="bl-mr lang-mr">सर्ग 114</span></span>
+  <span><span class="verse-first"><span class="lang-en">Sītā is brought before Rāma</span><span class="lang-sep"> &middot; </span><span class="lang-mr">सीता रामासमोर आणली जाते</span></span></span>
+</a>
+<a class="verse-link" href="sarga-115/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 115</span><span class="bl-mr lang-mr">सर्ग 115</span></span>
+  <span><span class="verse-first"><span class="lang-en">Rāma renounces Sītā</span><span class="lang-sep"> &middot; </span><span class="lang-mr">राम सीतेचा त्याग करतो</span></span></span>
+</a>
+<a class="verse-link" href="sarga-116/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 116</span><span class="bl-mr lang-mr">सर्ग 116</span></span>
+  <span><span class="verse-first"><span class="lang-en">The fire ordeal (Agniparikṣā)</span><span class="lang-sep"> &middot; </span><span class="lang-mr">अग्निपरीक्षा</span></span></span>
+</a>
+<a class="verse-link" href="sarga-117/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 117</span><span class="bl-mr lang-mr">सर्ग 117</span></span>
+  <span><span class="verse-first"><span class="lang-en">The gods arrive; Brahmā’s hymn to Rāma as Nārāyaṇa</span><span class="lang-sep"> &middot; </span><span class="lang-mr">देवतांचे आगमन; रामाला नारायण मानून ब्रह्मदेवाचे स्तोत्र</span></span></span>
+</a>
+<a class="verse-link" href="sarga-118/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 118</span><span class="bl-mr lang-mr">सर्ग 118</span></span>
+  <span><span class="verse-first"><span class="lang-en">agniḥ sītām rāmāya arpayati</span><span class="lang-sep"> &middot; </span><span class="lang-mr">अग्नी सीतेला रामाच्या स्वाधीन करतो</span></span></span>
+</a>
+<a class="verse-link" href="sarga-119/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 119</span><span class="bl-mr lang-mr">सर्ग 119</span></span>
+  <span><span class="verse-first"><span class="lang-en">Daśaratha&#x27;s Descent — Maheśvara Brings the King to Bless Rāma, Sītā and Lakṣmaṇa</span><span class="lang-sep"> &middot; </span><span class="lang-mr">दशरथाचे अवतरण — महेश्वर राजाला राम, सीता व लक्ष्मण यांना आशीर्वाद देण्यासाठी आणतो</span></span></span>
+</a>
+<a class="verse-link" href="sarga-120/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 120</span><span class="bl-mr lang-mr">सर्ग 120</span></span>
+  <span><span class="verse-first"><span class="lang-en">Indra revives the fallen vānaras and bears</span><span class="lang-sep"> &middot; </span><span class="lang-mr">इंद्र पडलेल्या वानरांना आणि ऋक्षांना जिवंत करतो</span></span></span>
+</a>
+<a class="verse-link" href="sarga-121/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 121</span><span class="bl-mr lang-mr">सर्ग 121</span></span>
+  <span><span class="verse-first"><span class="lang-en">Rāma declines Vibhīṣaṇa&#x27;s hospitality; the Puṣpaka vimāna is summoned</span><span class="lang-sep"> &middot; </span><span class="lang-mr">राम विभीषणाच्या अतिथ्याचा नकार देतो; पुष्पक विमान बोलावले जाते</span></span></span>
+</a>
+<a class="verse-link" href="sarga-122/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 122</span><span class="bl-mr lang-mr">सर्ग 122</span></span>
+  <span><span class="verse-first"><span class="lang-en">Vibhīṣaṇa honours the vānaras; departure for Ayodhyā</span><span class="lang-sep"> &middot; </span><span class="lang-mr">विभीषण वानरांचा सन्मान करतो; अयोध्येसाठी प्रस्थान</span></span></span>
+</a>
+<a class="verse-link" href="sarga-123/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 123</span><span class="bl-mr lang-mr">सर्ग 123</span></span>
+  <span><span class="verse-first"><span class="lang-en">The aerial journey — the field of war and the places of exile</span><span class="lang-sep"> &middot; </span><span class="lang-mr">आकाशमार्गे प्रवास — रणभूमी आणि वनवासाची ठिकाणे</span></span></span>
+</a>
+<a class="verse-link" href="sarga-124/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 124</span><span class="bl-mr lang-mr">सर्ग 124</span></span>
+  <span><span class="verse-first"><span class="lang-en">Rāma at Bharadvāja&#x27;s hermitage — the sage&#x27;s omniscience and the fruiting trees</span><span class="lang-sep"> &middot; </span><span class="lang-mr">भारद्वाजांच्या आश्रमात राम — ऋषींचे सर्वज्ञत्व आणि फळलेली झाडे</span></span></span>
+</a>
+<a class="verse-link" href="sarga-125/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 125</span><span class="bl-mr lang-mr">सर्ग 125</span></span>
+  <span><span class="verse-first"><span class="lang-en">Hanumān the forerunner — tidings to Guha and Bharata</span><span class="lang-sep"> &middot; </span><span class="lang-mr">हनुमान् अग्रदूत — गुह आणि भरत यांना वार्ता</span></span></span>
+</a>
+<a class="verse-link" href="sarga-126/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 126</span><span class="bl-mr lang-mr">सर्ग 126</span></span>
+  <span><span class="verse-first"><span class="lang-en">Hanumān recounts Rāma&#x27;s forest life to Bharata</span><span class="lang-sep"> &middot; </span><span class="lang-mr">हनुमान् भरताला रामाच्या वनवासाची कथा सांगतो</span></span></span>
+</a>
+<a class="verse-link" href="sarga-127/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 127</span><span class="bl-mr lang-mr">सर्ग 127</span></span>
+  <span><span class="verse-first"><span class="lang-en">Bharata&#x27;s reception of Rāma at Nandigrāma</span><span class="lang-sep"> &middot; </span><span class="lang-mr">नंदिग्रामात भरताचे रामाचे स्वागत</span></span></span>
+</a>
+<a class="verse-link" href="sarga-128/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 128</span><span class="bl-mr lang-mr">सर्ग 128</span></span>
+  <span><span class="verse-first"><span class="lang-en">rāmapaṭṭābhiṣekaḥ</span><span class="lang-sep"> &middot; </span><span class="lang-mr">रामपट्टाभिषेक</span></span></span>
+</a>
+<div class="pagenav"><a href="../kanda-05-sundarakanda/index.html"><div class="lbl"><span class="lang-en">&larr; Previous kāṇḍa</span><span class="lang-sep"> &middot; </span><span class="lang-mr">&larr; मागील काण्ड</span></div><div><span class="lang-en">Sundarakāṇḍa</span><span class="lang-sep"> &middot; </span><span class="lang-mr">सुन्दरकाण्ड</span></div></a><a class="next" href="../kanda-07-uttarakanda/index.html"><div class="lbl"><span class="lang-en">Next kāṇḍa &rarr;</span><span class="lang-sep"> &middot; </span><span class="lang-mr">पुढील काण्ड &rarr;</span></div><div><span class="lang-en">Uttarakāṇḍa</span><span class="lang-sep"> &middot; </span><span class="lang-mr">उत्तरकाण्ड</span></div></a></div>
+
+<div class="jayjay end deva">॥ श्रीरामजयम् ॥</div>
+<div class="footer"><span class="bl-en lang-en">Vālmīki Rāmāyaṇa Study &middot; a local library &mdash; works offline, no internet needed.</span><span class="bl-mr lang-mr">वाल्मीकि रामायण अभ्यास &middot; स्थानिक ग्रंथालय &mdash; ऑफलाइन चालते, इंटरनेट लागत नाही.</span></div>
+</div>
+
+<script>
+(function(){
+  var LANG_KEY = 'ramayana-lang';
+  function applyLang(l){
+    document.body.setAttribute('data-lang', l);
+    var btns = document.querySelectorAll('[data-setlang]');
+    for(var i = 0; i < btns.length; i++)
+      btns[i].classList.toggle('on', btns[i].getAttribute('data-setlang') === l);
+    try { localStorage.setItem(LANG_KEY, l); } catch(e) {}
+  }
+  var initLang = 'both';
+  try { initLang = localStorage.getItem(LANG_KEY) || 'both'; } catch(e) {}
+  applyLang(initLang);
+  document.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('[data-setlang]') : null;
+    if(b) applyLang(b.getAttribute('data-setlang'));
+  });
+})();
+</script>
+
+</body>
+</html>

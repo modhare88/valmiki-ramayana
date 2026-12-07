@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sarga 40 — Ayodhyākāṇḍa</title>
+<style>:root{
+  --paper:#faf6ee; --ink:#2b241c; --muted:#6f6355;
+  --accent:#9a3b1e; --accent-soft:#f5e7d2; --card:#fffdf8;
+  --border:#e5d9c3; --gold:#a8791f;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:Georgia,'Times New Roman','Noto Serif Devanagari','Tiro Devanagari Sanskrit',serif;
+  line-height:1.7;font-size:17px}
+.deva{font-family:'Tiro Devanagari Sanskrit','Noto Sans Devanagari','Noto Serif Devanagari','Kokila','Mangal',serif}
+.wrap{max-width:780px;margin:0 auto;padding:1.25rem 1.25rem 4rem}
+a{color:var(--accent)}
+.apphead{display:flex;align-items:center;justify-content:space-between;gap:.6rem;
+  padding:.9rem 0;border-bottom:1px solid var(--border);margin-bottom:1.2rem}
+.apphead a.brand{text-decoration:none;color:var(--ink);font-weight:bold;font-size:1.1rem}
+.apphead a.brand span{color:var(--accent)}
+.topbar{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;
+  font-size:.95rem;margin-bottom:.6rem}
+.topbar .crumb{color:var(--muted);text-decoration:none}
+.topbar .crumb:hover{color:var(--accent)}
+.topbar .here{font-weight:bold}
+.speaker{display:inline-block;background:var(--accent-soft);color:var(--accent);
+  border-radius:20px;padding:.25rem 1rem;font-size:.95rem;margin-bottom:.8rem}
+.verse-block{background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:1.75rem 1.5rem;text-align:center;margin:1.5rem 0;box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.verse-deva{font-size:1.65rem;line-height:2.1;color:var(--ink)}
+.verse-iast{font-style:italic;color:var(--muted);margin-top:.9rem;line-height:1.9}
+.verse-trans{margin-top:1rem;padding-top:1rem;border-top:1px dashed var(--border);
+  font-size:1.05rem;text-align:left}
+.verse-vigraha{margin-top:.9rem;padding:.8rem 1rem;background:#f7f1e3;border-radius:8px;text-align:left}
+.verse-vigraha .lbl{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:.3rem}
+.verse-vigraha .deva{font-size:1.15rem;line-height:2}
+.vig-iast{font-style:italic;color:var(--muted);font-size:.9rem;margin-top:.3rem}
+.trans-label{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:.2rem}
+.lang-mr{margin-top:.7rem}
+body[data-lang="en"] .lang-mr{display:none}
+body[data-lang="mr"] .lang-en{display:none}
+body[data-lang="en"] .lang-sep,body[data-lang="mr"] .lang-sep{display:none}
+h2 .lang-mr,h3 .lang-mr{font-weight:normal}
+.langset{display:flex;gap:.25rem;background:var(--accent-soft);border-radius:20px;padding:.2rem}
+.langset button{border:0;background:transparent;border-radius:14px;padding:.25rem .7rem;
+  font-size:.8rem;cursor:pointer;color:var(--muted);font-family:inherit}
+.langset button.on{background:var(--card);color:var(--accent);font-weight:bold;
+  box-shadow:0 1px 3px rgba(0,0,0,.12)}
+h1{font-size:1.9rem;margin:.4rem 0 .2rem}
+h2{font-size:1.3rem;color:var(--accent);margin:2.2rem 0 .8rem;
+  padding-bottom:.3rem;border-bottom:2px solid var(--accent-soft)}
+.meta{color:var(--muted);font-size:.95rem}
+.themes{margin:0 0 1rem;padding-left:1.2rem}
+.themes li{margin:.3rem 0}
+.word{background:var(--card);border:1px solid var(--border);border-radius:10px;
+  padding:1rem 1.1rem;margin:0 0 .9rem}
+.word-head{display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap}
+.word-deva{font-size:1.35rem;font-weight:bold;color:var(--accent)}
+.word-iast{font-style:italic;color:var(--muted)}
+.word-grammar{display:inline-block;font-size:.8rem;background:var(--accent-soft);
+  color:#7a4a12;border-radius:20px;padding:.1rem .7rem;margin:.5rem 0}
+.word-meaning{margin:.4rem 0}
+.word-form{font-size:.85rem;color:var(--muted);font-style:italic}
+.word-usage{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:.7rem .9rem;margin-top:.7rem}
+.word-usage .deva{font-size:1.1rem}
+.usage-iast{font-style:italic;color:var(--muted);font-size:.92rem}
+.usage-meaning{font-size:.95rem}
+.commentary{background:var(--card);border:1px solid var(--border);border-radius:10px;
+  padding:1rem 1.2rem;margin:0 0 .9rem}
+.commentary .src{font-weight:bold;color:var(--accent);font-size:.95rem;
+  text-transform:uppercase;letter-spacing:.04em}
+.ch-card{display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:1.4rem;margin:0 0 1rem;text-decoration:none;color:var(--ink);
+  box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.ch-card:hover{border-color:var(--accent)}
+.ch-card h3{margin:0 0 .2rem;font-size:1.4rem;color:var(--accent)}
+.ch-card .deva{font-size:1.2rem;color:var(--muted)}
+.verse-link{display:flex;gap:1rem;align-items:baseline;background:var(--card);
+  border:1px solid var(--border);border-radius:10px;padding:.9rem 1.1rem;
+  margin:0 0 .7rem;text-decoration:none;color:var(--ink)}
+.verse-link:hover{border-color:var(--accent)}
+.verse-num{font-weight:bold;color:var(--accent);min-width:5.5rem;flex-shrink:0}
+.verse-first{font-size:1.05rem}
+.pagenav{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:2.5rem}
+.pagenav a{display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:10px;padding:.8rem 1rem;text-decoration:none;color:var(--ink)}
+.pagenav a:hover{border-color:var(--accent)}
+.pagenav .lbl{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.pagenav .next{text-align:right}
+.footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);
+  color:var(--muted);font-size:.85rem;text-align:center}
+.catch{font-size:1.25rem;color:var(--accent);margin:2.2rem 0 .7rem;
+  padding-bottom:.25rem;border-bottom:2px solid var(--accent-soft)}
+.recnote{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:.7rem .9rem;margin:1rem 0;font-size:.95rem}
+@media (max-width:600px){ .verse-deva{font-size:1.35rem} h1{font-size:1.5rem} }
+@media print{ .apphead,.pagenav{display:none} }
+.jayjay{text-align:center;color:var(--accent);font-size:1.2rem;letter-spacing:.02em;margin:.2rem 0 1.1rem}
+.jayjay.end{margin:2rem 0 1rem}
+.goto{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin:.9rem 0 .4rem;font-size:.92rem;color:var(--muted)}
+.goto select,.goto input{font:inherit;font-size:.92rem;padding:.2rem .5rem;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--ink)}
+.goto input{width:4.5rem}.goto button{font:inherit;font-size:.88rem;border:0;border-radius:14px;padding:.25rem .9rem;background:var(--accent);color:#fff;cursor:pointer}
+body[data-lang="both"] .goto .bl-mr{display:inline;margin:0}body[data-lang="both"] .goto .bl-mr::before{content:" / ";opacity:.6}
+body[data-lang="both"] .verse-num .bl-mr,body[data-lang="both"] .meta .bl-mr{display:inline;margin-top:0}
+body[data-lang="both"] .verse-num .bl-mr::before,body[data-lang="both"] .meta .bl-mr::before{content:" / ";font-weight:normal;opacity:.6}
+body[data-lang="both"] .tag .bl-mr,body[data-lang="both"] .toc a .bl-mr{display:inline;margin:0}
+body[data-lang="both"] .tag .bl-mr::before,body[data-lang="both"] .toc a .bl-mr::before{content:" / ";opacity:.6}
+body[data-lang="both"] .verse-link{flex-wrap:wrap;row-gap:.3rem}body[data-lang="both"] .verse-link .verse-num{min-width:0}
+body[data-lang="both"] .verse-link>span:last-child{flex:1 1 16rem}
+/*CSS-POLISH-2*/body[data-lang="both"] .bl-mr{display:block;margin-top:.12em}/*CSS-BLOCK*/</style>
+</head>
+<body data-lang="both">
+<div class="wrap">
+<div class="apphead">
+  <a class="brand" href="../../index.html"><span>&#x0950;</span> <span class="lang-en">Vālmīki Rāmāyaṇa Study</span><span class="lang-sep"> &middot; </span><span class="lang-mr">वाल्मीकि रामायण अभ्यास</span></a>
+  <div class="langset" role="group" aria-label="Language">
+    <button type="button" data-setlang="en">EN</button><button type="button" data-setlang="both" class="on">EN + मराठी</button><button type="button" data-setlang="mr">मराठी</button>
+  </div>
+</div>
+<div class="jayjay deva">॥ श्रीरामजयम् ॥</div>
+
+<div class="topbar">
+  <a class="crumb" href="../../index.html"><span class="lang-en">Vālmīki Rāmāyaṇa</span><span class="lang-sep"> &middot; </span><span class="lang-mr">वाल्मीकि रामायण</span></a><span>&rsaquo;</span>
+  <a class="crumb" href="../index.html"><span class="lang-en">Ayodhyākāṇḍa</span><span class="lang-sep"> &middot; </span><span class="lang-mr">अयोध्याकाण्ड</span></a><span>&rsaquo;</span>
+  <span class="here"><span class="lang-en">Sarga 40</span><span class="lang-sep"> &middot; </span><span class="lang-mr">सर्ग 40</span></span>
+</div>
+<h1><span class="lang-en">Sarga 40: The departure for the forest</span><span class="lang-sep"> &middot; </span><span class="lang-mr">सर्ग 40: वनाकडे प्रस्थान</span></h1>
+<p class="meta"><span class="bl-en lang-en">Ayodhyākāṇḍa &middot; 51 verses</span><span class="bl-mr lang-mr">अयोध्याकाण्ड · 51 श्लोक</span></p>
+<div class="lang-en"><div class="trans-label">English</div><p>Rāma, Sītā and Lakṣmaṇa, folded-palmed, forlorn, clasp the king and circumambulate him. Taking leave, righteous Rāghava with Sītā bows to his grief-dazed mother; Lakṣmaṇa follows, bowing to Kausalyā, then clasping Sumitrā&#x27;s feet. Weeping, Sumitrā kisses his head and speaks for his welfare: born for forest-dwelling, deeply attached to loved ones, never be careless toward brother Rāma departing. In adversity or prosperity he is your refuge, sinless one; obedience to the eldest is the virtuous&#x27; dharma. Charity, consecration in sacrifices, body-yielding in battles — this family&#x27;s ancient fitting tradition. Having said this to Lakṣmaṇa, Sumitrā again and again says to beloved ready Rāma, &#x27;Go, go.&#x27; Know Rāma as Daśaratha, me as Janaka&#x27;s daughter, the forest as Ayodhyā; go in peace, child. Then humble, courteous Sumantra, folded-palmed like Mātali to Indra, speaks to Kākutstha&#x27;s scion: mount the chariot, illustrious prince, blessings; I shall swiftly convey you where you bid, Rāma. Fourteen years you must dwell in the forest, as the queen directed; those are to be commenced. Lovely-limbed Sītā, adorned, cheerful-minded, mounts the sun-like chariot; then the brothers Rāma and Lakṣmaṇa swiftly mount the fire-like, gold-decked chariot. The father-in-law gave Sītā, following her husband, clothes and ornaments reckoned for the forest years; likewise weapons, armours, shields and hand-guards for the brothers, placed in the chariot&#x27;s middle. Seeing Sītā-third mounted, Sumantra drove the honoured wind-swift horses briskly. As Rāghava set out for the great forest for long, the city swooned, men lost strength. The city became flurried, distressed — elephants maddened, mighty roar of horse-bells&#x27; tinkling. Then the city, young and old, extremely afflicted, ran after Rāma alone like heat-tormented men for water. Clinging at sides and behind, faces tear-filled, heaving deep, all said to him: &#x27;Rein the horses, charioteer, go slowly slowly; we would see Rāma&#x27;s face — soon it will be hard for us to see.&#x27; Iron must be Rāma&#x27;s mother&#x27;s heart, no doubt — seeing godlike Rāma go to the forest, it breaks not. Accomplished indeed is Vaidehī, following her husband like a shadow, devoted to dharma, as sunlight leaves not Meru. O Lakṣmaṇa, fulfilled, you shall ever serve your pleasant-speaking godlike brother. Great is your attainment, great your prosperity, and heaven&#x27;s path — that you follow him. Thus speaking, following beloved Ikṣvāku&#x27;s delight, the men could not bear the coming tears. Then the king, desolate-minded, saying &#x27;I would see my beloved son,&#x27; surrounded by distressed women, came out of the palace. In front was heard the loud wail of weeping women, like cow-elephants&#x27; cry when the great bull is bound. The glorious Kākutstha king, the father, then shrank like the full moon eclipsed by Rāhu in time. Glorious inconceivable-souled Daśaratha&#x27;s son Rāma urged the charioteer, &#x27;Drive swiftly.&#x27; &#x27;Drive!&#x27; said Rāma to the charioteer, &#x27;Stay!&#x27; said the people then; urged on the road, the charioteer could do neither. As mighty-armed Rāma departed, the raised earth-dust subsided with the fallen tears of citizens. At Rāghava&#x27;s departure the city, drenched with weeping tears, crying &#x27;Alas alas,&#x27; insensate, became deeply tormented. From women&#x27;s eyes fell anguish-born tears, like water from lotuses shaken by fishes&#x27; stirring. Seeing the city of one mind, the glorious king fell with grief like a tree with severed root. Then behind Rāma arose men&#x27;s tumultuous roar, seeing the king sinking, deeply grieved. Some cried &#x27;O Rāma,&#x27; others &#x27;O Rāma&#x27;s mother,&#x27; wailing loudly, making the inner apartments weep. Looking back, Rāma saw the dejected, disturbed-minded king and mother following on the road. Like a foal bound by rope, restrained by dharma&#x27;s noose, he could not clearly see his mother. Seeing them — worthy of vehicles, now on foot, used to comforts, undeserving of sorrow — he urged the charioteer, &#x27;Go swiftly.&#x27; The tiger among men could not endure that painful sight of father and mother, like an elephant tormented by goads. Like an affectionate cow with bound calf coming to the shed for its calf, Rāma&#x27;s mother ran after. Thus weeping Kausalyā running after the chariot, crying &#x27;Rāma, Rāma! O Sītā, O Lakṣmaṇa!&#x27; shedding eye-born water for their sake, like dancing — the mother he repeatedly beheld. &#x27;Stay!&#x27; cried the king, &#x27;Go, go!&#x27; said Rāghava; Sumantra&#x27;s mind became as between two wheels. &#x27;I did not hear — even if reproached, you shall tell the king so; prolonged suffering is most sinful,&#x27; said Rāma to him. Obeying Rāma&#x27;s word, taking leave of the people, the charioteer hastened the horses, though galloping, more swiftly. The king&#x27;s people turned back, having circumambulated Rāma; but mentally, with tear-floods, the men turned not back. &#x27;Whom one wishes to return, him one should not follow far&#x27; — thus the ministers spoke to great king Daśaratha. Hearing their all-virtuous word, the king, body perspiring, form dejected, piteous, with wives, stood gazing at that son.</p></div><div class="lang-mr"><div class="trans-label">मराठी</div><p>राम, सीता आणि लक्ष्मण, हात जोडून, उदास, राजाला आलिंगन देऊन त्याची प्रदक्षिणा करतात. निरोप घेत, धर्मात्मा राघव सीतेसह आपल्या शोकग्रस्त मातेला नमन करतो; लक्ष्मण मागोमाग, कौसल्येला नमन करून, मग सुमित्रेच्या पायांना स्पर्श करतो. रडत, सुमित्रा त्याच्या डोक्याचे चुंबन घेते आणि त्याच्या कल्याणासाठी बोलते: वनवासासाठी जन्मलेला, प्रियजनांशी खोल आसक्त, निघणाऱ्या बंधू रामाप्रती कधीही बेफिकीर राहू नकोस. संकटात किंवा समृद्धीत तो तुझा आश्रय आहे, हे निष्पापा; ज्येष्ठाची आज्ञा पाळणे हाच पुण्यवानांचा धर्म आहे. दान, यज्ञांत अभिषेक, युद्धांत शरीरार्पण — या कुळाची प्राचीन योग्य परंपरा. लक्ष्मणाला हे सांगून सुमित्रा पुन्हा पुन्हा तयार प्रिय रामाला म्हणते, &#x27;जा, जा.&#x27; रामाला दशरथ जाण, मला जनककन्या जाण, वनाला अयोध्या जाण; शांतीने जा, बाळा. मग नम्र, सभ्य सुमंत्र, इंद्रापुढे मातलीप्रमाणे हात जोडून, काकुत्स्थवंशजाला म्हणतो: रथावर चढ, हे थोर राजकुमारा, शुभाशीर्वाद; जिथे सांगशील तिथे मी तुला वेगाने नेईन, रामा. राणीने सांगितल्याप्रमाणे तुला चौदा वर्षे वनात राहावे लागेल; ती सुरू करावयाची आहेत. सुंदर अंगांची सीता, अलंकृत, आनंदी मनाची, सूर्यसमान रथावर चढते; मग बंधू राम आणि लक्ष्मण अग्नीसमान, सुवर्णसजवलेल्या रथावर वेगाने चढतात. सासऱ्याने पतीमागे जाणाऱ्या सीतेला वनवर्षांपुरती मोजलेली वस्त्रे आणि अलंकार दिले; तसेच बंधूंसाठी शस्त्रे, कवचे, ढाली आणि हस्तत्राणे, रथाच्या मधोमध ठेवलेली. सीतेसह तिघे चढलेले पाहून सुमंत्राने सन्मानित वायुवेगवान घोडे जोरात हाकले. राघव दीर्घकाळासाठी महावनाकडे निघाला तेव्हा शहर मूर्च्छित झाले, माणसांचे बळ गेले. शहर गोंधळले, दुःखी — हत्ती मदोन्मत्त, घोडघंटांच्या घणघणाटाचा मोठा गर्जना. मग शहर, तरुण आणि वृद्ध, अत्यंत दुःखी, एकट्या रामामागे धावले, जसे उष्णतेने त्रस्त माणसे पाण्यासाठी. बाजूंनी आणि मागून चिकटून, अश्रूंनी भरलेले चेहरे, खोल उसासे टाकत, सर्व त्याला म्हणाले: &#x27;घोडे आवर, सारथ्या, हळू हळू जा; आम्हाला रामाचे मुख पाहू दे — लवकरच ते पाहणे आमच्यासाठी कठीण होईल.&#x27; रामाच्या आईचे हृदय लोखंडाचे असावे, निःसंशय — देवसमान राम वनात जाताना पाहून ते तुटत नाही. वैदेही खरोखरच कृतकृत्य, पतीमागे सावलीप्रमाणे जाणारी, धर्मनिष्ठ, जशी सूर्यप्रकाश मेरू सोडत नाही. हे लक्ष्मणा, कृतार्थ, तू आपल्या मधुरभाषी देवसमान बंधूची सेवा कायम करशील. महान आहे तुझी प्राप्ती, महान तुझी समृद्धी, आणि स्वर्गाचा मार्ग — की तू त्याच्यामागे जातोस. असे बोलत, प्रिय इक्ष्वाकूनंदनामागे जाताना, माणसे येणारे अश्रू सहन करू शकली नाहीत. मग राजा, उदास मनाचा, &#x27;माझा प्रिय पुत्र पाहावा&#x27; म्हणत, दुःखी स्त्रियांनी वेढलेला, राजवाड्याबाहेर आला. समोर रडणाऱ्या स्त्रियांचा मोठा विलाप ऐकू आला, जसा महावृषभ बांधला जातो तेव्हा गजेंद्रणींचा आक्रोश. थोर काकुत्स्थ राजा, पिता, मग वेळी राहूने ग्रासलेल्या पूर्ण चंद्राप्रमाणे क्षीण झाला. थोर अगम्यात्मा दशरथाचा पुत्र रामाने सारथ्याला सांगितले, &#x27;वेगाने हाक.&#x27; &#x27;हाक!&#x27; राम सारथ्याला म्हणाला, &#x27;थांब!&#x27; लोक तेव्हा म्हणाले; रस्त्यावर हाकलेला सारथी दोन्ही करू शकला नाही. महाबाहू राम निघाला तेव्हा उडालेली पृथ्वीची धूळ नागरिकांच्या पडलेल्या अश्रूंसह बसली. राघवाच्या प्रस्थानावर शहर, रडण्याच्या अश्रूंनी भिजलेले, &#x27;हाय हाय&#x27; ओरडत, बेशुद्ध, खोल छळले गेले. स्त्रियांच्या डोळ्यांतून दुःखजन्य अश्रू पडले, जसे माशांच्या हालचालीने हललेल्या कमळांतून पाणी. शहर एकमताचे पाहून थोर राजा शोकाने पडला, जसा मुळ तुटलेला वृक्ष. मग रामामागे माणसांचा गोंधळमय गर्जना उठला, राजा बुडताना पाहून, खोल दुःखी. काही &#x27;हे रामा&#x27; ओरडले, इतर &#x27;हे रामाच्या आई&#x27; मोठ्याने विलाप करत, अंतःपुराला रडवत. मागे वळून पाहत, रामाने उदास, अस्वस्थ मनाचा राजा आणि आई रस्त्यावर मागोमाग येताना पाहिले. दोरीने बांधलेल्या शिंगराप्रमाणे, धर्माच्या पाशाने रोखलेला, तो आपल्या आईला स्पष्ट पाहू शकला नाही. त्यांना — वाहनांना योग्य, आता पायी, सुखांना सवयीचे, दुःखाला अपात्र — पाहून त्याने सारथ्याला सांगितले, &#x27;वेगाने जा.&#x27; नरश्रेष्ठाला पिता आणि आईचे ते दुःखद दृश्य सहन झाले नाही, जसा अंकुशांनी छळलेला हत्ती. बांधलेल्या वासरासह गोठ्यात येणाऱ्या प्रेमळ गाईप्रमाणे रामाची आई मागोमाग धावली. अशा प्रकारे रडणारी कौसल्या रथामागे धावत, &#x27;राम, राम! हे सीता, हे लक्ष्मणा!&#x27; ओरडत, त्यांच्यासाठी डोळ्यांतून पाणी ढाळत, नाचत असल्याप्रमाणे — आईला तो पुन्हा पुन्हा पाहत होता. &#x27;थांब!&#x27; राजा ओरडला, &#x27;जा, जा!&#x27; राघव म्हणाला; सुमंत्राचे मन दोन चाकांमधल्याप्रमाणे झाले. &#x27;मी ऐकले नाही — जरी दोष दिला तरी, तू राजाला तसे सांगशील; दीर्घ दुःख सर्वात पापमय आहे,&#x27; राम त्याला म्हणाला. रामाचे वचन पाळून, लोकांचा निरोप घेऊन, सारथ्याने घोडे वेगाने हाकले, जरी धावत असले तरी, अधिक वेगाने. राजाचे लोक परत वळले, रामाची प्रदक्षिणा करून; पण मानसिकदृष्ट्या, अश्रूपुरांसह, माणसे परत वळली नाहीत. &#x27;ज्याला परत यावे असे वाटते, त्याच्यामागे फार दूर जाऊ नये&#x27; — असे मंत्री महा राजा दशरथाला म्हणाले. त्यांचे सर्वपुण्यशब्द ऐकून राजा, शरीर घामेजलेले, रूप उदास, दयनीय, पत्नींसह, त्या पुत्राकडे पाहत उभा राहिला.</p></div>
+<form class="goto" data-pat="verse-{k}.html" data-min="1" data-max="51"><span><span class="bl-en lang-en">Go to</span><span class="bl-mr lang-mr">येथे जा</span>:</span><label><span class="bl-en lang-en">verse</span><span class="bl-mr lang-mr">श्लोक</span> <input name="k" type="number" min="1" max="51" required></label><button type="submit"><span class="bl-en lang-en">Go</span><span class="bl-mr lang-mr">जा</span></button></form>
+<h2><span class="lang-en">Verses</span><span class="lang-mr"><br>श्लोक</span></h2>
+
+<a class="verse-link" href="verse-1.html">
+  <span class="verse-num">2.40.1</span>
+  <span><span class="deva verse-first">अथ रामश्च सीता च लक्ष्मणश्च कृताञ्जलिः।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-2.html">
+  <span class="verse-num">2.40.2</span>
+  <span><span class="deva verse-first">तं चापि समनुज्ञाप्य धर्मज्ञः सीतया सह।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-3.html">
+  <span class="verse-num">2.40.3</span>
+  <span><span class="deva verse-first">अन्वक्षं लक्ष्मणो भ्रातुः कौशल्यामभ्यवादयत्।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-4.html">
+  <span class="verse-num">2.40.4</span>
+  <span><span class="deva verse-first">तं वन्दमानं रुदती माता सौमित्रिमब्रवीत्।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-5.html">
+  <span class="verse-num">2.40.5</span>
+  <span><span class="deva verse-first">सृष्टस्त्वं वनवासाय स्वनुरक्तः सुहृज्जने।</span> <span class="meta">· <span class="deva">सुमित्रा</span></span></span>
+</a>
+<a class="verse-link" href="verse-6.html">
+  <span class="verse-num">2.40.6</span>
+  <span><span class="deva verse-first">व्यसनी वा समृद्धो वा गतिरेष तवानघ।</span> <span class="meta">· <span class="deva">सुमित्रा</span></span></span>
+</a>
+<a class="verse-link" href="verse-7.html">
+  <span class="verse-num">2.40.7</span>
+  <span><span class="deva verse-first">इदं हि वृत्तमुचितं कुलस्यास्य सनातनम्।</span> <span class="meta">· <span class="deva">सुमित्रा</span></span></span>
+</a>
+<a class="verse-link" href="verse-8.html">
+  <span class="verse-num">2.40.8</span>
+  <span><span class="deva verse-first">लक्ष्मणं त्वेवमुक्त्वा सा संसिद्धं प्रियराघवम्।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-9.html">
+  <span class="verse-num">2.40.9</span>
+  <span><span class="deva verse-first">रामं दशरथं विद्धि मां विद्धि जनकात्मजाम्।</span> <span class="meta">· <span class="deva">सुमित्रा</span></span></span>
+</a>
+<a class="verse-link" href="verse-10.html">
+  <span class="verse-num">2.40.10</span>
+  <span><span class="deva verse-first">ततः सुमन्त्रः काकुत्स्थं प्राञ्जलिर्वाक्यमब्रवीत्।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-11.html">
+  <span class="verse-num">2.40.11</span>
+  <span><span class="deva verse-first">रथमरोह भद्रं ते राजपुत्र महायशः।</span> <span class="meta">· <span class="deva">सुमन्त्रः</span></span></span>
+</a>
+<a class="verse-link" href="verse-12.html">
+  <span class="verse-num">2.40.12</span>
+  <span><span class="deva verse-first">चतुर्दश हि वर्षाणि वस्तव्यानि वने त्वया।</span> <span class="meta">· <span class="deva">सुमन्त्रः</span></span></span>
+</a>
+<a class="verse-link" href="verse-13.html">
+  <span class="verse-num">2.40.13</span>
+  <span><span class="deva verse-first">तं रथं सूर्यसङ्काशं सीता हृष्टेन चेतसा।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-14.html">
+  <span class="verse-num">2.40.14</span>
+  <span><span class="deva verse-first">अथ ज्वलनसङ्काशं चामीकरविभूषितम्।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-15.html">
+  <span class="verse-num">2.40.15</span>
+  <span><span class="deva verse-first">वनवासं हि संख्याय वासांस्याभरणानि च।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-16.html">
+  <span class="verse-num">2.40.16</span>
+  <span><span class="deva verse-first">तथैवायुधजालानि भ्रातृभ्यां कवचानि च।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-17.html">
+  <span class="verse-num">2.40.17</span>
+  <span><span class="deva verse-first">सीतातृतीयानारूढान् दृष्ट्वा धृष्टमचोदयत्।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-18.html">
+  <span class="verse-num">2.40.18</span>
+  <span><span class="deva verse-first">प्रतियाते महारण्यं चिररात्राय राघवे।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-19.html">
+  <span class="verse-num">2.40.19</span>
+  <span><span class="deva verse-first">तत्समाकुलसम्भ्रान्तं मत्तसङ्कुपितद्विपम्।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-20.html">
+  <span class="verse-num">2.40.20</span>
+  <span><span class="deva verse-first">ततः सबालवृद्धा सा पुरी परमपीडिता।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-21.html">
+  <span class="verse-num">2.40.21</span>
+  <span><span class="deva verse-first">पार्श्वतः पृष्ठतश्चापि लम्बमानास्तदुन्मुखाः।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-22.html">
+  <span class="verse-num">2.40.22</span>
+  <span><span class="deva verse-first">संयच्छ वाजिनां रश्मीन् सूत याहि शनैः शनैः।</span> <span class="meta">· <span class="deva">पौराः</span></span></span>
+</a>
+<a class="verse-link" href="verse-23.html">
+  <span class="verse-num">2.40.23</span>
+  <span><span class="deva verse-first">आयसं हृदयं नूनं राममातुरसंशयम्।</span> <span class="meta">· <span class="deva">पौराः</span></span></span>
+</a>
+<a class="verse-link" href="verse-24.html">
+  <span class="verse-num">2.40.24</span>
+  <span><span class="deva verse-first">कृतकृत्या हि वैदेही छायेवानुगता पतिम्।</span> <span class="meta">· <span class="deva">पौराः</span></span></span>
+</a>
+<a class="verse-link" href="verse-25.html">
+  <span class="verse-num">2.40.25</span>
+  <span><span class="deva verse-first">अहो लक्ष्मण सिद्धार्थः सततं प्रियवादिनम्।</span> <span class="meta">· <span class="deva">पौराः</span></span></span>
+</a>
+<a class="verse-link" href="verse-26.html">
+  <span class="verse-num">2.40.26</span>
+  <span><span class="deva verse-first">महत्येषा हि ते सिद्धिरेष चाभ्युदयो महान्।</span> <span class="meta">· <span class="deva">पौराः</span></span></span>
+</a>
+<a class="verse-link" href="verse-27.html">
+  <span class="verse-num">2.40.27</span>
+  <span><span class="deva verse-first">एवं वदन्तस्ते सोढुं न शेकुर्बाष्पमागतम्।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-28.html">
+  <span class="verse-num">2.40.28</span>
+  <span><span class="deva verse-first">अथ राजा वृतः स्त्रीभिर्दीनाभिर्दीनचेतनः।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-29.html">
+  <span class="verse-num">2.40.29</span>
+  <span><span class="deva verse-first">शुश्रुवे चाग्रतः स्त्रीणां रुदन्तीनां महास्वनः।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-30.html">
+  <span class="verse-num">2.40.30</span>
+  <span><span class="deva verse-first">पिता हि राजा काकुत्स्थः श्रीमान् सन्नस्तदाभवत्।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-31.html">
+  <span class="verse-num">2.40.31</span>
+  <span><span class="deva verse-first">स च श्रीमानचिन्त्यात्मा रामो दशरथात्मजः।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-32.html">
+  <span class="verse-num">2.40.32</span>
+  <span><span class="deva verse-first">रामो याहीति सूतं तं तिष्ठेति स जनस्तदा।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-33.html">
+  <span class="verse-num">2.40.33</span>
+  <span><span class="deva verse-first">निर्गच्छति महाबाहौ रामे पौरजनाश्रुभिः।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-34.html">
+  <span class="verse-num">2.40.34</span>
+  <span><span class="deva verse-first">रुदिताश्रुपरिद्यूनं हाहाकृतमचेतनम्।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-35.html">
+  <span class="verse-num">2.40.35</span>
+  <span><span class="deva verse-first">सुस्राव नयनैः स्त्रीणामस्रमायाससम्भवम्।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-36.html">
+  <span class="verse-num">2.40.36</span>
+  <span><span class="deva verse-first">दृष्ट्वा तु नृपतिः श्रीमानेकचित्तगतं पुरम्।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-37.html">
+  <span class="verse-num">2.40.37</span>
+  <span><span class="deva verse-first">ततो हलहलाशब्दो जज्ञे रामस्य पृष्ठतः।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-38.html">
+  <span class="verse-num">2.40.38</span>
+  <span><span class="deva verse-first">हा रामेति जनाः केचिद्राममातेति चापरे।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-39.html">
+  <span class="verse-num">2.40.39</span>
+  <span><span class="deva verse-first">अन्वीक्षमाणो रामस्तु विषण्णं भ्रान्तचेतसम्।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-40.html">
+  <span class="verse-num">2.40.40</span>
+  <span><span class="deva verse-first">स बद्ध इव पाशेन किशोरो मातरं यथा।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-41.html">
+  <span class="verse-num">2.40.41</span>
+  <span><span class="deva verse-first">पदातिनौ च यानार्हावदुःखार्हौ सुखोचितौ।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-42.html">
+  <span class="verse-num">2.40.42</span>
+  <span><span class="deva verse-first">न हि तत्पुरुषव्याघ्रो दुःखदं दर्शनं पितुः।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-43.html">
+  <span class="verse-num">2.40.43</span>
+  <span><span class="deva verse-first">प्रत्यगारमिवायान्ती वत्सला वत्सकारणात्।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-44.html">
+  <span class="verse-num">2.40.44</span>
+  <span><span class="deva verse-first">तथा रुदन्तीं कौसल्यां रथं तमनुधावतीम्।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-45.html">
+  <span class="verse-num">2.40.45</span>
+  <span><span class="deva verse-first">रामलक्ष्मणसीतार्थं स्रवन्तीं वारि नेत्रजम्।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-46.html">
+  <span class="verse-num">2.40.46</span>
+  <span><span class="deva verse-first">तिष्ठेति राजा चुक्रोश याहि याहीति राघवः।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-47.html">
+  <span class="verse-num">2.40.47</span>
+  <span><span class="deva verse-first">नाश्रौषमिति राजानमुपालब्धोऽपि वक्ष्यसि।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-48.html">
+  <span class="verse-num">2.40.48</span>
+  <span><span class="deva verse-first">रामस्य स वचः कुर्वन्ननुज्ञाप्य च तं जनम्।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-49.html">
+  <span class="verse-num">2.40.49</span>
+  <span><span class="deva verse-first">न्यवर्तत जनो राज्ञो रामं कृत्वा प्रदक्षिणम्।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-50.html">
+  <span class="verse-num">2.40.50</span>
+  <span><span class="deva verse-first">यमिच्छेत्पुनरायान्तं नैनं दूरमनुव्रजेत्।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-51.html">
+  <span class="verse-num">2.40.51</span>
+  <span><span class="deva verse-first">तेषां वचः सर्वगुणोपपन्नं</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+
+<div class="jayjay end deva">॥ श्रीरामजयम् ॥</div>
+<div class="footer"><span class="bl-en lang-en">Vālmīki Rāmāyaṇa Study &middot; a local library &mdash; works offline, no internet needed.</span><span class="bl-mr lang-mr">वाल्मीकि रामायण अभ्यास &middot; स्थानिक ग्रंथालय &mdash; ऑफलाइन चालते, इंटरनेट लागत नाही.</span></div>
+</div>
+
+<script>
+(function(){
+  var LANG_KEY = 'ramayana-lang';
+  function applyLang(l){
+    document.body.setAttribute('data-lang', l);
+    var btns = document.querySelectorAll('[data-setlang]');
+    for(var i = 0; i < btns.length; i++)
+      btns[i].classList.toggle('on', btns[i].getAttribute('data-setlang') === l);
+    try { localStorage.setItem(LANG_KEY, l); } catch(e) {}
+  }
+  var initLang = 'both';
+  try { initLang = localStorage.getItem(LANG_KEY) || 'both'; } catch(e) {}
+  applyLang(initLang);
+  document.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('[data-setlang]') : null;
+    if(b) applyLang(b.getAttribute('data-setlang'));
+  });
+})();
+</script>
+
+<script>(function(){document.querySelectorAll('form.goto').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();
+var k=parseInt(f.k.value,10),m=parseInt(f.getAttribute('data-max'),10),n=parseInt(f.getAttribute('data-min'),10)||1;
+if(!k||k<n||k>m){f.k.setCustomValidity(n+'–'+m);f.k.reportValidity();return;}f.k.setCustomValidity('');
+location.href=f.getAttribute('data-pat').replace('{k}',k);});});})();</script>
+</body>
+</html>

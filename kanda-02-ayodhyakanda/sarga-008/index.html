@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sarga 8 — Ayodhyākāṇḍa</title>
+<style>:root{
+  --paper:#faf6ee; --ink:#2b241c; --muted:#6f6355;
+  --accent:#9a3b1e; --accent-soft:#f5e7d2; --card:#fffdf8;
+  --border:#e5d9c3; --gold:#a8791f;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:Georgia,'Times New Roman','Noto Serif Devanagari','Tiro Devanagari Sanskrit',serif;
+  line-height:1.7;font-size:17px}
+.deva{font-family:'Tiro Devanagari Sanskrit','Noto Sans Devanagari','Noto Serif Devanagari','Kokila','Mangal',serif}
+.wrap{max-width:780px;margin:0 auto;padding:1.25rem 1.25rem 4rem}
+a{color:var(--accent)}
+.apphead{display:flex;align-items:center;justify-content:space-between;gap:.6rem;
+  padding:.9rem 0;border-bottom:1px solid var(--border);margin-bottom:1.2rem}
+.apphead a.brand{text-decoration:none;color:var(--ink);font-weight:bold;font-size:1.1rem}
+.apphead a.brand span{color:var(--accent)}
+.topbar{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;
+  font-size:.95rem;margin-bottom:.6rem}
+.topbar .crumb{color:var(--muted);text-decoration:none}
+.topbar .crumb:hover{color:var(--accent)}
+.topbar .here{font-weight:bold}
+.speaker{display:inline-block;background:var(--accent-soft);color:var(--accent);
+  border-radius:20px;padding:.25rem 1rem;font-size:.95rem;margin-bottom:.8rem}
+.verse-block{background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:1.75rem 1.5rem;text-align:center;margin:1.5rem 0;box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.verse-deva{font-size:1.65rem;line-height:2.1;color:var(--ink)}
+.verse-iast{font-style:italic;color:var(--muted);margin-top:.9rem;line-height:1.9}
+.verse-trans{margin-top:1rem;padding-top:1rem;border-top:1px dashed var(--border);
+  font-size:1.05rem;text-align:left}
+.verse-vigraha{margin-top:.9rem;padding:.8rem 1rem;background:#f7f1e3;border-radius:8px;text-align:left}
+.verse-vigraha .lbl{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:.3rem}
+.verse-vigraha .deva{font-size:1.15rem;line-height:2}
+.vig-iast{font-style:italic;color:var(--muted);font-size:.9rem;margin-top:.3rem}
+.trans-label{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:.2rem}
+.lang-mr{margin-top:.7rem}
+body[data-lang="en"] .lang-mr{display:none}
+body[data-lang="mr"] .lang-en{display:none}
+body[data-lang="en"] .lang-sep,body[data-lang="mr"] .lang-sep{display:none}
+h2 .lang-mr,h3 .lang-mr{font-weight:normal}
+.langset{display:flex;gap:.25rem;background:var(--accent-soft);border-radius:20px;padding:.2rem}
+.langset button{border:0;background:transparent;border-radius:14px;padding:.25rem .7rem;
+  font-size:.8rem;cursor:pointer;color:var(--muted);font-family:inherit}
+.langset button.on{background:var(--card);color:var(--accent);font-weight:bold;
+  box-shadow:0 1px 3px rgba(0,0,0,.12)}
+h1{font-size:1.9rem;margin:.4rem 0 .2rem}
+h2{font-size:1.3rem;color:var(--accent);margin:2.2rem 0 .8rem;
+  padding-bottom:.3rem;border-bottom:2px solid var(--accent-soft)}
+.meta{color:var(--muted);font-size:.95rem}
+.themes{margin:0 0 1rem;padding-left:1.2rem}
+.themes li{margin:.3rem 0}
+.word{background:var(--card);border:1px solid var(--border);border-radius:10px;
+  padding:1rem 1.1rem;margin:0 0 .9rem}
+.word-head{display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap}
+.word-deva{font-size:1.35rem;font-weight:bold;color:var(--accent)}
+.word-iast{font-style:italic;color:var(--muted)}
+.word-grammar{display:inline-block;font-size:.8rem;background:var(--accent-soft);
+  color:#7a4a12;border-radius:20px;padding:.1rem .7rem;margin:.5rem 0}
+.word-meaning{margin:.4rem 0}
+.word-form{font-size:.85rem;color:var(--muted);font-style:italic}
+.word-usage{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:.7rem .9rem;margin-top:.7rem}
+.word-usage .deva{font-size:1.1rem}
+.usage-iast{font-style:italic;color:var(--muted);font-size:.92rem}
+.usage-meaning{font-size:.95rem}
+.commentary{background:var(--card);border:1px solid var(--border);border-radius:10px;
+  padding:1rem 1.2rem;margin:0 0 .9rem}
+.commentary .src{font-weight:bold;color:var(--accent);font-size:.95rem;
+  text-transform:uppercase;letter-spacing:.04em}
+.ch-card{display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:1.4rem;margin:0 0 1rem;text-decoration:none;color:var(--ink);
+  box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.ch-card:hover{border-color:var(--accent)}
+.ch-card h3{margin:0 0 .2rem;font-size:1.4rem;color:var(--accent)}
+.ch-card .deva{font-size:1.2rem;color:var(--muted)}
+.verse-link{display:flex;gap:1rem;align-items:baseline;background:var(--card);
+  border:1px solid var(--border);border-radius:10px;padding:.9rem 1.1rem;
+  margin:0 0 .7rem;text-decoration:none;color:var(--ink)}
+.verse-link:hover{border-color:var(--accent)}
+.verse-num{font-weight:bold;color:var(--accent);min-width:5.5rem;flex-shrink:0}
+.verse-first{font-size:1.05rem}
+.pagenav{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:2.5rem}
+.pagenav a{display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:10px;padding:.8rem 1rem;text-decoration:none;color:var(--ink)}
+.pagenav a:hover{border-color:var(--accent)}
+.pagenav .lbl{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.pagenav .next{text-align:right}
+.footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);
+  color:var(--muted);font-size:.85rem;text-align:center}
+.catch{font-size:1.25rem;color:var(--accent);margin:2.2rem 0 .7rem;
+  padding-bottom:.25rem;border-bottom:2px solid var(--accent-soft)}
+.recnote{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:.7rem .9rem;margin:1rem 0;font-size:.95rem}
+@media (max-width:600px){ .verse-deva{font-size:1.35rem} h1{font-size:1.5rem} }
+@media print{ .apphead,.pagenav{display:none} }
+.jayjay{text-align:center;color:var(--accent);font-size:1.2rem;letter-spacing:.02em;margin:.2rem 0 1.1rem}
+.jayjay.end{margin:2rem 0 1rem}
+.goto{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin:.9rem 0 .4rem;font-size:.92rem;color:var(--muted)}
+.goto select,.goto input{font:inherit;font-size:.92rem;padding:.2rem .5rem;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--ink)}
+.goto input{width:4.5rem}.goto button{font:inherit;font-size:.88rem;border:0;border-radius:14px;padding:.25rem .9rem;background:var(--accent);color:#fff;cursor:pointer}
+body[data-lang="both"] .goto .bl-mr{display:inline;margin:0}body[data-lang="both"] .goto .bl-mr::before{content:" / ";opacity:.6}
+body[data-lang="both"] .verse-num .bl-mr,body[data-lang="both"] .meta .bl-mr{display:inline;margin-top:0}
+body[data-lang="both"] .verse-num .bl-mr::before,body[data-lang="both"] .meta .bl-mr::before{content:" / ";font-weight:normal;opacity:.6}
+body[data-lang="both"] .tag .bl-mr,body[data-lang="both"] .toc a .bl-mr{display:inline;margin:0}
+body[data-lang="both"] .tag .bl-mr::before,body[data-lang="both"] .toc a .bl-mr::before{content:" / ";opacity:.6}
+body[data-lang="both"] .verse-link{flex-wrap:wrap;row-gap:.3rem}body[data-lang="both"] .verse-link .verse-num{min-width:0}
+body[data-lang="both"] .verse-link>span:last-child{flex:1 1 16rem}
+/*CSS-POLISH-2*/body[data-lang="both"] .bl-mr{display:block;margin-top:.12em}/*CSS-BLOCK*/</style>
+</head>
+<body data-lang="both">
+<div class="wrap">
+<div class="apphead">
+  <a class="brand" href="../../index.html"><span>&#x0950;</span> <span class="lang-en">Vālmīki Rāmāyaṇa Study</span><span class="lang-sep"> &middot; </span><span class="lang-mr">वाल्मीकि रामायण अभ्यास</span></a>
+  <div class="langset" role="group" aria-label="Language">
+    <button type="button" data-setlang="en">EN</button><button type="button" data-setlang="both" class="on">EN + मराठी</button><button type="button" data-setlang="mr">मराठी</button>
+  </div>
+</div>
+<div class="jayjay deva">॥ श्रीरामजयम् ॥</div>
+
+<div class="topbar">
+  <a class="crumb" href="../../index.html"><span class="lang-en">Vālmīki Rāmāyaṇa</span><span class="lang-sep"> &middot; </span><span class="lang-mr">वाल्मीकि रामायण</span></a><span>&rsaquo;</span>
+  <a class="crumb" href="../index.html"><span class="lang-en">Ayodhyākāṇḍa</span><span class="lang-sep"> &middot; </span><span class="lang-mr">अयोध्याकाण्ड</span></a><span>&rsaquo;</span>
+  <span class="here"><span class="lang-en">Sarga 8</span><span class="lang-sep"> &middot; </span><span class="lang-mr">सर्ग 8</span></span>
+</div>
+<h1><span class="lang-en">Sarga 8: Mantharā incites Kaikeyī — Kaikeyī praises Rāma; Mantharā warns of Bharata&#x27;s ruin</span><span class="lang-sep"> &middot; </span><span class="lang-mr">सर्ग 8: मंथरेकडून कैकेयीचे भडकावणे — रामाचे कैकेयीकडून स्तवन; भरताच्या विनाशाची मंथरेची चेतावणी</span></h1>
+<p class="meta"><span class="bl-en lang-en">Ayodhyākāṇḍa &middot; 39 verses</span><span class="bl-mr lang-mr">अयोध्याकाण्ड · 39 श्लोक</span></p>
+<div class="lang-en"><div class="trans-label">English</div><p>Mantharā, disgusted with Kaikeyī and filled with rage and sorrow, discards the gifted ornament and speaks: &#x27;O foolish one, why this misplaced joy? You do not know yourself in the midst of the ocean of sorrow. O queen, this great misfortune having come, you rejoice when you should grieve — I laugh at you in my heart. I pity your folly — what wise woman would rejoice at the prosperity of a co-wife&#x27;s son, an enemy, arrived like death? From Bharata, who shares equal claim to the kingdom, comes fear for Rāma; thinking of this I am dejected — fear is born from the fearful. Lakṣmaṇa the great bowman has taken refuge in Rāma with all his heart, and Śatrughna likewise in Bharata, as Lakṣmaṇa did with the Kākutstha. In order of birth too, O lovely one, the succession belongs to Bharata next; for the two younger ones it is remote. Thinking of your son, I tremble with fear of Rāma — learned in kṣatriya duties, wise, doing the right thing at the right time. Fortunate indeed is Kausalyā, whose son will tomorrow under Puṣya be consecrated as heir-apparent by eminent brahmins. Having obtained great delight, renowned, her enemies destroyed — you will serve that Kausalyā like a maid with folded hands. If you thus become her servant with us, your son too will become servile to Rāma. Rāma&#x27;s women will indeed rejoice; with Bharata&#x27;s decline your daughters-in-law will lose all happiness.&#x27; Seeing the morose Mantharā speaking thus, Queen Kaikeyī praised Rāma&#x27;s virtues: &#x27;Rāma knows dharma, is self-restrained by elders, grateful, truthful, pure — the king&#x27;s eldest son — therefore he deserves the heir-apparentship. Blessed with long life, he will protect his brothers and servants like a father. O hunchback, hearing of Rāma&#x27;s consecration, why do you grieve? After a hundred years and more, Bharata, best of men, will obtain the ancestral kingdom from Rāma. O Mantharā, in prosperity attained, present, and future welfare — why do you grieve? As Bharata is honourable to me, even more is Rāghava — he serves me more than Kausalyā. If the kingdom is Rāma&#x27;s, then it is Bharata&#x27;s too — for Rāghava regards his brothers as himself.&#x27; Hearing Kaikeyī&#x27;s words, Mantharā, deeply unhappy, heaving deep hot sighs, said: &#x27;Out of folly you do not perceive yourself, O seer of ruin, sinking in the ocean of sorrow widened with tears and troubles. Rāghava will become king; after Rāghava, his son; but Bharata, O Kaikeyī, will be excluded from the royal line. Not all the king&#x27;s sons succeed to the kingdom, O lovely one — if all were installed, there would be great disorder. Therefore, O Kaikeyī of flawless limbs, kings bestow the kingdom&#x27;s governance on the eldest or on other virtuous sons. O dear one, your son will become utterly broken-hearted, like an orphan, cut off from comforts and from the royal line. I have come for your sake, yet you do not understand me — and you wish to give me gifts on your co-wife&#x27;s prosperity! Having obtained the thornless kingdom, Rāma will certainly send Bharata out of the country or to the other world. You sent Bharata as a mere child to his maternal uncle&#x27;s house — and proximity breeds affection even among the immobile. Śatrughna, obedient to Bharata, has gone with him, as Lakṣmaṇa did to Rāma. It is heard that a tree meant to be felled by forest-dwellers was spared from great fear because of iṣīkā grass growing close by. Lakṣmaṇa protects Rāma, and Rāghava protects Lakṣmaṇa — their brotherhood is renowned in the worlds like the Aśvins&#x27;. Therefore Rāma will do no harm to Lakṣmaṇa; but to Bharata, Rāma will do harm — no doubt. Therefore let your son go to the forest straight from the royal house at Rājagṛha — this alone pleases me and is greatly beneficial to you. If Bharata righteously obtains his father&#x27;s kingdom, welfare will come to you and your kinsfolk. Your comfort-accustomed young son, Rāma&#x27;s born enemy, deprived of wealth — how will he live under prosperous Rāma&#x27;s control? Like the elephant-herd&#x27;s leader attacked by a lion in the forest, Bharata, being overpowered by Rāma — you must save him. In pride of your good fortune you formerly slighted your co-wife — how will Rāma&#x27;s mother not retaliate her grudge? O lovely lady, when Rāma obtains the earth with its oceans of gems, mountains, and towns, then with Bharata you will become wretched and meet disgrace. When Rāma obtains the earth, Bharata will certainly be ruined — therefore now think of the kingdom for your son and the means of banishing the enemy.&#x27;</p></div><div class="lang-mr"><div class="trans-label">मराठी</div><p>मंथरा दिलेला अलंकार फेकून रागाने म्हणते: शोकाच्या समुद्रात असताना आनंद कसला? सावतीच्या मुलाच्या समृद्धीवर कोणती शहाणी स्त्री आनंदेल? भरताला राज्यावर समान हक्क आहे, जन्मक्रमानेही वारसा त्याचाच आहे; उद्या पुष्यात अभिषेक झाल्यावर तू कौसल्येची दासीसारखी सेवा करशील आणि भरत रामाचा दास बनेल. कैकेयी मात्र रामाचे स्तवन करते: राम धर्म जाणतो, संयमी, कृतज्ञ, सत्यवादी, शुद्ध आहे — ज्येष्ठ पुत्र म्हणून तोच युवराजपदास योग्य आहे; तो भावांना पित्यासारखे रक्षण करील; शंभर वर्षांनंतर भरताला रामाकडूनच पितृराज्य मिळेल; राम माझी कौसल्येपेक्षा जास्त सेवा करतो; राज्य रामाचे तर भरताचेच आहे. मंथरा खोल उसासे टाकून उत्तर देते: राघवानंतर त्याचा मुलगा राजा होईल, भरत राजवंशातून वगळला जाईल; काटेविरहित राज्य मिळताच राम भरताला देशाबाहेर वा परलोकी पाठवेल — म्हणून राजगृहातूनच भरताला वनात पाठव आणि शत्रूला हद्दपार करण्याचा उपाय कर; आता पुत्रासाठी राज्याचा विचार कर.</p></div>
+<form class="goto" data-pat="verse-{k}.html" data-min="1" data-max="39"><span><span class="bl-en lang-en">Go to</span><span class="bl-mr lang-mr">येथे जा</span>:</span><label><span class="bl-en lang-en">verse</span><span class="bl-mr lang-mr">श्लोक</span> <input name="k" type="number" min="1" max="39" required></label><button type="submit"><span class="bl-en lang-en">Go</span><span class="bl-mr lang-mr">जा</span></button></form>
+<h2><span class="lang-en">Verses</span><span class="lang-mr"><br>श्लोक</span></h2>
+
+<a class="verse-link" href="verse-1.html">
+  <span class="verse-num">2.8.1</span>
+  <span><span class="deva verse-first">मन्थरा त्वभ्यसूयैनामुत्सृज्याभरणं च तत्।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-2.html">
+  <span class="verse-num">2.8.2</span>
+  <span><span class="deva verse-first">हर्षं किमिदमस्थाने कृतवत्यसि बालिशे।</span> <span class="meta">· <span class="deva">मन्थरा</span></span></span>
+</a>
+<a class="verse-link" href="verse-3.html">
+  <span class="verse-num">2.8.3</span>
+  <span><span class="deva verse-first">मनसा प्रहसामि त्वां देवि दुःखार्दिता सती।</span> <span class="meta">· <span class="deva">मन्थरा</span></span></span>
+</a>
+<a class="verse-link" href="verse-4.html">
+  <span class="verse-num">2.8.4</span>
+  <span><span class="deva verse-first">शोचामि दुर्मतित्वं ते का हि प्राज्ञा प्रहर्षयेत्।</span> <span class="meta">· <span class="deva">मन्थरा</span></span></span>
+</a>
+<a class="verse-link" href="verse-5.html">
+  <span class="verse-num">2.8.5</span>
+  <span><span class="deva verse-first">भरतादेव रामस्य राज्यसाधारणाद्भयम्।</span> <span class="meta">· <span class="deva">मन्थरा</span></span></span>
+</a>
+<a class="verse-link" href="verse-6.html">
+  <span class="verse-num">2.8.6</span>
+  <span><span class="deva verse-first">लक्ष्मणो हि महेष्वासो रामं सर्वात्मना गतः।</span> <span class="meta">· <span class="deva">मन्थरा</span></span></span>
+</a>
+<a class="verse-link" href="verse-7.html">
+  <span class="verse-num">2.8.7</span>
+  <span><span class="deva verse-first">प्रत्यासन्नक्रमेणापि भरतस्यैव भामिनि।</span> <span class="meta">· <span class="deva">मन्थरा</span></span></span>
+</a>
+<a class="verse-link" href="verse-8.html">
+  <span class="verse-num">2.8.8</span>
+  <span><span class="deva verse-first">विदुषः क्षत्रचारित्रे प्राज्ञस्य प्राप्तकारिणः।</span> <span class="meta">· <span class="deva">मन्थरा</span></span></span>
+</a>
+<a class="verse-link" href="verse-9.html">
+  <span class="verse-num">2.8.9</span>
+  <span><span class="deva verse-first">सुभगा खलु कौशल्या यस्याः पुत्रोऽभिषेक्ष्यते।</span> <span class="meta">· <span class="deva">मन्थरा</span></span></span>
+</a>
+<a class="verse-link" href="verse-10.html">
+  <span class="verse-num">2.8.10</span>
+  <span><span class="deva verse-first">प्राप्तां सुमहतीं प्रीतिं प्रतीतां तां हतद्विषम्।</span> <span class="meta">· <span class="deva">मन्थरा</span></span></span>
+</a>
+<a class="verse-link" href="verse-11.html">
+  <span class="verse-num">2.8.11</span>
+  <span><span class="deva verse-first">एवं चेत्त्वं सहास्माभिस्तस्याः प्रेष्या भविष्यसि।</span> <span class="meta">· <span class="deva">मन्थरा</span></span></span>
+</a>
+<a class="verse-link" href="verse-12.html">
+  <span class="verse-num">2.8.12</span>
+  <span><span class="deva verse-first">हृष्टाः खलु भविष्यन्ति रामस्य परमास्स्त्रियः।</span> <span class="meta">· <span class="deva">मन्थरा</span></span></span>
+</a>
+<a class="verse-link" href="verse-13.html">
+  <span class="verse-num">2.8.13</span>
+  <span><span class="deva verse-first">तां दृष्ट्वा परमप्रीतां ब्रुवन्तीं मन्थरां ततः।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-14.html">
+  <span class="verse-num">2.8.14</span>
+  <span><span class="deva verse-first">धर्मज्ञो गुरुभिर्दान्तः कृतज्ञस्सत्यवाक्छुचिः।</span> <span class="meta">· <span class="deva">कैकेयी</span></span></span>
+</a>
+<a class="verse-link" href="verse-15.html">
+  <span class="verse-num">2.8.15</span>
+  <span><span class="deva verse-first">भ्रातृ़न्भृत्यांश्च दीर्घायुः पितृवत्पालयिष्यति।</span> <span class="meta">· <span class="deva">कैकेयी</span></span></span>
+</a>
+<a class="verse-link" href="verse-16.html">
+  <span class="verse-num">2.8.16</span>
+  <span><span class="deva verse-first">भरतश्चापि रामस्य ध्रुवं वर्षशतात्परम्।</span> <span class="meta">· <span class="deva">कैकेयी</span></span></span>
+</a>
+<a class="verse-link" href="verse-17.html">
+  <span class="verse-num">2.8.17</span>
+  <span><span class="deva verse-first">सा त्वमभ्युदये प्राप्ते वर्तमाने च मन्थरे।</span> <span class="meta">· <span class="deva">कैकेयी</span></span></span>
+</a>
+<a class="verse-link" href="verse-18.html">
+  <span class="verse-num">2.8.18</span>
+  <span><span class="deva verse-first">यथा मे भरतो मान्यस्तथा भूयोऽपि राघवः।</span> <span class="meta">· <span class="deva">कैकेयी</span></span></span>
+</a>
+<a class="verse-link" href="verse-19.html">
+  <span class="verse-num">2.8.19</span>
+  <span><span class="deva verse-first">राज्यं यदि हि रामस्य भरतस्यापि तत्तदा।</span> <span class="meta">· <span class="deva">कैकेयी</span></span></span>
+</a>
+<a class="verse-link" href="verse-20.html">
+  <span class="verse-num">2.8.20</span>
+  <span><span class="deva verse-first">कैकेयीवचनं श्रुत्वा मन्थरा भृशदुःखिता।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-21.html">
+  <span class="verse-num">2.8.21</span>
+  <span><span class="deva verse-first">अनर्थदर्शिनी मौर्ख्यान्नात्मानमवबुध्यसे।</span> <span class="meta">· <span class="deva">मन्थरा</span></span></span>
+</a>
+<a class="verse-link" href="verse-22.html">
+  <span class="verse-num">2.8.22</span>
+  <span><span class="deva verse-first">भविता राघवो राजा राघवस्यानु यस्सुतः।</span> <span class="meta">· <span class="deva">मन्थरा</span></span></span>
+</a>
+<a class="verse-link" href="verse-23.html">
+  <span class="verse-num">2.8.23</span>
+  <span><span class="deva verse-first">न हि राज्ञस्सुता स्सर्वे राज्ये तिष्ठन्ति भामिनि।</span> <span class="meta">· <span class="deva">मन्थरा</span></span></span>
+</a>
+<a class="verse-link" href="verse-24.html">
+  <span class="verse-num">2.8.24</span>
+  <span><span class="deva verse-first">तस्माज्ज्येष्ठे हि कैकेयि राज्यतन्त्राणि पार्थिवाः।</span> <span class="meta">· <span class="deva">मन्थरा</span></span></span>
+</a>
+<a class="verse-link" href="verse-25.html">
+  <span class="verse-num">2.8.25</span>
+  <span><span class="deva verse-first">असावत्यन्तनिर्भग्नस्तव पुत्रो भविष्यति।</span> <span class="meta">· <span class="deva">मन्थरा</span></span></span>
+</a>
+<a class="verse-link" href="verse-26.html">
+  <span class="verse-num">2.8.26</span>
+  <span><span class="deva verse-first">साऽहं त्वदर्थे सम्प्राप्ता त्वं तु मां नावबुद्ध्यसे।</span> <span class="meta">· <span class="deva">मन्थरा</span></span></span>
+</a>
+<a class="verse-link" href="verse-27.html">
+  <span class="verse-num">2.8.27</span>
+  <span><span class="deva verse-first">ध्रुवं तु भरतं रामः प्राप्य राज्यमकण्टकम्।</span> <span class="meta">· <span class="deva">मन्थरा</span></span></span>
+</a>
+<a class="verse-link" href="verse-28.html">
+  <span class="verse-num">2.8.28</span>
+  <span><span class="deva verse-first">बाल एव हि मातुल्यं भरतो नायितस्त्वया।</span> <span class="meta">· <span class="deva">मन्थरा</span></span></span>
+</a>
+<a class="verse-link" href="verse-29.html">
+  <span class="verse-num">2.8.29</span>
+  <span><span class="deva verse-first">भरतस्याप्यनुवशश्शत्रुघ्नोऽपि समं गतः।</span> <span class="meta">· <span class="deva">मन्थरा</span></span></span>
+</a>
+<a class="verse-link" href="verse-30.html">
+  <span class="verse-num">2.8.30</span>
+  <span><span class="deva verse-first">श्रूयते हि द्रुमः कश्चिच्छेत्तव्यो वनजीविभिः।</span> <span class="meta">· <span class="deva">मन्थरा</span></span></span>
+</a>
+<a class="verse-link" href="verse-31.html">
+  <span class="verse-num">2.8.31</span>
+  <span><span class="deva verse-first">गोप्ता हि रामं सौमित्रिर्लक्ष्मणं चापि राघवः।</span> <span class="meta">· <span class="deva">मन्थरा</span></span></span>
+</a>
+<a class="verse-link" href="verse-32.html">
+  <span class="verse-num">2.8.32</span>
+  <span><span class="deva verse-first">तस्मान्न लक्ष्मणे रामः पापं किञ्चित्करिष्यति।</span> <span class="meta">· <span class="deva">मन्थरा</span></span></span>
+</a>
+<a class="verse-link" href="verse-33.html">
+  <span class="verse-num">2.8.33</span>
+  <span><span class="deva verse-first">तस्माद्राजगृहादेव वनं गच्छतु ते सुतः।</span> <span class="meta">· <span class="deva">मन्थरा</span></span></span>
+</a>
+<a class="verse-link" href="verse-34.html">
+  <span class="verse-num">2.8.34</span>
+  <span><span class="deva verse-first">एवं ते ज्ञातिपक्षस्य श्रेयश्चैव भविष्यति।</span> <span class="meta">· <span class="deva">मन्थरा</span></span></span>
+</a>
+<a class="verse-link" href="verse-35.html">
+  <span class="verse-num">2.8.35</span>
+  <span><span class="deva verse-first">स ते सुखोचितो बालो रामस्य सहजो रिपुः।</span> <span class="meta">· <span class="deva">मन्थरा</span></span></span>
+</a>
+<a class="verse-link" href="verse-36.html">
+  <span class="verse-num">2.8.36</span>
+  <span><span class="deva verse-first">अभिद्रुतमिवारण्ये सिंहेन गजयूथपम्।</span> <span class="meta">· <span class="deva">मन्थरा</span></span></span>
+</a>
+<a class="verse-link" href="verse-37.html">
+  <span class="verse-num">2.8.37</span>
+  <span><span class="deva verse-first">दर्पान्निराकृता पूर्वं त्वया सौभाग्यवत्तया।</span> <span class="meta">· <span class="deva">मन्थरा</span></span></span>
+</a>
+<a class="verse-link" href="verse-38.html">
+  <span class="verse-num">2.8.38</span>
+  <span><span class="deva verse-first">यदा हि रामः पृथिवीमवाप्स्यति</span> <span class="meta">· <span class="deva">मन्थरा</span></span></span>
+</a>
+<a class="verse-link" href="verse-39.html">
+  <span class="verse-num">2.8.39</span>
+  <span><span class="deva verse-first">यदा हि रामः पृथिवीमवाप्स्यति</span> <span class="meta">· <span class="deva">मन्थरा</span></span></span>
+</a>
+
+<div class="jayjay end deva">॥ श्रीरामजयम् ॥</div>
+<div class="footer"><span class="bl-en lang-en">Vālmīki Rāmāyaṇa Study &middot; a local library &mdash; works offline, no internet needed.</span><span class="bl-mr lang-mr">वाल्मीकि रामायण अभ्यास &middot; स्थानिक ग्रंथालय &mdash; ऑफलाइन चालते, इंटरनेट लागत नाही.</span></div>
+</div>
+
+<script>
+(function(){
+  var LANG_KEY = 'ramayana-lang';
+  function applyLang(l){
+    document.body.setAttribute('data-lang', l);
+    var btns = document.querySelectorAll('[data-setlang]');
+    for(var i = 0; i < btns.length; i++)
+      btns[i].classList.toggle('on', btns[i].getAttribute('data-setlang') === l);
+    try { localStorage.setItem(LANG_KEY, l); } catch(e) {}
+  }
+  var initLang = 'both';
+  try { initLang = localStorage.getItem(LANG_KEY) || 'both'; } catch(e) {}
+  applyLang(initLang);
+  document.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('[data-setlang]') : null;
+    if(b) applyLang(b.getAttribute('data-setlang'));
+  });
+})();
+</script>
+
+<script>(function(){document.querySelectorAll('form.goto').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();
+var k=parseInt(f.k.value,10),m=parseInt(f.getAttribute('data-max'),10),n=parseInt(f.getAttribute('data-min'),10)||1;
+if(!k||k<n||k>m){f.k.setCustomValidity(n+'–'+m);f.k.reportValidity();return;}f.k.setCustomValidity('');
+location.href=f.getAttribute('data-pat').replace('{k}',k);});});})();</script>
+</body>
+</html>

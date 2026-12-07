@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Rāmāyaṇa 1.10.7 — Bālakāṇḍa: “वारमुख्याश्च तच्छ्रुत्वा वनं प्रविविशुर्महत्।” — English and Marathi translation, word-by-word analysis and commentary. Rāmāyaṇa Study.">
+<title>Rāmāyaṇa 1.10.7 — Bālakāṇḍa</title>
+<style>:root{
+  --paper:#faf6ee; --ink:#2b241c; --muted:#6f6355;
+  --accent:#9a3b1e; --accent-soft:#f5e7d2; --card:#fffdf8;
+  --border:#e5d9c3; --gold:#a8791f;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:Georgia,'Times New Roman','Noto Serif Devanagari','Tiro Devanagari Sanskrit',serif;
+  line-height:1.7;font-size:17px}
+.deva{font-family:'Tiro Devanagari Sanskrit','Noto Sans Devanagari','Noto Serif Devanagari','Kokila','Mangal',serif}
+.wrap{max-width:780px;margin:0 auto;padding:1.25rem 1.25rem 4rem}
+a{color:var(--accent)}
+.apphead{display:flex;align-items:center;justify-content:space-between;gap:.6rem;
+  padding:.9rem 0;border-bottom:1px solid var(--border);margin-bottom:1.2rem}
+.apphead a.brand{text-decoration:none;color:var(--ink);font-weight:bold;font-size:1.1rem}
+.apphead a.brand span{color:var(--accent)}
+.topbar{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;
+  font-size:.95rem;margin-bottom:.6rem}
+.topbar .crumb{color:var(--muted);text-decoration:none}
+.topbar .crumb:hover{color:var(--accent)}
+.topbar .here{font-weight:bold}
+.speaker{display:inline-block;background:var(--accent-soft);color:var(--accent);
+  border-radius:20px;padding:.25rem 1rem;font-size:.95rem;margin-bottom:.8rem}
+.verse-block{background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:1.75rem 1.5rem;text-align:center;margin:1.5rem 0;box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.verse-deva{font-size:1.65rem;line-height:2.1;color:var(--ink)}
+.verse-iast{font-style:italic;color:var(--muted);margin-top:.9rem;line-height:1.9}
+.verse-trans{margin-top:1rem;padding-top:1rem;border-top:1px dashed var(--border);
+  font-size:1.05rem;text-align:left}
+.verse-vigraha{margin-top:.9rem;padding:.8rem 1rem;background:#f7f1e3;border-radius:8px;text-align:left}
+.verse-vigraha .lbl{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:.3rem}
+.verse-vigraha .deva{font-size:1.15rem;line-height:2}
+.vig-iast{font-style:italic;color:var(--muted);font-size:.9rem;margin-top:.3rem}
+.trans-label{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:.2rem}
+.lang-mr{margin-top:.7rem}
+body[data-lang="en"] .lang-mr{display:none}
+body[data-lang="mr"] .lang-en{display:none}
+body[data-lang="en"] .lang-sep,body[data-lang="mr"] .lang-sep{display:none}
+h2 .lang-mr,h3 .lang-mr{font-weight:normal}
+.langset{display:flex;gap:.25rem;background:var(--accent-soft);border-radius:20px;padding:.2rem}
+.langset button{border:0;background:transparent;border-radius:14px;padding:.25rem .7rem;
+  font-size:.8rem;cursor:pointer;color:var(--muted);font-family:inherit}
+.langset button.on{background:var(--card);color:var(--accent);font-weight:bold;
+  box-shadow:0 1px 3px rgba(0,0,0,.12)}
+h1{font-size:1.9rem;margin:.4rem 0 .2rem}
+h2{font-size:1.3rem;color:var(--accent);margin:2.2rem 0 .8rem;
+  padding-bottom:.3rem;border-bottom:2px solid var(--accent-soft)}
+.meta{color:var(--muted);font-size:.95rem}
+.themes{margin:0 0 1rem;padding-left:1.2rem}
+.themes li{margin:.3rem 0}
+.word{background:var(--card);border:1px solid var(--border);border-radius:10px;
+  padding:1rem 1.1rem;margin:0 0 .9rem}
+.word-head{display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap}
+.word-deva{font-size:1.35rem;font-weight:bold;color:var(--accent)}
+.word-iast{font-style:italic;color:var(--muted)}
+.word-grammar{display:inline-block;font-size:.8rem;background:var(--accent-soft);
+  color:#7a4a12;border-radius:20px;padding:.1rem .7rem;margin:.5rem 0}
+.word-meaning{margin:.4rem 0}
+.word-form{font-size:.85rem;color:var(--muted);font-style:italic}
+.word-usage{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:.7rem .9rem;margin-top:.7rem}
+.word-usage .deva{font-size:1.1rem}
+.usage-iast{font-style:italic;color:var(--muted);font-size:.92rem}
+.usage-meaning{font-size:.95rem}
+.commentary{background:var(--card);border:1px solid var(--border);border-radius:10px;
+  padding:1rem 1.2rem;margin:0 0 .9rem}
+.commentary .src{font-weight:bold;color:var(--accent);font-size:.95rem;
+  text-transform:uppercase;letter-spacing:.04em}
+.ch-card{display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:1.4rem;margin:0 0 1rem;text-decoration:none;color:var(--ink);
+  box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.ch-card:hover{border-color:var(--accent)}
+.ch-card h3{margin:0 0 .2rem;font-size:1.4rem;color:var(--accent)}
+.ch-card .deva{font-size:1.2rem;color:var(--muted)}
+.verse-link{display:flex;gap:1rem;align-items:baseline;background:var(--card);
+  border:1px solid var(--border);border-radius:10px;padding:.9rem 1.1rem;
+  margin:0 0 .7rem;text-decoration:none;color:var(--ink)}
+.verse-link:hover{border-color:var(--accent)}
+.verse-num{font-weight:bold;color:var(--accent);min-width:5.5rem;flex-shrink:0}
+.verse-first{font-size:1.05rem}
+.pagenav{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:2.5rem}
+.pagenav a{display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:10px;padding:.8rem 1rem;text-decoration:none;color:var(--ink)}
+.pagenav a:hover{border-color:var(--accent)}
+.pagenav .lbl{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.pagenav .next{text-align:right}
+.footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);
+  color:var(--muted);font-size:.85rem;text-align:center}
+.catch{font-size:1.25rem;color:var(--accent);margin:2.2rem 0 .7rem;
+  padding-bottom:.25rem;border-bottom:2px solid var(--accent-soft)}
+.recnote{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:.7rem .9rem;margin:1rem 0;font-size:.95rem}
+@media (max-width:600px){ .verse-deva{font-size:1.35rem} h1{font-size:1.5rem} }
+@media print{ .apphead,.pagenav{display:none} }
+.jayjay{text-align:center;color:var(--accent);font-size:1.2rem;letter-spacing:.02em;margin:.2rem 0 1.1rem}
+.jayjay.end{margin:2rem 0 1rem}
+.goto{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin:.9rem 0 .4rem;font-size:.92rem;color:var(--muted)}
+.goto select,.goto input{font:inherit;font-size:.92rem;padding:.2rem .5rem;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--ink)}
+.goto input{width:4.5rem}.goto button{font:inherit;font-size:.88rem;border:0;border-radius:14px;padding:.25rem .9rem;background:var(--accent);color:#fff;cursor:pointer}
+body[data-lang="both"] .goto .bl-mr{display:inline;margin:0}body[data-lang="both"] .goto .bl-mr::before{content:" / ";opacity:.6}
+body[data-lang="both"] .verse-num .bl-mr,body[data-lang="both"] .meta .bl-mr{display:inline;margin-top:0}
+body[data-lang="both"] .verse-num .bl-mr::before,body[data-lang="both"] .meta .bl-mr::before{content:" / ";font-weight:normal;opacity:.6}
+body[data-lang="both"] .tag .bl-mr,body[data-lang="both"] .toc a .bl-mr{display:inline;margin:0}
+body[data-lang="both"] .tag .bl-mr::before,body[data-lang="both"] .toc a .bl-mr::before{content:" / ";opacity:.6}
+body[data-lang="both"] .verse-link{flex-wrap:wrap;row-gap:.3rem}body[data-lang="both"] .verse-link .verse-num{min-width:0}
+body[data-lang="both"] .verse-link>span:last-child{flex:1 1 16rem}
+/*CSS-POLISH-2*/body[data-lang="both"] .bl-mr{display:block;margin-top:.12em}/*CSS-BLOCK*/
+/* verse-labels */
+.pillrow{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;justify-content:inherit;margin:0 0 .8rem}
+.pillrow .speaker,.pillrow .chandas{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:20px;padding:.25rem 1rem;font-size:.95rem;line-height:1.5;margin:0}
+.pillrow .lang-mr,.pillrow .lang-en{display:inline;margin:0;font-size:inherit;color:inherit}
+body[data-lang="en"] .pillrow .lang-mr{display:none}
+body[data-lang="mr"] .pillrow .lang-en{display:none}
+body[data-lang="en"] .pillrow .lang-sep,body[data-lang="mr"] .pillrow .lang-sep{display:none}
+</style>
+</head>
+<body data-lang="both">
+<div class="wrap">
+<div class="apphead">
+  <a class="brand" href="../../index.html"><span>&#x0950;</span> <span class="lang-en">Vālmīki Rāmāyaṇa Study</span><span class="lang-sep"> &middot; </span><span class="lang-mr">वाल्मीकि रामायण अभ्यास</span></a>
+  <div class="langset" role="group" aria-label="Language">
+    <button type="button" data-setlang="en">EN</button><button type="button" data-setlang="both" class="on">EN + मराठी</button><button type="button" data-setlang="mr">मराठी</button>
+  </div>
+</div>
+<div class="jayjay deva">॥ श्रीरामजयम् ॥</div>
+
+<div class="topbar">
+  <a class="crumb" href="../../index.html"><span class="lang-en">Vālmīki Rāmāyaṇa</span><span class="lang-sep"> &middot; </span><span class="lang-mr">वाल्मीकि रामायण</span></a><span>&rsaquo;</span>
+  <a class="crumb" href="../index.html"><span class="lang-en">Bālakāṇḍa</span><span class="lang-sep"> &middot; </span><span class="lang-mr">बालकाण्ड</span></a><span>&rsaquo;</span>
+  <a class="crumb" href="index.html">Sarga 10</a><span>&rsaquo;</span>
+  <span class="here"><span class="lang-en">Verse 1.10.7</span><span class="lang-sep"> &middot; </span><span class="lang-mr">श्लोक 1.10.7</span></span>
+</div>
+<h1><span class="bl-en lang-en">Verse 1.10.7</span><span class="bl-mr lang-mr">श्लोक 1.10.7</span></h1>
+<p class="meta">Bālakāṇḍa &middot; बालकाण्डम् &middot; Sarga 10</p>
+<div class="pillrow"><span class="speaker"><span class="lang-mr"><span class="deva">सुमन्त्रः</span></span><span class="lang-sep"> &middot; </span><span class="lang-en">Sumantra</span></span><span class="chandas"><span class="lang-mr">छंद &middot; <span class="deva">अनुष्टुभ्</span></span><span class="lang-sep"> &middot; </span><span class="lang-en">Chandas &middot; Anuṣṭubh</span></span></div>
+<div class="verse-block">
+  <div class="deva verse-deva">वारमुख्याश्च तच्छ्रुत्वा वनं प्रविविशुर्महत्।<br>आश्रमस्याविदूरेऽस्मिन् यत्नं कुर्वन्ति दर्शने।<br>ऋषिपुत्रस्य धीरस्य नित्यमाश्रमवासिन:॥७॥</div>
+  <div class="verse-iast">vāramukhyāśca tacchrutvā vanaṃ praviviśurmahat.<br>āśramasyāvidūre&#x27;smin yatnaṃ kurvanti darśane.<br>ṛṣiputrasya dhīrasya nityamāśramavāsina:..7..</div>
+  <div class="verse-vigraha"><div class="lbl">&#x0938;&#x0928;&#x094d;&#x0927;&#x093f;&#x0935;&#x093f;&#x0917;&#x094d;&#x0930;&#x0939; &middot; sandhi-vigraha (word by word)</div><div class="deva">वारमुख्याः च तत् श्रुत्वा वनम् प्रविविशुः महत्।<br>आश्रमस्य अविदूरे अस्मिन् यत्नम् कुर्वन्ति दर्शने।<br>ऋषिपुत्रस्य धीरस्य नित्यम् आश्रमवासिनः॥</div><div class="vig-iast">vāramukhyāḥ ca tat śrutvā vanam praviviśuḥ mahat.<br>āśramasya avidūre asmin yatnam kurvanti darśane.<br>ṛṣiputrasya dhīrasya nityam āśramavāsinaḥ..</div></div>
+  <div class="verse-vigraha"><div class="lbl">अन्वय · anvaya (prose order)</div><div class="deva">वारमुख्याः च तत् श्रुत्वा महत् वनम् प्रविविशुः । अस्मिन् आश्रमस्य अविदूरे धीरस्य नित्यम् आश्रमवासिनः ऋषिपुत्रस्य दर्शने यत्नम् कुर्वन्ति ।</div><div class="vig-iast">vāramukhyāḥ ca tat śrutvā mahat vanam praviviśuḥ । asmin āśramasya avidūre dhīrasya nityam āśramavāsinaḥ ṛṣiputrasya darśane yatnam kurvanti ।</div></div>
+  <div class="verse-trans"><div class="lang-en"><div class="trans-label">English</div><p>On hearing this, the courtesans entered the vast forest, and staying not far from the hermitage, endeavoured to get a glimpse of the sage&#x27;s resolute son, who ever lived in the hermitage.</p></div><div class="lang-mr"><div class="trans-label">मराठी</div><p>हे ऐकून वारमुख्या महावनात शिरल्या; आश्रमाजवळच राहून त्या धीर, नित्य आश्रमवासी ऋषीपुत्राच्या दर्शनाचा यत्न करू लागल्या.</p></div></div>
+</div>
+
+<h2><span class="bl-en lang-en">Word by word</span><span class="bl-mr lang-mr">शब्दार्थ</span></h2>
+
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">वारमुख्याः</span>
+    <span class="word-iast">vāramukhyāḥ</span>
+  </div>
+  <div><span class="word-grammar">compound (वार-मुख्य), feminine nominative plural</span></div>
+  <div class="word-form">In this verse: वारमुख्याश्च (वारमुख्याः + च)</div>
+  <p class="word-meaning lang-en">courtesans</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>वारमुख्या</p>
+  <div class="word-usage">
+    <div class="deva">वारमुख्याश्च।</div>
+    <div class="usage-iast">vāramukhyāś ca.</div>
+    <div class="usage-meaning lang-en">The courtesans, and.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>गणिका, आणि.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">तत्</span>
+    <span class="word-iast">tat</span>
+  </div>
+  <div><span class="word-grammar">pronoun तद्, neuter accusative singular</span></div>
+  <div class="word-form">In this verse: तच्छ्रुत्वा (तत् + श्रुत्वा)</div>
+  <p class="word-meaning lang-en">this</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>हे</p>
+  <div class="word-usage">
+    <div class="deva">तच्छ्रुत्वा।</div>
+    <div class="usage-iast">tac chrutvā.</div>
+    <div class="usage-meaning lang-en">Hearing this.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>हे ऐकून.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">श्रुत्वा</span>
+    <span class="word-iast">śrutvā</span>
+  </div>
+  <div><span class="word-grammar">absolutive of √श्रु</span></div>
+  
+  <p class="word-meaning lang-en">having heard</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>ऐकून</p>
+  <div class="word-usage">
+    <div class="deva">श्रुत्वा वनम्।</div>
+    <div class="usage-iast">śrutvā vanam.</div>
+    <div class="usage-meaning lang-en">Hearing, the forest.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>ऐकून, वन.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">वनम्</span>
+    <span class="word-iast">vanam</span>
+  </div>
+  <div><span class="word-grammar">noun वन (forest), neuter accusative singular</span></div>
+  <div class="word-form">In this verse: वनं प्रविविशुर् (वनम् + प्रविविशुः)</div>
+  <p class="word-meaning lang-en">forest</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>वन</p>
+  <div class="word-usage">
+    <div class="deva">वनं प्रविविशुः।</div>
+    <div class="usage-iast">vanaṃ praviviśuḥ.</div>
+    <div class="usage-meaning lang-en">The forest, they entered.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>वनात, त्या शिरल्या.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">प्रविविशुः</span>
+    <span class="word-iast">praviviśuḥ</span>
+  </div>
+  <div><span class="word-grammar">verb प्र-√विश्, perfect 3rd person plural</span></div>
+  <div class="word-form">In this verse: प्रविविशुर्महत् (प्रविविशुः + महत्)</div>
+  <p class="word-meaning lang-en">entered</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>प्रवेशल्या</p>
+  <div class="word-usage">
+    <div class="deva">प्रविविशुर्महत्।</div>
+    <div class="usage-iast">praviviśur mahat.</div>
+    <div class="usage-meaning lang-en">They entered, the great.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>त्या शिरल्या, महा.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">महत्</span>
+    <span class="word-iast">mahat</span>
+  </div>
+  <div><span class="word-grammar">adjective, neuter accusative singular</span></div>
+  
+  <p class="word-meaning lang-en">great</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>महत्</p>
+  <div class="word-usage">
+    <div class="deva">महत्।</div>
+    <div class="usage-iast">mahat.</div>
+    <div class="usage-meaning lang-en">Vast.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>विशाल.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">आश्रमस्य</span>
+    <span class="word-iast">āśramasya</span>
+  </div>
+  <div><span class="word-grammar">noun आश्रम (hermitage), masculine genitive singular</span></div>
+  <div class="word-form">In this verse: आश्रमस्याविदूरेऽस्मिन् (आश्रमस्य + अविदूरे + अस्मिन्)</div>
+  <p class="word-meaning lang-en">of the hermitage</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>आश्रमाचा</p>
+  <div class="word-usage">
+    <div class="deva">आश्रमस्याविदूरे।</div>
+    <div class="usage-iast">āśramasyāvidūre.</div>
+    <div class="usage-meaning lang-en">Of the hermitage, not far.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>आश्रमापासून दूर नाही.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">अविदूरे</span>
+    <span class="word-iast">avidūre</span>
+  </div>
+  <div><span class="word-grammar">compound (अ-विदूर), neuter locative singular</span></div>
+  
+  <p class="word-meaning lang-en">not far</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>अविदूर</p>
+  <div class="word-usage">
+    <div class="deva">अविदूरेऽस्मिन्।</div>
+    <div class="usage-iast">avidūre &#x27;smin.</div>
+    <div class="usage-meaning lang-en">Nearby, in this.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>जवळच, या.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">यत्नम्</span>
+    <span class="word-iast">yatnam</span>
+  </div>
+  <div><span class="word-grammar">noun यत्न (effort), masculine accusative singular</span></div>
+  
+  <p class="word-meaning lang-en">effort</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>यत्न</p>
+  <div class="word-usage">
+    <div class="deva">यत्नं कुर्वन्ति।</div>
+    <div class="usage-iast">yatnaṃ kurvanti.</div>
+    <div class="usage-meaning lang-en">Effort, they make.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>प्रयत्न, त्या करतात.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">कुर्वन्ति</span>
+    <span class="word-iast">kurvanti</span>
+  </div>
+  <div><span class="word-grammar">verb √कृ, present 3rd person plural</span></div>
+  
+  <p class="word-meaning lang-en">they make</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>करतात</p>
+  <div class="word-usage">
+    <div class="deva">कुर्वन्ति दर्शने।</div>
+    <div class="usage-iast">kurvanti darśane.</div>
+    <div class="usage-meaning lang-en">They strive, for sight.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>त्या प्रयत्न करतात, दर्शनासाठी.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">दर्शने</span>
+    <span class="word-iast">darśane</span>
+  </div>
+  <div><span class="word-grammar">noun दर्शन (sight), neuter locative singular</span></div>
+  
+  <p class="word-meaning lang-en">for sight</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>दर्शने</p>
+  <div class="word-usage">
+    <div class="deva">दर्शने ऋषिपुत्रस्य।</div>
+    <div class="usage-iast">darśane ṛṣiputrasya.</div>
+    <div class="usage-meaning lang-en">For beholding, of the ṛṣi&#x27;s son.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>पाहण्यासाठी, ऋषीपुत्राच्या.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">ऋषिपुत्रस्य</span>
+    <span class="word-iast">ṛṣiputrasya</span>
+  </div>
+  <div><span class="word-grammar">compound (ऋषि-पुत्र), masculine genitive singular</span></div>
+  
+  <p class="word-meaning lang-en">of the ṛṣi&#x27;s son</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>ऋषिपुत्राचा</p>
+  <div class="word-usage">
+    <div class="deva">ऋषिपुत्रस्य धीरस्य।</div>
+    <div class="usage-iast">ṛṣiputrasya dhīrasya.</div>
+    <div class="usage-meaning lang-en">Of the sage&#x27;s son, steadfast.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>ऋषीपुत्राचा, धीराचा.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">धीरस्य</span>
+    <span class="word-iast">dhīrasya</span>
+  </div>
+  <div><span class="word-grammar">adjective, masculine genitive singular</span></div>
+  
+  <p class="word-meaning lang-en">steadfast</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>धीराचा</p>
+  <div class="word-usage">
+    <div class="deva">धीरस्य नित्यम्।</div>
+    <div class="usage-iast">dhīrasya nityam.</div>
+    <div class="usage-meaning lang-en">Resolute, ever.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>धैर्यवान, नित्य.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">आश्रमवासिनः</span>
+    <span class="word-iast">āśramavāsinaḥ</span>
+  </div>
+  <div><span class="word-grammar">compound (आश्रम-वासिन्), masculine genitive singular</span></div>
+  
+  <p class="word-meaning lang-en">dwelling in the hermitage</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>आश्रमवासी</p>
+  <div class="word-usage">
+    <div class="deva">आश्रमवासिनः।</div>
+    <div class="usage-iast">āśramavāsinaḥ.</div>
+    <div class="usage-meaning lang-en">Hermitage-dwelling.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>आश्रमात राहणाऱ्याचा.</div>
+  </div>
+</article>
+
+<h2><span class="bl-en lang-en">Spiritual meaning</span><span class="bl-mr lang-mr">आध्यात्मिक अर्थ</span></h2>
+<div class="lang-en"><div class="trans-label">English</div><p>Hearing this, the courtesans entered the great forest; not far from the hermitage they strove to catch sight of the ṛṣi&#x27;s steadfast son, ever dwelling in the hermitage. Yatnam — the striving: the courtesans watch.</p></div><div class="lang-mr"><div class="trans-label">मराठी</div><p>वारमुख्याः तत् श्रुत्वा च महत् वनं प्रविविशुः; आश्रमस्य अस्मिन् अविदूरे धीरस्य नित्यम् आश्रमवासिनः ऋषिपुत्रस्य दर्शने यत्नं कुर्वन्ति. &#x27;यत्नम्&#x27; — प्रयत्नशील: गणिका पाहतात.</p></div>
+
+<h2><span class="bl-en lang-en">Commentaries</span><span class="bl-mr lang-mr">टीका</span></h2>
+<div class="commentary"><div class="src">Govindarāja (ṭīkākāra)</div><div class="lang-en"><div class="trans-label">English</div><p>Govindarāja notes the six-pāda verse — vāramukhyāś ca tac chrutvā vanaṃ praviviśur mahat — &#x27;the courtesans, hearing this, entered the great forest&#x27;: the entry — the forest: the gaṇikās&#x27; mission — the vana: the stratagem. Āśramasyāvidūre &#x27;smin yatnaṃ kurvanti darśane / ṛṣiputrasya dhīrasya nityam āśramavāsinaḥ — &#x27;not far from the hermitage they strove to behold the sage&#x27;s steadfast, ever hermitage-dwelling son&#x27;: the striving — the beholding: the ṛṣiputra — the dhīra — the watch.</p></div><div class="lang-mr"><div class="trans-label">मराठी</div><p>गोविंदराज षट्पदी श्लोक नोंदवतात — &#x27;वारमुख्याश्च तच्छ्रुत्वा वनं प्रविविशुर्महत्&#x27; — &#x27;वारमुख्या, ते ऐकून, महावनात प्रवेशल्या&#x27;: प्रवेश — वन: गणिकांची मोहीम — अरण्य: कपट. &#x27;आश्रमस्याविदूरेऽस्मिन् यत्नं कुर्वन्ति दर्शने / ऋषिपुत्रस्य धीरस्य नित्यमाश्रमवासिनः&#x27; — &#x27;आश्रमाच्या अविदूरात त्या यत्न करतात दर्शने, ऋषीपुत्राच्या धीराच्या, नित्य आश्रमवासीच्या&#x27;: प्रयत्न — दर्शन: ऋषीपुत्र — धीर — पहारा.</p></div></div><div class="commentary"><div class="src">Kaṭaka (Amṛtakaṭaka)</div><div class="lang-en"><div class="trans-label">English</div><p>Kataka dwells on yatnam — &#x27;effort&#x27;: the effort — the courtesans&#x27; striving: the Rāmāyaṇa&#x27;s watch — the beheld: the tradition&#x27;s patience — the striving. The verse strives: the courtesans watch.</p></div><div class="lang-mr"><div class="trans-label">मराठी</div><p>कटक &#x27;यत्नम्&#x27; यावर चिंतन करतात — &#x27;यत्न&#x27;: प्रयत्न — गणिकांचा प्रयत्न: रामायणाची पहारा — पाहिलेला: परंपरेचा संयम — प्रयत्नशील. श्लोक प्रयत्न करतो: गणिका पाहतात.</p></div></div>
+
+<div class="pagenav"><a href="verse-6.html"><div class="lbl"><span class="bl-en lang-en">← Previous</span><span class="bl-mr lang-mr">← मागील</span></div><div>Verse 1.10.6</div></a><a class="next" href="verse-8.html"><div class="lbl"><span class="bl-en lang-en">Next →</span><span class="bl-mr lang-mr">पुढील →</span></div><div>Verse 1.10.8</div></a></div>
+
+<div class="jayjay end deva">॥ श्रीरामजयम् ॥</div>
+<div class="footer"><span class="bl-en lang-en">Vālmīki Rāmāyaṇa Study &middot; a local library &mdash; works offline, no internet needed.</span><span class="bl-mr lang-mr">वाल्मीकि रामायण अभ्यास &middot; स्थानिक ग्रंथालय &mdash; ऑफलाइन चालते, इंटरनेट लागत नाही.</span></div>
+</div>
+
+<script>
+(function(){
+  var LANG_KEY = 'ramayana-lang';
+  function applyLang(l){
+    document.body.setAttribute('data-lang', l);
+    var btns = document.querySelectorAll('[data-setlang]');
+    for(var i = 0; i < btns.length; i++)
+      btns[i].classList.toggle('on', btns[i].getAttribute('data-setlang') === l);
+    try { localStorage.setItem(LANG_KEY, l); } catch(e) {}
+  }
+  var initLang = 'both';
+  try { initLang = localStorage.getItem(LANG_KEY) || 'both'; } catch(e) {}
+  applyLang(initLang);
+  document.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('[data-setlang]') : null;
+    if(b) applyLang(b.getAttribute('data-setlang'));
+  });
+})();
+</script>
+
+</body>
+</html>

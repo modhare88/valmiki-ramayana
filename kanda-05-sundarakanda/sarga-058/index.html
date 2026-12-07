@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sarga 58 — Sundarakāṇḍa</title>
+<style>:root{
+  --paper:#faf6ee; --ink:#2b241c; --muted:#6f6355;
+  --accent:#9a3b1e; --accent-soft:#f5e7d2; --card:#fffdf8;
+  --border:#e5d9c3; --gold:#a8791f;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:Georgia,'Times New Roman','Noto Serif Devanagari','Tiro Devanagari Sanskrit',serif;
+  line-height:1.7;font-size:17px}
+.deva{font-family:'Tiro Devanagari Sanskrit','Noto Sans Devanagari','Noto Serif Devanagari','Kokila','Mangal',serif}
+.wrap{max-width:780px;margin:0 auto;padding:1.25rem 1.25rem 4rem}
+a{color:var(--accent)}
+.apphead{display:flex;align-items:center;justify-content:space-between;gap:.6rem;
+  padding:.9rem 0;border-bottom:1px solid var(--border);margin-bottom:1.2rem}
+.apphead a.brand{text-decoration:none;color:var(--ink);font-weight:bold;font-size:1.1rem}
+.apphead a.brand span{color:var(--accent)}
+.topbar{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;
+  font-size:.95rem;margin-bottom:.6rem}
+.topbar .crumb{color:var(--muted);text-decoration:none}
+.topbar .crumb:hover{color:var(--accent)}
+.topbar .here{font-weight:bold}
+.speaker{display:inline-block;background:var(--accent-soft);color:var(--accent);
+  border-radius:20px;padding:.25rem 1rem;font-size:.95rem;margin-bottom:.8rem}
+.verse-block{background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:1.75rem 1.5rem;text-align:center;margin:1.5rem 0;box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.verse-deva{font-size:1.65rem;line-height:2.1;color:var(--ink)}
+.verse-iast{font-style:italic;color:var(--muted);margin-top:.9rem;line-height:1.9}
+.verse-trans{margin-top:1rem;padding-top:1rem;border-top:1px dashed var(--border);
+  font-size:1.05rem;text-align:left}
+.verse-vigraha{margin-top:.9rem;padding:.8rem 1rem;background:#f7f1e3;border-radius:8px;text-align:left}
+.verse-vigraha .lbl{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:.3rem}
+.verse-vigraha .deva{font-size:1.15rem;line-height:2}
+.vig-iast{font-style:italic;color:var(--muted);font-size:.9rem;margin-top:.3rem}
+.trans-label{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:.2rem}
+.lang-mr{margin-top:.7rem}
+body[data-lang="en"] .lang-mr{display:none}
+body[data-lang="mr"] .lang-en{display:none}
+body[data-lang="en"] .lang-sep,body[data-lang="mr"] .lang-sep{display:none}
+h2 .lang-mr,h3 .lang-mr{font-weight:normal}
+.langset{display:flex;gap:.25rem;background:var(--accent-soft);border-radius:20px;padding:.2rem}
+.langset button{border:0;background:transparent;border-radius:14px;padding:.25rem .7rem;
+  font-size:.8rem;cursor:pointer;color:var(--muted);font-family:inherit}
+.langset button.on{background:var(--card);color:var(--accent);font-weight:bold;
+  box-shadow:0 1px 3px rgba(0,0,0,.12)}
+h1{font-size:1.9rem;margin:.4rem 0 .2rem}
+h2{font-size:1.3rem;color:var(--accent);margin:2.2rem 0 .8rem;
+  padding-bottom:.3rem;border-bottom:2px solid var(--accent-soft)}
+.meta{color:var(--muted);font-size:.95rem}
+.themes{margin:0 0 1rem;padding-left:1.2rem}
+.themes li{margin:.3rem 0}
+.word{background:var(--card);border:1px solid var(--border);border-radius:10px;
+  padding:1rem 1.1rem;margin:0 0 .9rem}
+.word-head{display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap}
+.word-deva{font-size:1.35rem;font-weight:bold;color:var(--accent)}
+.word-iast{font-style:italic;color:var(--muted)}
+.word-grammar{display:inline-block;font-size:.8rem;background:var(--accent-soft);
+  color:#7a4a12;border-radius:20px;padding:.1rem .7rem;margin:.5rem 0}
+.word-meaning{margin:.4rem 0}
+.word-form{font-size:.85rem;color:var(--muted);font-style:italic}
+.word-usage{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:.7rem .9rem;margin-top:.7rem}
+.word-usage .deva{font-size:1.1rem}
+.usage-iast{font-style:italic;color:var(--muted);font-size:.92rem}
+.usage-meaning{font-size:.95rem}
+.commentary{background:var(--card);border:1px solid var(--border);border-radius:10px;
+  padding:1rem 1.2rem;margin:0 0 .9rem}
+.commentary .src{font-weight:bold;color:var(--accent);font-size:.95rem;
+  text-transform:uppercase;letter-spacing:.04em}
+.ch-card{display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:1.4rem;margin:0 0 1rem;text-decoration:none;color:var(--ink);
+  box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.ch-card:hover{border-color:var(--accent)}
+.ch-card h3{margin:0 0 .2rem;font-size:1.4rem;color:var(--accent)}
+.ch-card .deva{font-size:1.2rem;color:var(--muted)}
+.verse-link{display:flex;gap:1rem;align-items:baseline;background:var(--card);
+  border:1px solid var(--border);border-radius:10px;padding:.9rem 1.1rem;
+  margin:0 0 .7rem;text-decoration:none;color:var(--ink)}
+.verse-link:hover{border-color:var(--accent)}
+.verse-num{font-weight:bold;color:var(--accent);min-width:5.5rem;flex-shrink:0}
+.verse-first{font-size:1.05rem}
+.pagenav{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:2.5rem}
+.pagenav a{display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:10px;padding:.8rem 1rem;text-decoration:none;color:var(--ink)}
+.pagenav a:hover{border-color:var(--accent)}
+.pagenav .lbl{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.pagenav .next{text-align:right}
+.footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);
+  color:var(--muted);font-size:.85rem;text-align:center}
+.catch{font-size:1.25rem;color:var(--accent);margin:2.2rem 0 .7rem;
+  padding-bottom:.25rem;border-bottom:2px solid var(--accent-soft)}
+.recnote{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:.7rem .9rem;margin:1rem 0;font-size:.95rem}
+@media (max-width:600px){ .verse-deva{font-size:1.35rem} h1{font-size:1.5rem} }
+@media print{ .apphead,.pagenav{display:none} }
+.jayjay{text-align:center;color:var(--accent);font-size:1.2rem;letter-spacing:.02em;margin:.2rem 0 1.1rem}
+.jayjay.end{margin:2rem 0 1rem}
+.goto{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin:.9rem 0 .4rem;font-size:.92rem;color:var(--muted)}
+.goto select,.goto input{font:inherit;font-size:.92rem;padding:.2rem .5rem;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--ink)}
+.goto input{width:4.5rem}.goto button{font:inherit;font-size:.88rem;border:0;border-radius:14px;padding:.25rem .9rem;background:var(--accent);color:#fff;cursor:pointer}
+body[data-lang="both"] .goto .bl-mr{display:inline;margin:0}body[data-lang="both"] .goto .bl-mr::before{content:" / ";opacity:.6}
+body[data-lang="both"] .verse-num .bl-mr,body[data-lang="both"] .meta .bl-mr{display:inline;margin-top:0}
+body[data-lang="both"] .verse-num .bl-mr::before,body[data-lang="both"] .meta .bl-mr::before{content:" / ";font-weight:normal;opacity:.6}
+body[data-lang="both"] .tag .bl-mr,body[data-lang="both"] .toc a .bl-mr{display:inline;margin:0}
+body[data-lang="both"] .tag .bl-mr::before,body[data-lang="both"] .toc a .bl-mr::before{content:" / ";opacity:.6}
+body[data-lang="both"] .verse-link{flex-wrap:wrap;row-gap:.3rem}body[data-lang="both"] .verse-link .verse-num{min-width:0}
+body[data-lang="both"] .verse-link>span:last-child{flex:1 1 16rem}
+/*CSS-POLISH-2*/body[data-lang="both"] .bl-mr{display:block;margin-top:.12em}/*CSS-BLOCK*/</style>
+</head>
+<body data-lang="both">
+<div class="wrap">
+<div class="apphead">
+  <a class="brand" href="../../index.html"><span>&#x0950;</span> <span class="lang-en">Vālmīki Rāmāyaṇa Study</span><span class="lang-sep"> &middot; </span><span class="lang-mr">वाल्मीकि रामायण अभ्यास</span></a>
+  <div class="langset" role="group" aria-label="Language">
+    <button type="button" data-setlang="en">EN</button><button type="button" data-setlang="both" class="on">EN + मराठी</button><button type="button" data-setlang="mr">मराठी</button>
+  </div>
+</div>
+<div class="jayjay deva">॥ श्रीरामजयम् ॥</div>
+
+<div class="topbar">
+  <a class="crumb" href="../../index.html"><span class="lang-en">Vālmīki Rāmāyaṇa</span><span class="lang-sep"> &middot; </span><span class="lang-mr">वाल्मीकि रामायण</span></a><span>&rsaquo;</span>
+  <a class="crumb" href="../index.html"><span class="lang-en">Sundarakāṇḍa</span><span class="lang-sep"> &middot; </span><span class="lang-mr">सुन्दरकाण्ड</span></a><span>&rsaquo;</span>
+  <span class="here"><span class="lang-en">Sarga 58</span><span class="lang-sep"> &middot; </span><span class="lang-mr">सर्ग 58</span></span>
+</div>
+<h1><span class="lang-en">Sarga 58: Hanumān&#x27;s Report to the Monkeys</span><span class="lang-sep"> &middot; </span><span class="lang-mr">सर्ग 58: वानरांना हनुमानाचा अहवाल</span></h1>
+<p class="meta"><span class="bl-en lang-en">Sundarakāṇḍa &middot; 166 verses</span><span class="bl-mr lang-mr">सुन्दरकाण्ड · 166 श्लोक</span></p>
+<div class="lang-en"><div class="trans-label">English</div><p>Returned across the ocean, Hanumān delivers his full report to the assembled monkey army: the leap, the obstacles of Maināka, Surasā and Siṃhikā, the meeting with Sītā in the Aśoka grove, her message and token, the slaying of Laṅkā&#x27;s champions, capture before Rāvaṇa, Vibhīṣaṇa&#x27;s intercession, the burning of Laṅkā with his blazing tail, and his fear — then reassurance — that Sītā survived the fire. The sarga is the Sundarakāṇḍa&#x27;s great embedded narrative, told in Hanumān&#x27;s own voice.</p></div><div class="lang-mr"><div class="trans-label">मराठी</div><p>समुद्रपार परतून हनुमान् जमलेल्या वानरसेनेला आपला पूर्ण अहवाल देतो: झेप, मैनाक, सुरसा आणि सिंहिका यांचे अडथळे, अशोकवनात सीतेशी भेट, तिचा संदेश आणि खूण, लंकेच्या योद्ध्यांचा वध, रावणासमोर बंदिवान, विभीषणाची मध्यस्थी, पेटत्या शेपटीने लंकादहन, आणि त्याची भीती — मग खात्री — की सीता आगीतून वाचली. सर्ग हा सुंदरकाण्डाची महान अंतर्निहित कथा आहे, हनुमानाच्याच तोंडून सांगितलेली.</p></div>
+<form class="goto" data-pat="verse-{k}.html" data-min="1" data-max="166"><span><span class="bl-en lang-en">Go to</span><span class="bl-mr lang-mr">येथे जा</span>:</span><label><span class="bl-en lang-en">verse</span><span class="bl-mr lang-mr">श्लोक</span> <input name="k" type="number" min="1" max="166" required></label><button type="submit"><span class="bl-en lang-en">Go</span><span class="bl-mr lang-mr">जा</span></button></form>
+<h2><span class="lang-en">Verses</span><span class="lang-mr"><br>श्लोक</span></h2>
+
+<a class="verse-link" href="verse-1.html">
+  <span class="verse-num">5.58.1</span>
+  <span><span class="deva verse-first">ततस्तस्य गिरेः शृन्गे महाइन्द्रस्य महाबलाः। हनुमत्प्रमुखाः प्रीतिं हरयो जग्मुर्उत्तमाम्॥</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-2.html">
+  <span class="verse-num">5.58.2</span>
+  <span><span class="deva verse-first">तं ततः प्रतिसम्हृष्टः प्रीतिमन्तं महाकपिम्। जाम्बवाङ्कार्यवृत्तान्तमपृच्छदनिलात्मजम्॥</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-3.html">
+  <span class="verse-num">5.58.3</span>
+  <span><span class="deva verse-first">कथं दृष्टा त्वया देवी कथं वा तत्र वर्तते। तस्यां वा स कथं वृत्तः क्रूरकर्मा दशाननः॥</span> <span class="meta">· <span class="deva">जाम्बवान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-4.html">
+  <span class="verse-num">5.58.4</span>
+  <span><span class="deva verse-first">तत्त्वतस्सर्वमेतन्नः प्रब्रूहि त्वं महाकपे। श्रुतार्थाः चिन्तयिष्यामो भूयः कार्यविनिश्चयम्॥</span> <span class="meta">· <span class="deva">जाम्बवान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-5.html">
+  <span class="verse-num">5.58.5</span>
+  <span><span class="deva verse-first">यश्चार्थस्तत्र वक्तव्यो गतैर्अस्माभिर्आत्मवान्। रक्षितव्यं च यत्तत्र तद्भवान्व्याकरोतु नः॥</span> <span class="meta">· <span class="deva">जाम्बवान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-6.html">
+  <span class="verse-num">5.58.6</span>
+  <span><span class="deva verse-first">स नियुक्तस्ततस्तेन सम्प्रहृष्टतनूरुहः। नमस्यञ्शिरसा देव्यै सीतायै प्रत्यभाषत॥</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-7.html">
+  <span class="verse-num">5.58.7</span>
+  <span><span class="deva verse-first">प्रत्यक्षमेव भवतां महाइन्द्राग्रात्खमाप्लुतः। उदधेर्दक्षिणं पारं कान्क्षमाणस्समाहितः॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-8.html">
+  <span class="verse-num">5.58.8</span>
+  <span><span class="deva verse-first">गच्छतश्च हि मे घोरं विघ्नरूपमिवाभवत्। कान्चनं शिखरं दिव्यं पश्यामि सुमनोहरम्॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-9.html">
+  <span class="verse-num">5.58.9</span>
+  <span><span class="deva verse-first">स्थितं पन्थानमावृत्य मेने विघ्नं च तं नगम्। उपसम्गम्य तं दिव्यं कान्चनं नगसत्तमम्॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-10.html">
+  <span class="verse-num">5.58.10</span>
+  <span><span class="deva verse-first">कृता मे मनसा बुद्धिर्भेत्तव्योऽयं मयेति च। प्रहतं च मया तस्य लान्गूलेन महागिरेः॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-11.html">
+  <span class="verse-num">5.58.11</span>
+  <span><span class="deva verse-first">शिखरं सूर्यसम्काशं व्यशीर्यत सहस्रधा। व्यवसायं च मे बुद्ध्वा स होवाच महागिरिः॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-12.html">
+  <span class="verse-num">5.58.12</span>
+  <span><span class="deva verse-first">पुत्रेति मधुरां बाणीं मनः प्रह्लादयन्निव। पितृव्यं चापि मां विद्धि सखायं मातरिश्वनः॥</span> <span class="meta">· <span class="deva">मैनाकः</span></span></span>
+</a>
+<a class="verse-link" href="verse-13.html">
+  <span class="verse-num">5.58.13</span>
+  <span><span class="deva verse-first">मैनाकमिति विख्यातं निवसन्तं महाउदधौ। पक्ष्ववन्तः पुरा पुत्र बभूवुः पर्वतोत्तमाः॥</span> <span class="meta">· <span class="deva">मैनाकः</span></span></span>
+</a>
+<a class="verse-link" href="verse-14.html">
+  <span class="verse-num">5.58.14</span>
+  <span><span class="deva verse-first">चन्दतः पृथिवीं चेरुर्बाधमानाः समन्ततः। श्रुत्वा नगानां चरितं महाइन्द्रः पाकशासनः॥</span> <span class="meta">· <span class="deva">मैनाकः</span></span></span>
+</a>
+<a class="verse-link" href="verse-15.html">
+  <span class="verse-num">5.58.15</span>
+  <span><span class="deva verse-first">चिच्छेद भगवाम्पक्षान्वज्रेणैषां सहस्रशः। अहं तु मोक्षितस्तस्मात्तव पित्रा महात्मना॥</span> <span class="meta">· <span class="deva">मैनाकः</span></span></span>
+</a>
+<a class="verse-link" href="verse-16.html">
+  <span class="verse-num">5.58.16</span>
+  <span><span class="deva verse-first">मारुतेन तदा वत्स प्रक्षिप्तोऽस्मि महाअर्णवे। रामस्य च मया साह्ये वर्तितव्यमरिंदम॥</span> <span class="meta">· <span class="deva">मैनाकः</span></span></span>
+</a>
+<a class="verse-link" href="verse-17.html">
+  <span class="verse-num">5.58.17</span>
+  <span><span class="deva verse-first">रामो धर्मभृतां श्रेष्ठो महाइन्द्रसमविक्रमः। एतच्श्रुत्वा मया तस्य मैनाकस्य महात्मनः॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-18.html">
+  <span class="verse-num">5.58.18</span>
+  <span><span class="deva verse-first">कार्यमावेद्य तु गिरेर्उद्धतं च मनो मम। तेन चाहमनुज्ञातो मैनाकेन महात्मना॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-19.html">
+  <span class="verse-num">5.58.19</span>
+  <span><span class="deva verse-first">स चाप्यन्तर्हितश्शैलो मानुषेण वपुष्मता। शरीरेण महाशैलश्शैलेन च महोदधौ॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-20.html">
+  <span class="verse-num">5.58.20</span>
+  <span><span class="deva verse-first">उत्तमं जवमास्थाय शेषमध्वानमास्थितः। ततोऽहं सुचिरं कालं वेगेनाभ्यगमं पथि॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-21.html">
+  <span class="verse-num">5.58.21</span>
+  <span><span class="deva verse-first">ततः पश्याम्यहं देवीं सुरसां नागमातरम्। समुद्रमध्ये सा देवी वचनं मामभाषत॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-22.html">
+  <span class="verse-num">5.58.22</span>
+  <span><span class="deva verse-first">मम भक्ष्यः प्रदिष्टस्त्वममारैर्हरिसत्तमम्। ततस्त्वां भक्षयिष्यामि विहितस्त्वं चिरस्य मे॥</span> <span class="meta">· <span class="deva">सुरसा</span></span></span>
+</a>
+<a class="verse-link" href="verse-23.html">
+  <span class="verse-num">5.58.23</span>
+  <span><span class="deva verse-first">एवमुक्तस्सुरसया प्राञ्जलिः प्रणतस्स्थितः। विवर्णवदनो भूत्वा वाक्यं चेदमुदीरयम्॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-24.html">
+  <span class="verse-num">5.58.24</span>
+  <span><span class="deva verse-first">रामो दाशरथिः श्रीमाम्प्रविष्टो दण्डकावनम्। लक्ष्मणेन सह भ्रात्रा सीतया च परंतपः॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-25.html">
+  <span class="verse-num">5.58.25</span>
+  <span><span class="deva verse-first">तस्य सीता हृता भार्या रावणेन दुरात्मना। तस्याः सकाशं दूतोऽहं गमिष्ये रामशासनात्॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-26.html">
+  <span class="verse-num">5.58.26</span>
+  <span><span class="deva verse-first">कर्तुमर्हसि रामस्य साह्यं विषयवासिनि। अथवा मैथिलीं दृष्ट्वा रामं चाक्लिष्टकारिणम्॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-27.html">
+  <span class="verse-num">5.58.27</span>
+  <span><span class="deva verse-first">आगमिष्यामि ते वक्त्रं सत्यं प्रतिशृणोति मे। एवमुक्ता मया सा तु सुरसा कामरूपिणी॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-28.html">
+  <span class="verse-num">5.58.28</span>
+  <span><span class="deva verse-first">अब्रवीन्नातिवर्तेत कश्चिदेष वरो मम। एवमुक्तस्सुरसया दशयोजनमायतः॥</span> <span class="meta">· <span class="deva">सुरसा / हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-29.html">
+  <span class="verse-num">5.58.29</span>
+  <span><span class="deva verse-first">ततोऽर्धगुणविस्तारो बभूवाहं क्षणेन तु। मत्प्रमाणानुरूपं च व्यादितं तम्मुखं तया॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-30.html">
+  <span class="verse-num">5.58.30</span>
+  <span><span class="deva verse-first">तद्दृष्ट्वा व्यादितं त्वास्यं ह्रस्वं ह्यकरवं वपुः। तस्मिम्मुहूर्ते च पुनो बभूवान्गुष्ठसम्मितः॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-31.html">
+  <span class="verse-num">5.58.31</span>
+  <span><span class="deva verse-first">अभिपत्याशु तद्वक्त्रं निर्गतोऽहं ततः क्षणात्। अब्रवीत्सुरसा देवी स्वेन रूपेण मां पुनः॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-32.html">
+  <span class="verse-num">5.58.32</span>
+  <span><span class="deva verse-first">अर्थसिद्ध्यै हरिश्रेष्ठ गच्छ सौम्य यथा सुखम्। समानय च वैदेहीं राघवेण महात्मना॥</span> <span class="meta">· <span class="deva">सुरसा</span></span></span>
+</a>
+<a class="verse-link" href="verse-33.html">
+  <span class="verse-num">5.58.33</span>
+  <span><span class="deva verse-first">सुखी भव महाबाहो प्रीतास्मि तव वानर। ततोऽहं साधु साध्वीति सर्वभूतैः प्रशंसितः॥</span> <span class="meta">· <span class="deva">सुरसा / हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-34.html">
+  <span class="verse-num">5.58.34</span>
+  <span><span class="deva verse-first">ततोऽन्तरिक्षं विपुलं प्लुतोऽहं गरुडो यथा। चाया मे निगृहीता च न च पश्यामि किंचन॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-35.html">
+  <span class="verse-num">5.58.35</span>
+  <span><span class="deva verse-first">सोऽहं विगतवेगस्तु दिशो दश विलोकयन्। न किंचित्तत्र पश्यामि येन मेऽपहृता गतिः॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-36.html">
+  <span class="verse-num">5.58.36</span>
+  <span><span class="deva verse-first">ततो मे बुद्धिर्उत्पन्ना किं नाम गमने मम। ईदृशो विघ्नोत्पन्नो रूपं यत्र न दृश्यते॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-37.html">
+  <span class="verse-num">5.58.37</span>
+  <span><span class="deva verse-first">अधो भागेन मे दृष्टिः शोचता पातिता मया। ततोऽद्राक्षमहं भीमां राक्षसीं सलिले शयाम्॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-38.html">
+  <span class="verse-num">5.58.38</span>
+  <span><span class="deva verse-first">प्रहस्य च महानादमुक्तोऽहं भीमया तया। अवस्थितमसम्भ्रान्तमिदं वाक्यमशोभनम्॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-39.html">
+  <span class="verse-num">5.58.39</span>
+  <span><span class="deva verse-first">क्वासि गन्ता महाकाय क्षुधिताया ममेप्सितः। भक्षः प्रीणय मे देहं चिरमाहारवर्जितम्॥</span> <span class="meta">· <span class="deva">सिंहिका</span></span></span>
+</a>
+<a class="verse-link" href="verse-40.html">
+  <span class="verse-num">5.58.40</span>
+  <span><span class="deva verse-first">बाढमित्येव तां वाणीं प्रत्यगृह्णामहं ततः। आस्यप्रमाणादधिकं तस्याः कायमपूरयम्॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-41.html">
+  <span class="verse-num">5.58.41</span>
+  <span><span class="deva verse-first">तस्याः चास्यं महद्भीमं वर्धते मम भक्षणे। न च मां सा तु बुबुधे मम वा विकृतं कृतम्॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-42.html">
+  <span class="verse-num">5.58.42</span>
+  <span><span class="deva verse-first">ततोऽहं विपुलं रूपं सम्क्षिप्य निमिषान्तरात्। तस्या हृदयमादाय प्रपतामि नभस्तलम्॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-43.html">
+  <span class="verse-num">5.58.43</span>
+  <span><span class="deva verse-first">सा विसृष्टभुजा भीमा पपात लवणाम्भसि। मया पर्वतसम्काशा निकृत्तहृदया सती॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-44.html">
+  <span class="verse-num">5.58.44</span>
+  <span><span class="deva verse-first">शृणोमि खगतानां च सिद्धानां चारणैः सह। राक्षसी सिम्हिका भीमा क्षिप्रं हनुमता हृता॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-45.html">
+  <span class="verse-num">5.58.45</span>
+  <span><span class="deva verse-first">तां हत्वा पुनो एवाहं कृत्यमात्ययिकं स्मरन्। गत्वा च महदध्वानं पश्यामि नगमण्डितम्॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-46.html">
+  <span class="verse-num">5.58.46</span>
+  <span><span class="deva verse-first">दक्षिणं तीरमुदधेर्लन्का यत्र च सा पुरी। अस्तं दिनकरे याते रक्षसां निलयं पुरीम्॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-47.html">
+  <span class="verse-num">5.58.47</span>
+  <span><span class="deva verse-first">प्रविष्टोऽहमविज्ञातो रक्षोभिर्भीमविक्रमैः। तत्र प्रविशतश्चापि कल्पान्तघनसन्निभा॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-48.html">
+  <span class="verse-num">5.58.48</span>
+  <span><span class="deva verse-first">अट्टहासं विमुञ्चन्ती नारी काप्युत्थिता पुरः। जिघांसन्तीं ततस्तां तु ज्वलदग्निशिरोरुहाम्॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-49.html">
+  <span class="verse-num">5.58.49</span>
+  <span><span class="deva verse-first">सव्यमुष्टिप्रहारेण पराजित्य सुभैरवाम्। प्रदोषकाले प्रविशं भीतयाहं तयोदितः॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-50.html">
+  <span class="verse-num">5.58.50</span>
+  <span><span class="deva verse-first">अहं लङ्कापुरी वीर निर्जिता विक्रमेण ते। यस्मात्तस्माद्विजेतासि सर्वरक्षांस्यशेषतः॥</span> <span class="meta">· <span class="deva">लङ्का</span></span></span>
+</a>
+<a class="verse-link" href="verse-51.html">
+  <span class="verse-num">5.58.51</span>
+  <span><span class="deva verse-first">तत्राहं सर्वरात्रं तु विचिन्वञ्जनकात्मजाम्। रावणान्तःपुर गतो न चापश्यं सुमध्यमाम्॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-52.html">
+  <span class="verse-num">5.58.52</span>
+  <span><span class="deva verse-first">ततस्सीतामपश्यन्तु रावणस्य निवेशने। शोकसागरमासाद्य न पारमुपलक्षये॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-53.html">
+  <span class="verse-num">5.58.53</span>
+  <span><span class="deva verse-first">शोचता च मया दृष्टं प्राकारेण समावृतम्। कान्चनेन विकृष्टेन गृहोपवनमुत्तमम्॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-54.html">
+  <span class="verse-num">5.58.54</span>
+  <span><span class="deva verse-first">स प्राकारमवप्लुत्य पश्यामि बहुपादपम्। अशोकवनिका मध्ये शिंशपापादपो महान्॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-55.html">
+  <span class="verse-num">5.58.55</span>
+  <span><span class="deva verse-first">तमारुह्य च पश्यामि कान्चनं कदलीवनम्। अदूराच्शिंशपा वृक्षात्पश्यामि वनवर्णिनीम्॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-56.html">
+  <span class="verse-num">5.58.56</span>
+  <span><span class="deva verse-first">श्यामां कमलपत्राक्षीमुपवासकृशाननाम्। तदेकवासःसंवीतां रजोध्वस्तशिरोरुहाम्॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-57.html">
+  <span class="verse-num">5.58.57</span>
+  <span><span class="deva verse-first">शोकसन्तापदीनाङ्गीं सीतां भर्तृहिते स्थिताम्। राक्षसीभिर्विरूपाभिः क्रूराभिर्अभिसम्वृताम्॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-58.html">
+  <span class="verse-num">5.58.58</span>
+  <span><span class="deva verse-first">मांसशोणितभक्ष्याभिर्व्याघ्रीभिर्हरिणीं यथा। सा मया राक्षसीमध्ये तर्ज्यमाना मुहुर्महुः॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-59.html">
+  <span class="verse-num">5.58.59</span>
+  <span><span class="deva verse-first">एकवेणीधरा दीना भर्तृचिन्तापरायणा। भूमिशय्या विवर्णाङ्गी पद्मिनीव हिमागमे॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-60.html">
+  <span class="verse-num">5.58.60</span>
+  <span><span class="deva verse-first">रावणाद्विनिवृत्तार्था मर्तव्यकृतनिश्चया। कथंचिन्मृगशाबाक्षी तूर्णमासादिता मया॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-61.html">
+  <span class="verse-num">5.58.61</span>
+  <span><span class="deva verse-first">तां दृष्ट्वा तादृशीं नारीं रामपत्नीमनिन्दिताम्। तत्रैव शिंशपा वृक्षे पश्यन्नहमवस्थितः॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-62.html">
+  <span class="verse-num">5.58.62</span>
+  <span><span class="deva verse-first">ततो हलहलाशब्दं कान्ची नूपुरमिश्रितम्। शृणोम्यधिकगम्भीरं रावणस्य निवेशने॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-63.html">
+  <span class="verse-num">5.58.63</span>
+  <span><span class="deva verse-first">ततोऽहं परमोद्विग्नस्स्वरूपं प्रत्यसम्हरम्। अहं च शिंशपा वृक्षे पक्षीव गहने स्थितः॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-64.html">
+  <span class="verse-num">5.58.64</span>
+  <span><span class="deva verse-first">ततो रावणदाराः च रावणश्च महाबलः। तं देशं समनुप्राप्ता यत्र सीताभवत्स्थिता॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-65.html">
+  <span class="verse-num">5.58.65</span>
+  <span><span class="deva verse-first">तं दृष्ट्वाथ वराअरोहा सीता रक्षोगणेश्वरम्। सम्कुच्योरू स्तनौ पीनौ बाहुभ्यां परिरभ्य च॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-66.html">
+  <span class="verse-num">5.58.66</span>
+  <span><span class="deva verse-first">वित्रस्तां परमोद्विग्नां वीक्षमाणामितस्ततः। त्राणं किंचिदपश्यन्तीं वेपमानां तपस्विनीम्॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-67.html">
+  <span class="verse-num">5.58.67</span>
+  <span><span class="deva verse-first">तामुवाच दशग्रीवस्सीतां परम दुह्खिताम्। अवाक्शिराः प्रपतितो बहु मन्यस्व मामिति॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-68.html">
+  <span class="verse-num">5.58.68</span>
+  <span><span class="deva verse-first">यदि चेत्त्वं तु मां दर्पान्नाभिनन्दसि गर्विते। द्वौ मासानन्तरं सीते पास्यामि रुधिरं तव॥</span> <span class="meta">· <span class="deva">रावणः</span></span></span>
+</a>
+<a class="verse-link" href="verse-69.html">
+  <span class="verse-num">5.58.69</span>
+  <span><span class="deva verse-first">एतच्श्रुत्वा वचस्तस्य रावणस्य दुरात्मनः। उवाच परमक्रुद्धा सीता वचनमुत्तमम्॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-70.html">
+  <span class="verse-num">5.58.70</span>
+  <span><span class="deva verse-first">राक्षसाधम रामस्य भार्याममिततेजसः। इक्ष्वाकुकुलनाथस्य स्नुषां दशरथस्य च॥</span> <span class="meta">· <span class="deva">सीता</span></span></span>
+</a>
+<a class="verse-link" href="verse-71.html">
+  <span class="verse-num">5.58.71</span>
+  <span><span class="deva verse-first">अवाच्यं वदतो जिह्वा कथं न पतिता तव। किंस्विद्वीर्यं तवानार्य यो मां भर्तुर्असम्निधौ॥</span> <span class="meta">· <span class="deva">सीता</span></span></span>
+</a>
+<a class="verse-link" href="verse-72.html">
+  <span class="verse-num">5.58.72</span>
+  <span><span class="deva verse-first">अपहृत्यागतः पाप तेनादृष्टो महात्मना। न त्वं रामस्य सदृशो दास्येऽप्यस्या न युज्यसे॥</span> <span class="meta">· <span class="deva">सीता</span></span></span>
+</a>
+<a class="verse-link" href="verse-73.html">
+  <span class="verse-num">5.58.73</span>
+  <span><span class="deva verse-first">यज्ञीयस्सत्यवाक्चैव रणश्लाघी च राघवः। जानक्या परुषंवाक्यमेवमुक्तो दशाननः॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-74.html">
+  <span class="verse-num">5.58.74</span>
+  <span><span class="deva verse-first">जज्वाल सहसा कोपाच्चितास्थेव पावकः। विवृत्य नयने क्रूरे मुष्टिमुद्यम्य दक्षिणम्॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-75.html">
+  <span class="verse-num">5.58.75</span>
+  <span><span class="deva verse-first">मैथिलीं हन्तुमारब्धस्स्त्रीभिर्हाहा कृतं तदा। स्त्रीणां मध्यात्समुत्पत्य तस्य भार्या दुरात्मनः॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-76.html">
+  <span class="verse-num">5.58.76</span>
+  <span><span class="deva verse-first">वरा मन्दोदरी नाम तया स प्रतिषेधितः। उक्तश्च मधुरां वाणीं तया स मदनार्दितः॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-77.html">
+  <span class="verse-num">5.58.77</span>
+  <span><span class="deva verse-first">सीतया तव किं कार्यं महाइन्द्रसमविक्रम। देवगन्धर्वकन्याभिर्यक्षकन्याभिर्एव च॥</span> <span class="meta">· <span class="deva">मन्दोदरी</span></span></span>
+</a>
+<a class="verse-link" href="verse-78.html">
+  <span class="verse-num">5.58.78</span>
+  <span><span class="deva verse-first">सार्धं प्रभो रमस्वेह सीतया किं करिष्यसि। ततस्ताभिः समेताभिर्नारीभिः स महाबलः॥</span> <span class="meta">· <span class="deva">मन्दोदरी / हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-79.html">
+  <span class="verse-num">5.58.79</span>
+  <span><span class="deva verse-first">उत्थाप्य सहसा नीतो भवनं स्वं निशाचरः। याते तस्मिन्दशग्रीवे राक्षस्यो विकृताननाः॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-80.html">
+  <span class="verse-num">5.58.80</span>
+  <span><span class="deva verse-first">सीतां निर्भर्त्सयामासुर्वाक्यैः क्रूरैः सुदारुणैः। तृणवद्भाषितं तासां गणयामास जानकी॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-81.html">
+  <span class="verse-num">5.58.81</span>
+  <span><span class="deva verse-first">तर्जितं च तदा तासां सीतां प्राप्य निरर्थकम्। वृथा गर्जित निश्चेष्टा राक्षस्यः पिशिताशनाः॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-82.html">
+  <span class="verse-num">5.58.82</span>
+  <span><span class="deva verse-first">रावणाय शशंसुः ताः सीताव्यवसितं महत्। ततस्ताः सहिताः सर्वा विहताशा निरुद्यमाः॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-83.html">
+  <span class="verse-num">5.58.83</span>
+  <span><span class="deva verse-first">परिक्षिप्य समन्तात्तां निद्रावशमुपागताः। तासु चैव प्रसुप्तासु सीता भर्तृहिते रता॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-84.html">
+  <span class="verse-num">5.58.84</span>
+  <span><span class="deva verse-first">विलप्य करुणं दीना प्रशुशोच सुदुह्खिता। तासां मध्यात्समुत्थाय त्रिजटा वाक्यमब्रवीत्॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-85.html">
+  <span class="verse-num">5.58.85</span>
+  <span><span class="deva verse-first">आत्मानं खादत क्षिप्रं न सीता विनशिष्यति। जनकस्यात्मजा साध्वी स्नुष दशरथस्य च॥</span> <span class="meta">· <span class="deva">त्रिजटा</span></span></span>
+</a>
+<a class="verse-link" href="verse-86.html">
+  <span class="verse-num">5.58.86</span>
+  <span><span class="deva verse-first">स्वप्नो ह्यद्य मया दृष्टो दारुणो रोमहर्षणः। रक्षसां च विनाशाय भर्तुरस्या जयाय च॥</span> <span class="meta">· <span class="deva">त्रिजटा</span></span></span>
+</a>
+<a class="verse-link" href="verse-87.html">
+  <span class="verse-num">5.58.87</span>
+  <span><span class="deva verse-first">अलमस्मात्परित्रातुं राघवाद्रक्षसीगणम्। अभियाचाम वैदेहीमेतद्धि मम रोचते॥</span> <span class="meta">· <span class="deva">त्रिजटा</span></span></span>
+</a>
+<a class="verse-link" href="verse-88.html">
+  <span class="verse-num">5.58.88</span>
+  <span><span class="deva verse-first">यस्या ह्येवम्विधस्स्वप्नो दुःखितायाः प्रदृश्यते। सा दुःखैर्विविधैर्मुक्ता सुखमाप्नोत्यनुत्तमम्॥</span> <span class="meta">· <span class="deva">त्रिजटा</span></span></span>
+</a>
+<a class="verse-link" href="verse-89.html">
+  <span class="verse-num">5.58.89</span>
+  <span><span class="deva verse-first">प्रणिपातप्रसन्ना हि मैथिली जनकात्मजा। ततस्सा ह्रीमती बाला भर्तुर्विजयहर्षिता॥</span> <span class="meta">· <span class="deva">त्रिजटा</span></span></span>
+</a>
+<a class="verse-link" href="verse-90.html">
+  <span class="verse-num">5.58.90</span>
+  <span><span class="deva verse-first">अवोचद्यदि तत्तथ्यं भवेयं शरणं हि वः। तां चाहं तादृशीं दृष्ट्वा सीताया दारुणां दशाम्॥</span> <span class="meta">· <span class="deva">त्रिजटा / हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-91.html">
+  <span class="verse-num">5.58.91</span>
+  <span><span class="deva verse-first">चिन्तयामास विश्रान्तो न च मे निर्वृतं मनः। सम्भाषणार्थे च मया जानक्याः चिन्तितो विधिः॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-92.html">
+  <span class="verse-num">5.58.92</span>
+  <span><span class="deva verse-first">इक्ष्वाकुकुलवंशस्तु ततो मम पुरः कृतः। श्रुत्वा तु गदितां वाचं राजर्षिगणपूजिताम्॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-93.html">
+  <span class="verse-num">5.58.93</span>
+  <span><span class="deva verse-first">प्रत्यभाषत मां देवी बाष्पैः पिहितलोचना। कस्त्वं केन कथं चेह प्राप्तो वानरपुम्गव॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-94.html">
+  <span class="verse-num">5.58.94</span>
+  <span><span class="deva verse-first">का च रामेण ते प्रीतिः तम्मे शंसितुमर्हसि। तस्याः तद्वचनं श्रुत्वाहमप्यब्रुवं वचः॥</span> <span class="meta">· <span class="deva">सीता / हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-95.html">
+  <span class="verse-num">5.58.95</span>
+  <span><span class="deva verse-first">देवि रामस्य भर्तुः ते सहायो भीमविक्रमः। सुग्रीवो नाम विक्रान्तो वानरेन्दो महाबलः॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-96.html">
+  <span class="verse-num">5.58.96</span>
+  <span><span class="deva verse-first">तस्य मां विद्धि भृत्यं त्वं हनूमन्तमिहागतम्। भर्त्राहं प्रहितस्तुभ्यं रामेणाक्लिष्ट कर्मणा॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-97.html">
+  <span class="verse-num">5.58.97</span>
+  <span><span class="deva verse-first">इदं च पुरुषव्याघ्रश्श्रीमान्दाशरथिः स्वयम्। अन्गुलीयमभिज्ञानमदात्तुभ्यं यशस्विनि॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-98.html">
+  <span class="verse-num">5.58.98</span>
+  <span><span class="deva verse-first">तदिच्छामि त्वयाज्ञप्तं देवि किं करवाण्यहम्। रामलक्ष्मणयोः पार्श्वं नयामि त्वां किमुत्तरम्॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-99.html">
+  <span class="verse-num">5.58.99</span>
+  <span><span class="deva verse-first">एतच्श्रुत्वा विदित्वा च सीता जनकनन्दिनी। आह रावणमुत्साद्य राघवो मां नयत्विति॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-100.html">
+  <span class="verse-num">5.58.100</span>
+  <span><span class="deva verse-first">प्रणम्य शिरसा देवीमहमार्यामनिन्दिताम्। राघवस्य मनो ह्लादमभिज्ञानमयाचिषम्॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-101.html">
+  <span class="verse-num">5.58.101</span>
+  <span><span class="deva verse-first">अथ मामब्रवीत्सीता गृह्यतामयम्त्तमः। मणिर्येन महाबाहू रामस्त्वां बहुमन्यते॥</span> <span class="meta">· <span class="deva">सीता</span></span></span>
+</a>
+<a class="verse-link" href="verse-102.html">
+  <span class="verse-num">5.58.102</span>
+  <span><span class="deva verse-first">एवमुक्ता वराअरोहा मणिप्रवरमुत्तमम्। प्रायच्छत्परमोद्विग्ना वाचा मां संदिदेश ह॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-103.html">
+  <span class="verse-num">5.58.103</span>
+  <span><span class="deva verse-first">ततस्तस्यै प्रणम्याहं राजपुत्र्यै समाहितः। प्रदक्षिणं परिक्राममिहाभ्युद्गत मानसः॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-104.html">
+  <span class="verse-num">5.58.104</span>
+  <span><span class="deva verse-first">उत्तरं पुनो एवाह निश्चित्य मनसा तदा। हनूमम्मम वृत्तान्तं वक्तुमर्हसि राघवे॥</span> <span class="meta">· <span class="deva">सीता</span></span></span>
+</a>
+<a class="verse-link" href="verse-105.html">
+  <span class="verse-num">5.58.105</span>
+  <span><span class="deva verse-first">यथा श्रुत्वैव नचिरात्तावुभौ राम लक्ष्मणौ। सुग्रीवसहितौ वीरावुपेयातां तथा कुरु॥</span> <span class="meta">· <span class="deva">सीता</span></span></span>
+</a>
+<a class="verse-link" href="verse-106.html">
+  <span class="verse-num">5.58.106</span>
+  <span><span class="deva verse-first">यद्यन्यथा भवेदेतद्द्वौ मासौ जीवितं मम। न मां द्रक्ष्यति काकुत्स्थो म्रिये साहमनाथवत्॥</span> <span class="meta">· <span class="deva">सीता</span></span></span>
+</a>
+<a class="verse-link" href="verse-107.html">
+  <span class="verse-num">5.58.107</span>
+  <span><span class="deva verse-first">तच्श्रुत्वा करुणं वाक्यं क्रोधो मामभ्यवर्तत। उत्तरं च मया दृष्टं कार्यशेषमनन्तरम्॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-108.html">
+  <span class="verse-num">5.58.108</span>
+  <span><span class="deva verse-first">ततोऽवर्धत मे कायस्तदा पर्वतसम्निभः। युद्धकान्क्षी वनं तच्च विनाशयितुमारभे॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-109.html">
+  <span class="verse-num">5.58.109</span>
+  <span><span class="deva verse-first">तद्भग्नं वनषण्डं तु भ्रान्तत्रस्तमृगद्विजम्। प्रतिबुद्धा निरीक्षन्ते राक्षस्यो विकृताननाः॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-110.html">
+  <span class="verse-num">5.58.110</span>
+  <span><span class="deva verse-first">मां च दृष्ट्वा वने तस्मिन्समागम्य ततस्ततः। ताः समभ्यागताः क्षिप्रं रावणायाचचक्षिरे॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-111.html">
+  <span class="verse-num">5.58.111</span>
+  <span><span class="deva verse-first">राजन्वनमिदं दुर्गं तव भग्नं दुरात्मना। वानरेण ह्यविज्ञाय तव वीर्यं महाबल॥</span> <span class="meta">· <span class="deva">राक्षस्यः</span></span></span>
+</a>
+<a class="verse-link" href="verse-112.html">
+  <span class="verse-num">5.58.112</span>
+  <span><span class="deva verse-first">दुर्बुद्धेः तस्य राजेन्द्र तव विप्रियकारिणः। वधमाज्ञापय क्षिप्रं यथासौ विलयं व्रजेत्॥</span> <span class="meta">· <span class="deva">राक्षस्यः</span></span></span>
+</a>
+<a class="verse-link" href="verse-113.html">
+  <span class="verse-num">5.58.113</span>
+  <span><span class="deva verse-first">तच्श्रुत्वा राक्षसेन्द्रेण विसृष्टा भृशदुर्जयाः। राक्षसाः किम्करा नाम रावणस्य मनोऽनुगाः॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-114.html">
+  <span class="verse-num">5.58.114</span>
+  <span><span class="deva verse-first">तेषामशीति साहस्रं शूलमुद्गरपाणिनाम्। मया तस्मिन्वनोद्देशे परिघेण निषूदितम्॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-115.html">
+  <span class="verse-num">5.58.115</span>
+  <span><span class="deva verse-first">तेषां तु हतशेषा ये ते गता लघुविक्रमाः। निहतं च मया सैन्यं रावणायाचचक्षिरे॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-116.html">
+  <span class="verse-num">5.58.116</span>
+  <span><span class="deva verse-first">ततो मे बुद्धिर्उत्पन्ना चैत्यप्रासादमाक्रमम्। तत्रस्थान्राक्षसान्हत्वा शतं स्तम्भेन वै पुनः॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-117.html">
+  <span class="verse-num">5.58.117</span>
+  <span><span class="deva verse-first">ललामभूतो लन्काया मया विध्वंसितो रुषा। ततः प्रहस्तस्य सुतं जम्बुमालिनमादिशत्॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-118.html">
+  <span class="verse-num">5.58.118</span>
+  <span><span class="deva verse-first">राक्षसैर्बहुभिः सार्थं घोररूपैर्भयानकैः। तमहं बलसम्पन्नं राक्षसं रणकोविदम्॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-119.html">
+  <span class="verse-num">5.58.119</span>
+  <span><span class="deva verse-first">परिघेणातिघोरेण सूदयामि सहानुगम्। तच्श्रुत्वा राक्षसेन्द्रस्तु मन्त्रिपुत्राम्महाबलान्॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-120.html">
+  <span class="verse-num">5.58.120</span>
+  <span><span class="deva verse-first">पदातिबलसम्पन्नाम्प्रेषयामास रावणः। परिघेणैव तान्सर्वान्नयामि यमसादनम्॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-121.html">
+  <span class="verse-num">5.58.121</span>
+  <span><span class="deva verse-first">मन्त्रिपुत्रान्हताञ्श्रुत्वा समरे लघुविक्रमान्। पन्चसेनाग्रगाञ्शूराम्प्रेषयामास रावणः॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-122.html">
+  <span class="verse-num">5.58.122</span>
+  <span><span class="deva verse-first">तानहं सह सैन्यान्वै सर्वानेवाभ्यसूदयम्। ततः पुनो दशग्रीवः पुत्रमक्षं महाबलम्॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-123.html">
+  <span class="verse-num">5.58.123</span>
+  <span><span class="deva verse-first">बहुभी राकसैः सार्धं प्रेषयामास रावणः। तं तु मन्दोदरीपुत्रं कुमारं रणपण्डितम्॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-124.html">
+  <span class="verse-num">5.58.124</span>
+  <span><span class="deva verse-first">सहसा खं समुत्क्रान्तं पादयोः च गृहीतवान्। चर्मासिनं शतगुणं भ्रामयित्वा व्यपेषयम्॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-125.html">
+  <span class="verse-num">5.58.125</span>
+  <span><span class="deva verse-first">तमक्षमागतं भग्नं निशम्य स दशाननः। ततेन्द्रजितं नाम द्वितीयं रावणस्सुतम्॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-126.html">
+  <span class="verse-num">5.58.126</span>
+  <span><span class="deva verse-first">व्यादिदेश सुसम्क्रुद्धो बलिनं युद्धदुर्मदम्। तस्याप्यहं बलं सर्वं तं च राक्षसपुम्गवम्॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-127.html">
+  <span class="verse-num">5.58.127</span>
+  <span><span class="deva verse-first">नष्टौजसं रणे कृत्वा परं हर्षमुपागमम्। महता हि महाबाहुः प्रत्ययेन महाबलः॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-128.html">
+  <span class="verse-num">5.58.128</span>
+  <span><span class="deva verse-first">प्रेषितो रावणेनैष सह वीरैर्मदोत्कटैः। सोऽविषह्यं हि मां बुद्ध्वा स्वं बलं चावमर्दितम्॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-129.html">
+  <span class="verse-num">5.58.129</span>
+  <span><span class="deva verse-first">ब्राह्मेणास्त्रेण स तु मां प्रबध्नाच्चातिवेगतः। रज्जूभिर्अभिबध्नन्ति ततो मां तत्र राक्षसाः॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-130.html">
+  <span class="verse-num">5.58.130</span>
+  <span><span class="deva verse-first">रावणस्य समीपं च गृहीत्वा मामुपानयन्। दृष्ट्वा सम्भाषितश्चाहं रावणेन दुरात्मना॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-131.html">
+  <span class="verse-num">5.58.131</span>
+  <span><span class="deva verse-first">पृष्टश्च लन्कागमनं राक्षसानां च तद्वधम्। तत्सर्वं च मया तत्र सीतार्थमिति जल्पितम्॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-132.html">
+  <span class="verse-num">5.58.132</span>
+  <span><span class="deva verse-first">अस्याहं दर्शनाकान्क्षी प्राप्तस्त्वद्भवनं विभो। मारुतस्यौरसः पुत्रो वानरो हनुमानहम्॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-133.html">
+  <span class="verse-num">5.58.133</span>
+  <span><span class="deva verse-first">रामदूतं च मां विद्धि सुग्रीवसचिवं कपिम्। सोऽहं दौत्येन रामस्य त्वत्समीपमिहागतः॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-134.html">
+  <span class="verse-num">5.58.134</span>
+  <span><span class="deva verse-first">सुग्रीवश्च महातेजाः स त्वां कुशलमब्रवीत्। धर्मार्थकामसहितं हितं पथ्यमुवाच च॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-135.html">
+  <span class="verse-num">5.58.135</span>
+  <span><span class="deva verse-first">वसतवृष्यमूके मे पर्वते विपुलद्रुमे। राघवो रणविक्रान्तो मित्रत्वं समुपागतः॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-136.html">
+  <span class="verse-num">5.58.136</span>
+  <span><span class="deva verse-first">तेन मे कथितं राजम्भार्या मे रक्षसा हृता। तत्र साहाय्यहेतोर्मे समयं कर्तुमर्हसि॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-137.html">
+  <span class="verse-num">5.58.137</span>
+  <span><span class="deva verse-first">मया च कथितं तस्मै वालिनश्च वधं प्रति। तत्र साहय्यहेतोर्मे समयं कर्तुमर्हसि॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-138.html">
+  <span class="verse-num">5.58.138</span>
+  <span><span class="deva verse-first">वालिना हृतराज्येन सुग्रीवेण सह प्रभुः। चक्रेऽग्नि साक्षिकं सक्यं राघवस्सह लक्ष्मणः॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-139.html">
+  <span class="verse-num">5.58.139</span>
+  <span><span class="deva verse-first">तेन वालिनमुत्साद्य शरेणैकेन सम्युगे। वानराणां महाराजः कृतस्सम्प्लवतां प्रभुः॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-140.html">
+  <span class="verse-num">5.58.140</span>
+  <span><span class="deva verse-first">तस्य साहाय्यमस्माभिः कार्यं सर्वात्मना त्विह। तेन प्रस्थापितस्तुभ्यं समीपमिह धर्मतः॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-141.html">
+  <span class="verse-num">5.58.141</span>
+  <span><span class="deva verse-first">क्षिप्रमानीयतां सीता दीयतां राघवस्य च। यावन्न हरयो वीरा विधमन्ति बलं तव॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-142.html">
+  <span class="verse-num">5.58.142</span>
+  <span><span class="deva verse-first">वानराणां प्रभवो हि न केन विदितः पुरा। देवतानां सकाशं च ये गच्छन्ति निमन्त्रिताः॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-143.html">
+  <span class="verse-num">5.58.143</span>
+  <span><span class="deva verse-first">इति वनरराजस्त्वामाहेत्यभिहितो मया। मामैक्षत ततो रुष्टश्चक्षुषा प्रदहन्निव॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-144.html">
+  <span class="verse-num">5.58.144</span>
+  <span><span class="deva verse-first">तेन वध्योऽहमाज्ञप्तो रक्षसा रौद्रकर्मणा। मत्र्पभावमविज्ञाय रावणेन दुरात्मना॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-145.html">
+  <span class="verse-num">5.58.145</span>
+  <span><span class="deva verse-first">ततो विभीषणो नाम तस्य भ्राता महामतिः। तेन राक्षसराजोऽसौ याचितो मम कारणात्॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-146.html">
+  <span class="verse-num">5.58.146</span>
+  <span><span class="deva verse-first">नैवं राक्षसशार्दूल त्यज्यतामेष निश्चयः। राजशास्त्रव्यपेतो हि मार्गस्संसेव्यते त्वया॥</span> <span class="meta">· <span class="deva">विभीषणः</span></span></span>
+</a>
+<a class="verse-link" href="verse-147.html">
+  <span class="verse-num">5.58.147</span>
+  <span><span class="deva verse-first">दूतवध्या न दृष्टा हि राजशास्त्रेषु राक्षस। दूतेन वेदितव्यं च यथार्थं हितवादिना॥</span> <span class="meta">· <span class="deva">विभीषणः</span></span></span>
+</a>
+<a class="verse-link" href="verse-148.html">
+  <span class="verse-num">5.58.148</span>
+  <span><span class="deva verse-first">सुमहत्यपराधेऽपि दूतस्यातुल विक्रमः। विरूपकरणं दृष्टं न वधोऽस्तीह शास्त्रतः॥</span> <span class="meta">· <span class="deva">विभीषणः</span></span></span>
+</a>
+<a class="verse-link" href="verse-149.html">
+  <span class="verse-num">5.58.149</span>
+  <span><span class="deva verse-first">विभीषणेनैवमुक्तो रावणस्संदिदेश तान्। राक्षसानेतदेवाद्य लान्गूलं दह्यतामिति॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-150.html">
+  <span class="verse-num">5.58.150</span>
+  <span><span class="deva verse-first">ततस्स्तस्य वचश्श्रुत्वा मम पुच्छं समन्ततः। वेष्टितं शणवक्लैः च पटैः कार्पासकैः तथा॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-151.html">
+  <span class="verse-num">5.58.151</span>
+  <span><span class="deva verse-first">राक्षसाः सिद्धसम्नाहाः ततस्ते चण्डविक्रमाः। तदादीप्यन्त मे पुच्छं हनन्तः काष्ठमुष्टिभिः॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-152.html">
+  <span class="verse-num">5.58.152</span>
+  <span><span class="deva verse-first">बद्धस्य बहुभिः पाशैर्यन्त्रितस्य च राक्षसैः। ततस्ते राक्षसाः शूरा बद्धं मामग्नि सम्वृतम्॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-153.html">
+  <span class="verse-num">5.58.153</span>
+  <span><span class="deva verse-first">अघोषयन्राज मार्गे नगरद्वारमागताः। ततोऽहं सुमहद्रूपं सम्क्षिप्य पुनो आत्मनः॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-154.html">
+  <span class="verse-num">5.58.154</span>
+  <span><span class="deva verse-first">विमोचयित्वा तं बन्धं प्रकृतिस्थस्स्थितः पुनः। आयसं परिघं गृह्य तानि रक्षांस्यसूदयम्॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-155.html">
+  <span class="verse-num">5.58.155</span>
+  <span><span class="deva verse-first">ततस्तन्नगर द्वारं वेगेनाप्लुतवानहम्। पुच्छेन च प्रदीप्तेन तां पुरीं साट्टगोपुराम्॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-156.html">
+  <span class="verse-num">5.58.156</span>
+  <span><span class="deva verse-first">दहाम्यहमसम्भ्रान्तो युगान्ताग्निर्इव प्रजाः। विनष्टा जानकी व्यक्तं न ह्यदग्धः प्रदृश्यते॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-157.html">
+  <span class="verse-num">5.58.157</span>
+  <span><span class="deva verse-first">लङ्कायां कश्चिदुद्देशस्सर्वा भस्मीकृता पुरी। दहता च मया लन्कां दघ्दा सीता न संशयः॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-158.html">
+  <span class="verse-num">5.58.158</span>
+  <span><span class="deva verse-first">रामस्य हि महत्कार्यं मयेदं वितथीकृतम्। इति शोकसमाविष्टश्चन्तामहमुपागतः॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-159.html">
+  <span class="verse-num">5.58.159</span>
+  <span><span class="deva verse-first">अथाहं वाचमश्रौषं चारणानां शुभाक्षराम्। जानकी न च दग्धेति विस्मयोदन्त भाषिणाम्॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-160.html">
+  <span class="verse-num">5.58.160</span>
+  <span><span class="deva verse-first">ततो मे बुद्धिर्उत्पन्ना श्रुत्वा तामद्भुतां गिरम्। अदग्धा जानकीत्येवं निमित्तैश्चोपलक्षिता॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-161.html">
+  <span class="verse-num">5.58.161</span>
+  <span><span class="deva verse-first">दीप्यमाने तु लाङ्गूले न मां दहति पावकः। हृदयं च प्रहृष्टं मे वाताः सुरभिगन्धिनः॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-162.html">
+  <span class="verse-num">5.58.162</span>
+  <span><span class="deva verse-first">तैर्निमित्तैश्च दृष्टार्थैः कारणैश्च महागुणैः। ऋषिवाक्यैश्च सिद्धार्थैरभवं हृष्टमानसः॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-163.html">
+  <span class="verse-num">5.58.163</span>
+  <span><span class="deva verse-first">पुनो दृष्टा च वैदेही विसृष्टश्च तया पुनः। ततः पर्वतमासाद्य तत्ररिष्तमहं पुनः॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-164.html">
+  <span class="verse-num">5.58.164</span>
+  <span><span class="deva verse-first">प्रतिप्लवनमारेभे युष्मद्दर्शनकांक्षया। ततः पवनचन्द्रर्क सिद्धगन्धर्व सेवितम्॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-165.html">
+  <span class="verse-num">5.58.165</span>
+  <span><span class="deva verse-first">पन्थानमहमाक्रम्य भवतो दृष्टवानिह। राघवस्य प्रभावेन भवतां चैव तेजसा॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+<a class="verse-link" href="verse-166.html">
+  <span class="verse-num">5.58.166</span>
+  <span><span class="deva verse-first">सुग्रीवस्य च कार्यार्थं मया सर्वमनुष्ठितम्। एतत्सर्वं मया तत्र यथावदुपपादितम्। अत्र यन्न कृतं शेषं तत्सर्वं क्रियतामिति॥</span> <span class="meta">· <span class="deva">हनुमान्</span></span></span>
+</a>
+
+<div class="jayjay end deva">॥ श्रीरामजयम् ॥</div>
+<div class="footer"><span class="bl-en lang-en">Vālmīki Rāmāyaṇa Study &middot; a local library &mdash; works offline, no internet needed.</span><span class="bl-mr lang-mr">वाल्मीकि रामायण अभ्यास &middot; स्थानिक ग्रंथालय &mdash; ऑफलाइन चालते, इंटरनेट लागत नाही.</span></div>
+</div>
+
+<script>
+(function(){
+  var LANG_KEY = 'ramayana-lang';
+  function applyLang(l){
+    document.body.setAttribute('data-lang', l);
+    var btns = document.querySelectorAll('[data-setlang]');
+    for(var i = 0; i < btns.length; i++)
+      btns[i].classList.toggle('on', btns[i].getAttribute('data-setlang') === l);
+    try { localStorage.setItem(LANG_KEY, l); } catch(e) {}
+  }
+  var initLang = 'both';
+  try { initLang = localStorage.getItem(LANG_KEY) || 'both'; } catch(e) {}
+  applyLang(initLang);
+  document.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('[data-setlang]') : null;
+    if(b) applyLang(b.getAttribute('data-setlang'));
+  });
+})();
+</script>
+
+<script>(function(){document.querySelectorAll('form.goto').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();
+var k=parseInt(f.k.value,10),m=parseInt(f.getAttribute('data-max'),10),n=parseInt(f.getAttribute('data-min'),10)||1;
+if(!k||k<n||k>m){f.k.setCustomValidity(n+'–'+m);f.k.reportValidity();return;}f.k.setCustomValidity('');
+location.href=f.getAttribute('data-pat').replace('{k}',k);});});})();</script>
+</body>
+</html>

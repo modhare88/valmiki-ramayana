@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kāṇḍa 1: Bālakāṇḍa — Vālmīki Rāmāyaṇa</title>
+<style>:root{
+  --paper:#faf6ee; --ink:#2b241c; --muted:#6f6355;
+  --accent:#9a3b1e; --accent-soft:#f5e7d2; --card:#fffdf8;
+  --border:#e5d9c3; --gold:#a8791f;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:Georgia,'Times New Roman','Noto Serif Devanagari','Tiro Devanagari Sanskrit',serif;
+  line-height:1.7;font-size:17px}
+.deva{font-family:'Tiro Devanagari Sanskrit','Noto Sans Devanagari','Noto Serif Devanagari','Kokila','Mangal',serif}
+.wrap{max-width:780px;margin:0 auto;padding:1.25rem 1.25rem 4rem}
+a{color:var(--accent)}
+.apphead{display:flex;align-items:center;justify-content:space-between;gap:.6rem;
+  padding:.9rem 0;border-bottom:1px solid var(--border);margin-bottom:1.2rem}
+.apphead a.brand{text-decoration:none;color:var(--ink);font-weight:bold;font-size:1.1rem}
+.apphead a.brand span{color:var(--accent)}
+.topbar{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;
+  font-size:.95rem;margin-bottom:.6rem}
+.topbar .crumb{color:var(--muted);text-decoration:none}
+.topbar .crumb:hover{color:var(--accent)}
+.topbar .here{font-weight:bold}
+.speaker{display:inline-block;background:var(--accent-soft);color:var(--accent);
+  border-radius:20px;padding:.25rem 1rem;font-size:.95rem;margin-bottom:.8rem}
+.verse-block{background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:1.75rem 1.5rem;text-align:center;margin:1.5rem 0;box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.verse-deva{font-size:1.65rem;line-height:2.1;color:var(--ink)}
+.verse-iast{font-style:italic;color:var(--muted);margin-top:.9rem;line-height:1.9}
+.verse-trans{margin-top:1rem;padding-top:1rem;border-top:1px dashed var(--border);
+  font-size:1.05rem;text-align:left}
+.verse-vigraha{margin-top:.9rem;padding:.8rem 1rem;background:#f7f1e3;border-radius:8px;text-align:left}
+.verse-vigraha .lbl{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:.3rem}
+.verse-vigraha .deva{font-size:1.15rem;line-height:2}
+.vig-iast{font-style:italic;color:var(--muted);font-size:.9rem;margin-top:.3rem}
+.trans-label{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:.2rem}
+.lang-mr{margin-top:.7rem}
+body[data-lang="en"] .lang-mr{display:none}
+body[data-lang="mr"] .lang-en{display:none}
+body[data-lang="en"] .lang-sep,body[data-lang="mr"] .lang-sep{display:none}
+h2 .lang-mr,h3 .lang-mr{font-weight:normal}
+.langset{display:flex;gap:.25rem;background:var(--accent-soft);border-radius:20px;padding:.2rem}
+.langset button{border:0;background:transparent;border-radius:14px;padding:.25rem .7rem;
+  font-size:.8rem;cursor:pointer;color:var(--muted);font-family:inherit}
+.langset button.on{background:var(--card);color:var(--accent);font-weight:bold;
+  box-shadow:0 1px 3px rgba(0,0,0,.12)}
+h1{font-size:1.9rem;margin:.4rem 0 .2rem}
+h2{font-size:1.3rem;color:var(--accent);margin:2.2rem 0 .8rem;
+  padding-bottom:.3rem;border-bottom:2px solid var(--accent-soft)}
+.meta{color:var(--muted);font-size:.95rem}
+.themes{margin:0 0 1rem;padding-left:1.2rem}
+.themes li{margin:.3rem 0}
+.word{background:var(--card);border:1px solid var(--border);border-radius:10px;
+  padding:1rem 1.1rem;margin:0 0 .9rem}
+.word-head{display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap}
+.word-deva{font-size:1.35rem;font-weight:bold;color:var(--accent)}
+.word-iast{font-style:italic;color:var(--muted)}
+.word-grammar{display:inline-block;font-size:.8rem;background:var(--accent-soft);
+  color:#7a4a12;border-radius:20px;padding:.1rem .7rem;margin:.5rem 0}
+.word-meaning{margin:.4rem 0}
+.word-form{font-size:.85rem;color:var(--muted);font-style:italic}
+.word-usage{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:.7rem .9rem;margin-top:.7rem}
+.word-usage .deva{font-size:1.1rem}
+.usage-iast{font-style:italic;color:var(--muted);font-size:.92rem}
+.usage-meaning{font-size:.95rem}
+.commentary{background:var(--card);border:1px solid var(--border);border-radius:10px;
+  padding:1rem 1.2rem;margin:0 0 .9rem}
+.commentary .src{font-weight:bold;color:var(--accent);font-size:.95rem;
+  text-transform:uppercase;letter-spacing:.04em}
+.ch-card{display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:1.4rem;margin:0 0 1rem;text-decoration:none;color:var(--ink);
+  box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.ch-card:hover{border-color:var(--accent)}
+.ch-card h3{margin:0 0 .2rem;font-size:1.4rem;color:var(--accent)}
+.ch-card .deva{font-size:1.2rem;color:var(--muted)}
+.verse-link{display:flex;gap:1rem;align-items:baseline;background:var(--card);
+  border:1px solid var(--border);border-radius:10px;padding:.9rem 1.1rem;
+  margin:0 0 .7rem;text-decoration:none;color:var(--ink)}
+.verse-link:hover{border-color:var(--accent)}
+.verse-num{font-weight:bold;color:var(--accent);min-width:5.5rem;flex-shrink:0}
+.verse-first{font-size:1.05rem}
+.pagenav{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:2.5rem}
+.pagenav a{display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:10px;padding:.8rem 1rem;text-decoration:none;color:var(--ink)}
+.pagenav a:hover{border-color:var(--accent)}
+.pagenav .lbl{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.pagenav .next{text-align:right}
+.footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);
+  color:var(--muted);font-size:.85rem;text-align:center}
+.catch{font-size:1.25rem;color:var(--accent);margin:2.2rem 0 .7rem;
+  padding-bottom:.25rem;border-bottom:2px solid var(--accent-soft)}
+.recnote{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:.7rem .9rem;margin:1rem 0;font-size:.95rem}
+@media (max-width:600px){ .verse-deva{font-size:1.35rem} h1{font-size:1.5rem} }
+@media print{ .apphead,.pagenav{display:none} }
+.jayjay{text-align:center;color:var(--accent);font-size:1.2rem;letter-spacing:.02em;margin:.2rem 0 1.1rem}
+.jayjay.end{margin:2rem 0 1rem}
+.goto{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin:.9rem 0 .4rem;font-size:.92rem;color:var(--muted)}
+.goto select,.goto input{font:inherit;font-size:.92rem;padding:.2rem .5rem;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--ink)}
+.goto input{width:4.5rem}.goto button{font:inherit;font-size:.88rem;border:0;border-radius:14px;padding:.25rem .9rem;background:var(--accent);color:#fff;cursor:pointer}
+body[data-lang="both"] .goto .bl-mr{display:inline;margin:0}body[data-lang="both"] .goto .bl-mr::before{content:" / ";opacity:.6}
+body[data-lang="both"] .verse-num .bl-mr,body[data-lang="both"] .meta .bl-mr{display:inline;margin-top:0}
+body[data-lang="both"] .verse-num .bl-mr::before,body[data-lang="both"] .meta .bl-mr::before{content:" / ";font-weight:normal;opacity:.6}
+body[data-lang="both"] .tag .bl-mr,body[data-lang="both"] .toc a .bl-mr{display:inline;margin:0}
+body[data-lang="both"] .tag .bl-mr::before,body[data-lang="both"] .toc a .bl-mr::before{content:" / ";opacity:.6}
+body[data-lang="both"] .verse-link{flex-wrap:wrap;row-gap:.3rem}body[data-lang="both"] .verse-link .verse-num{min-width:0}
+body[data-lang="both"] .verse-link>span:last-child{flex:1 1 16rem}
+/*CSS-POLISH-2*/body[data-lang="both"] .bl-mr{display:block;margin-top:.12em}/*CSS-BLOCK*/</style>
+</head>
+<body data-lang="both">
+<div class="wrap">
+<div class="apphead">
+  <a class="brand" href="../index.html"><span>&#x0950;</span> <span class="lang-en">Vālmīki Rāmāyaṇa Study</span><span class="lang-sep"> &middot; </span><span class="lang-mr">वाल्मीकि रामायण अभ्यास</span></a>
+  <div class="langset" role="group" aria-label="Language">
+    <button type="button" data-setlang="en">EN</button><button type="button" data-setlang="both" class="on">EN + मराठी</button><button type="button" data-setlang="mr">मराठी</button>
+  </div>
+</div>
+<div class="jayjay deva">॥ श्रीरामजयम् ॥</div>
+
+<div class="topbar">
+  <a class="crumb" href="../index.html"><span class="lang-en">Vālmīki Rāmāyaṇa</span><span class="lang-sep"> &middot; </span><span class="lang-mr">वाल्मीकि रामायण</span></a><span>&rsaquo;</span>
+  <span class="here"><span class="lang-en">Kāṇḍa 1</span><span class="lang-sep"> &middot; </span><span class="lang-mr">काण्ड 1</span></span>
+</div>
+<h1><span class="bl-en lang-en">Kāṇḍa 1: Bālakāṇḍa</span><span class="bl-mr lang-mr">काण्ड 1: बालकाण्ड</span></h1>
+<div class="deva" style="font-size:1.4rem;color:var(--muted)">बालकाण्डम्</div>
+<p class="meta"><span class="lang-en">The Book of Childhood</span><span class="lang-sep"> &middot; </span><span class="lang-mr">बालपणाचे पुस्तक</span><span class="lang-sep"> &middot; </span><span class="lang-en">77 sargas &middot; 2236 verses deep-dived</span><span class="lang-sep"> &middot; </span><span class="lang-mr">77 सर्ग · 2236 श्लोक अभ्यासित</span></p>
+<div class="lang-en"><div class="trans-label">English</div><p>The Book of Childhood. Nārada answers Vālmīki&#x27;s question — who in this world embodies every virtue? — and narrates Rāma&#x27;s story in brief, the saṅkṣepa Rāmāyaṇa that seeds the whole epic. Brahmā himself appears and commands Vālmīki to compose the poem, blessing that every word he utters will be true. The kāṇḍa then unfolds the divine plan: the devas beg Viṣṇu to incarnate, Daśaratha performs the putrakāmeṣṭi, and four sons are born — Rāma, Bharata, Lakṣmaṇa, Śatrughna. Viśvāmitra arrives to take Rāma and Lakṣmaṇa to guard his sacrifice; Rāma slays Tāṭakā, receives divine astras, and at Mithilā lifts and breaks Śiva&#x27;s great bow, winning Sītā&#x27;s hand.</p></div><div class="lang-mr"><div class="trans-label">मराठी</div><p>बालपणाचे पुस्तक. नारद वाल्मीकींच्या प्रश्नाचे उत्तर देतात — या जगात सर्व गुणांचे मूर्तिमंत रूप कोण? — आणि रामकथा संक्षेपाने सांगतात, तो संक्षेप रामायण जो संपूर्ण महाकाव्याचे बीज आहे. ब्रह्मदेव स्वतः प्रकट होतात आणि वाल्मीकींना काव्य रचण्याची आज्ञा देतात, त्यांच्या मुखातून निघणारा प्रत्येक शब्द सत्य होईल असा आशीर्वाद देऊन. मग कांड दिव्य योजना उलगडते: देव विष्णूंना अवतार घेण्याची विनंती करतात, दशरथ पुत्रकामेष्टी करतो, आणि चार पुत्र जन्मतात — राम, भरत, लक्ष्मण, शत्रुघ्न. विश्वामित्र आपल्या यज्ञरक्षणासाठी राम व लक्ष्मणाला नेण्यासाठी येतात; राम ताटकेचा वध करतो, दिव्यास्त्रे प्राप्त करतो, आणि मिथिलेत शिवाचे महाधनुष्य उचलून मोडतो, सीतेचा हात जिंकतो.</p></div>
+<ul class="themes"><li><span class="lang-en">The birth of the epic — Nārada&#x27;s narration and Brahmā&#x27;s command to compose</span><span class="lang-sep"> &middot; </span><span class="lang-mr">महाकाव्याचा जन्म — नारदांचे कथन आणि रचण्याची ब्रह्मदेवांची आज्ञा</span></li><li><span class="lang-en">The avatāra&#x27;s purpose: Viṣṇu&#x27;s vow to destroy Rāvaṇa</span><span class="lang-sep"> &middot; </span><span class="lang-mr">अवताराचा हेतू: रावणवधासाठी विष्णूंची प्रतिज्ञा</span></li><li><span class="lang-en">Dharma through obedience — Rāma follows Viśvāmitra without question</span><span class="lang-sep"> &middot; </span><span class="lang-mr">आज्ञापालनातून धर्म — राम प्रश्न न विचारता विश्वामित्रांचे अनुसरण करतो</span></li><li><span class="lang-en">The marriage of Rāma and Sītā — the ideal union</span><span class="lang-sep"> &middot; </span><span class="lang-mr">राम-सीता विवाह — आदर्श मिलन</span></li></ul>
+
+<h2><span class="lang-en">Sargas</span><span class="lang-mr"><br>सर्ग</span></h2>
+
+<a class="verse-link" href="sarga-001/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 1</span><span class="bl-mr lang-mr">सर्ग 1</span></span>
+  <span><span class="verse-first"><span class="lang-en">Nārada&#x27;s Narration — The Saṅkṣepa Rāmāyaṇa</span><span class="lang-sep"> &middot; </span><span class="lang-mr">नारदांचे कथन — संक्षेप रामायण</span></span></span>
+</a>
+<a class="verse-link" href="sarga-002/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 2</span><span class="bl-mr lang-mr">सर्ग 2</span></span>
+  <span><span class="verse-first"><span class="lang-en">The Krauñca&#x27;s Cry — Brahmā Commands the Epic</span><span class="lang-sep"> &middot; </span><span class="lang-mr">क्रौंचाचा आक्रोश — ब्रह्मदेवांची महाकाव्यरचनेची आज्ञा</span></span></span>
+</a>
+<a class="verse-link" href="sarga-003/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 3</span><span class="bl-mr lang-mr">सर्ग 3</span></span>
+  <span><span class="verse-first"><span class="lang-en">Vālmīki Beholds the Past — The Epic&#x27;s Plan</span><span class="lang-sep"> &middot; </span><span class="lang-mr">वाल्मीकींना भूतकाळाचे दर्शन — महाकाव्याची रूपरेषा</span></span></span>
+</a>
+<a class="verse-link" href="sarga-004/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 4</span><span class="bl-mr lang-mr">सर्ग 4</span></span>
+  <span><span class="verse-first"><span class="lang-en">Kuśa and Lava Sing the Rāmāyaṇa</span><span class="lang-sep"> &middot; </span><span class="lang-mr">कुश आणि लव रामायण गातात</span></span></span>
+</a>
+<a class="verse-link" href="sarga-005/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 5</span><span class="bl-mr lang-mr">सर्ग 5</span></span>
+  <span><span class="verse-first"><span class="lang-en">Ayodhyā, the Unconquerable City</span><span class="lang-sep"> &middot; </span><span class="lang-mr">अयोध्या — अजिंक्य नगरी</span></span></span>
+</a>
+<a class="verse-link" href="sarga-006/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 6</span><span class="bl-mr lang-mr">सर्ग 6</span></span>
+  <span><span class="verse-first"><span class="lang-en">Daśaratha&#x27;s Reign — the Happy Kingdom</span><span class="lang-sep"> &middot; </span><span class="lang-mr">दशरथाचे राज्य — सुखी राष्ट्र</span></span></span>
+</a>
+<a class="verse-link" href="sarga-007/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 7</span><span class="bl-mr lang-mr">सर्ग 7</span></span>
+  <span><span class="verse-first"><span class="lang-en">Daśaratha’s Ministers</span><span class="lang-sep"> &middot; </span><span class="lang-mr">दशरथाचे मंत्री</span></span></span>
+</a>
+<a class="verse-link" href="sarga-008/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 8</span><span class="bl-mr lang-mr">सर्ग 8</span></span>
+  <span><span class="verse-first"><span class="lang-en">Daśaratha Resolves on the Aśvamedha</span><span class="lang-sep"> &middot; </span><span class="lang-mr">दशरथाचा अश्वमेधाचा निश्चय</span></span></span>
+</a>
+<a class="verse-link" href="sarga-009/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 9</span><span class="bl-mr lang-mr">सर्ग 9</span></span>
+  <span><span class="verse-first"><span class="lang-en">Sumantra Tells of Ṛṣyaśṛga — Sanatkumāra’s Prophecy</span><span class="lang-sep"> &middot; </span><span class="lang-mr">सुमंत सांगतो ऋष्यशृंगाची कथा — सनत्कुमारांचे भविष्य</span></span></span>
+</a>
+<a class="verse-link" href="sarga-010/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 10</span><span class="bl-mr lang-mr">सर्ग 10</span></span>
+  <span><span class="verse-first"><span class="lang-en">How Ṛṣyaśṛga Was Brought to Aṅga</span><span class="lang-sep"> &middot; </span><span class="lang-mr">ऋष्यशृंग अंगात कसा आणला गेला</span></span></span>
+</a>
+<a class="verse-link" href="sarga-011/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 11</span><span class="bl-mr lang-mr">सर्ग 11</span></span>
+  <span><span class="verse-first"><span class="lang-en">Sanatkumāra&#x27;s prophecy; Daśaratha brings Ṛśyaśṛṅga to Ayodhyā</span><span class="lang-sep"> &middot; </span><span class="lang-mr">सनत्कुमारांचे भविष्य; दशरथ ऋष्यशृंगाला अयोध्येत आणतो</span></span></span>
+</a>
+<a class="verse-link" href="sarga-012/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 12</span><span class="bl-mr lang-mr">सर्ग 12</span></span>
+  <span><span class="verse-first"><span class="lang-en">The resolve to perform the aśvamedha</span><span class="lang-sep"> &middot; </span><span class="lang-mr">अश्वमेध करण्याचा निश्चय पक्का होतो</span></span></span>
+</a>
+<a class="verse-link" href="sarga-013/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 13</span><span class="bl-mr lang-mr">सर्ग 13</span></span>
+  <span><span class="verse-first"><span class="lang-en">Preparations for the great sacrifice</span><span class="lang-sep"> &middot; </span><span class="lang-mr">महायज्ञाची तयारी</span></span></span>
+</a>
+<a class="verse-link" href="sarga-014/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 14</span><span class="bl-mr lang-mr">सर्ग 14</span></span>
+  <span><span class="verse-first"><span class="lang-en">The aśvamedha is performed</span><span class="lang-sep"> &middot; </span><span class="lang-mr">अश्वमेध संपन्न होतो</span></span></span>
+</a>
+<a class="verse-link" href="sarga-015/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 15</span><span class="bl-mr lang-mr">सर्ग 15</span></span>
+  <span><span class="verse-first"><span class="lang-en">The gods plead; Viṣṇu agrees to be born as man</span><span class="lang-sep"> &middot; </span><span class="lang-mr">देवांची विनवणी; विष्णू मानवजन्मास तयार होतात</span></span></span>
+</a>
+<a class="verse-link" href="sarga-016/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 16</span><span class="bl-mr lang-mr">सर्ग 16</span></span>
+  <span><span class="verse-first"><span class="lang-en">The divine pāyasa; the queens conceive</span><span class="lang-sep"> &middot; </span><span class="lang-mr">दिव्य पायस; राण्यांना गर्भधारणा</span></span></span>
+</a>
+<a class="verse-link" href="sarga-017/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 17</span><span class="bl-mr lang-mr">सर्ग 17</span></span>
+  <span><span class="verse-first"><span class="lang-en">Brahmā commands the birth of the vānara hosts</span><span class="lang-sep"> &middot; </span><span class="lang-mr">ब्रह्मदेवांची वानरसेनेच्या जन्माची आज्ञा</span></span></span>
+</a>
+<a class="verse-link" href="sarga-018/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 18</span><span class="bl-mr lang-mr">सर्ग 18</span></span>
+  <span><span class="verse-first"><span class="lang-en">Birth of Rāma and his brothers; Viśvāmitra arrives</span><span class="lang-sep"> &middot; </span><span class="lang-mr">राम व भावांचा जन्म; विश्वामित्रांचे आगमन</span></span></span>
+</a>
+<a class="verse-link" href="sarga-019/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 19</span><span class="bl-mr lang-mr">सर्ग 19</span></span>
+  <span><span class="verse-first"><span class="lang-en">Viśvāmitra asks for Rāma</span><span class="lang-sep"> &middot; </span><span class="lang-mr">विश्वामित्र रामाची मागणी करतात</span></span></span>
+</a>
+<a class="verse-link" href="sarga-020/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 20</span><span class="bl-mr lang-mr">सर्ग 20</span></span>
+  <span><span class="verse-first"><span class="lang-en">Daśaratha refuses; Viśvāmitra&#x27;s wrath</span><span class="lang-sep"> &middot; </span><span class="lang-mr">दशरथाचा नकार; विश्वामित्रांचा क्रोध</span></span></span>
+</a>
+<a class="verse-link" href="sarga-021/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 21</span><span class="bl-mr lang-mr">सर्ग 21</span></span>
+  <span><span class="verse-first"><span class="lang-en">Viśvāmitra&#x27;s Wrath and Vasiṣṭha&#x27;s Counsel</span><span class="lang-sep"> &middot; </span><span class="lang-mr">विश्वामित्रांचा क्रोध आणि वसिष्ठांचा उपदेश</span></span></span>
+</a>
+<a class="verse-link" href="sarga-022/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 22</span><span class="bl-mr lang-mr">सर्ग 22</span></span>
+  <span><span class="verse-first"><span class="lang-en">The Departure — the Bala and Atibala Vidyās</span><span class="lang-sep"> &middot; </span><span class="lang-mr">प्रस्थान — बला आणि अतिबला विद्या</span></span></span>
+</a>
+<a class="verse-link" href="sarga-023/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 23</span><span class="bl-mr lang-mr">सर्ग 23</span></span>
+  <span><span class="verse-first"><span class="lang-en">The Kāmāśrama — the Burning of Kāma</span><span class="lang-sep"> &middot; </span><span class="lang-mr">कामाश्रम — कामदहन</span></span></span>
+</a>
+<a class="verse-link" href="sarga-024/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 24</span><span class="bl-mr lang-mr">सर्ग 24</span></span>
+  <span><span class="verse-first"><span class="lang-en">Crossing the Gaṅgā — the Tale of Tāṭakā</span><span class="lang-sep"> &middot; </span><span class="lang-mr">गंगा ओलांडणे — ताटकेची कथा</span></span></span>
+</a>
+<a class="verse-link" href="sarga-025/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 25</span><span class="bl-mr lang-mr">सर्ग 25</span></span>
+  <span><span class="verse-first"><span class="lang-en">Tāṭakā&#x27;s Birth and Curse — the Case for Slaying Her</span><span class="lang-sep"> &middot; </span><span class="lang-mr">ताटकेचा जन्म व शाप — तिच्या वधाचे समर्थन</span></span></span>
+</a>
+<a class="verse-link" href="sarga-026/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 26</span><span class="bl-mr lang-mr">सर्ग 26</span></span>
+  <span><span class="verse-first"><span class="lang-en">The Slaying of Tāṭakā</span><span class="lang-sep"> &middot; </span><span class="lang-mr">ताटकावध</span></span></span>
+</a>
+<a class="verse-link" href="sarga-027/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 27</span><span class="bl-mr lang-mr">सर्ग 27</span></span>
+  <span><span class="verse-first"><span class="lang-en">The Bestowal of the Celestial Weapons</span><span class="lang-sep"> &middot; </span><span class="lang-mr">दिव्यास्त्रांचे प्रदान</span></span></span>
+</a>
+<a class="verse-link" href="sarga-028/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 28</span><span class="bl-mr lang-mr">सर्ग 28</span></span>
+  <span><span class="verse-first"><span class="lang-en">The Withdrawal Mantras and the Sight of Siddhāśrama</span><span class="lang-sep"> &middot; </span><span class="lang-mr">संहारमंत्र आणि सिद्धाश्रमाचे दर्शन</span></span></span>
+</a>
+<a class="verse-link" href="sarga-029/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 29</span><span class="bl-mr lang-mr">सर्ग 29</span></span>
+  <span><span class="verse-first"><span class="lang-en">The Tale of Siddhāśrama — Vāmana and Bali</span><span class="lang-sep"> &middot; </span><span class="lang-mr">सिद्धाश्रमाची कथा — वामन आणि बली</span></span></span>
+</a>
+<a class="verse-link" href="sarga-030/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 30</span><span class="bl-mr lang-mr">सर्ग 30</span></span>
+  <span><span class="verse-first"><span class="lang-en">The Protection of the Sacrifice — Mārīca Hurled, Subāhu Slain</span><span class="lang-sep"> &middot; </span><span class="lang-mr">यज्ञरक्षण — मारीच दूर फेकला, सुबाहू वधला</span></span></span>
+</a>
+<a class="verse-link" href="sarga-031/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 31</span><span class="bl-mr lang-mr">सर्ग 31</span></span>
+  <span><span class="verse-first"><span class="lang-en">Departure from Siddhāśrama — the road to Mithilā</span><span class="lang-sep"> &middot; </span><span class="lang-mr">सिद्धाश्रमातून प्रस्थान — मिथिलेचा मार्ग</span></span></span>
+</a>
+<a class="verse-link" href="sarga-032/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 32</span><span class="bl-mr lang-mr">सर्ग 32</span></span>
+  <span><span class="verse-first"><span class="lang-en">The lineage of Kuśa — Kuśanābha&#x27;s hundred daughters</span><span class="lang-sep"> &middot; </span><span class="lang-mr">कुशवंश — कुशनाभाच्या शंभर कन्या</span></span></span>
+</a>
+<a class="verse-link" href="sarga-033/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 33</span><span class="bl-mr lang-mr">सर्ग 33</span></span>
+  <span><span class="verse-first"><span class="lang-en">Kuśanābha&#x27;s praise — the marriage of the hundred daughters</span><span class="lang-sep"> &middot; </span><span class="lang-mr">कुशनाभाची स्तुती — शंभर कन्यांचा विवाह</span></span></span>
+</a>
+<a class="verse-link" href="sarga-034/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 34</span><span class="bl-mr lang-mr">सर्ग 34</span></span>
+  <span><span class="verse-first"><span class="lang-en">The birth of Gadhi — the Kauśikī river — midnight on the Śoṇa</span><span class="lang-sep"> &middot; </span><span class="lang-mr">गाधीचा जन्म — कौशिकी नदी — शोण तीरावर मध्यरात्र</span></span></span>
+</a>
+<a class="verse-link" href="sarga-035/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 35</span><span class="bl-mr lang-mr">सर्ग 35</span></span>
+  <span><span class="verse-first"><span class="lang-en">Dawn on the Śoṇa — the legend of Gaṅgā begins</span><span class="lang-sep"> &middot; </span><span class="lang-mr">शोणावर पहाट — गंगेच्या आख्यायिकेचा प्रारंभ</span></span></span>
+</a>
+<a class="verse-link" href="sarga-036/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 36</span><span class="bl-mr lang-mr">सर्ग 36</span></span>
+  <span><span class="verse-first"><span class="lang-en">Śiva and Umā — the devas&#x27; plea and Pārvatī&#x27;s curse</span><span class="lang-sep"> &middot; </span><span class="lang-mr">शिव आणि उमा — देवांची विनवणी व पार्वतीचा शाप</span></span></span>
+</a>
+<a class="verse-link" href="sarga-037/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 37</span><span class="bl-mr lang-mr">सर्ग 37</span></span>
+  <span><span class="verse-first"><span class="lang-en">The birth of Kārtikeya</span><span class="lang-sep"> &middot; </span><span class="lang-mr">कार्तिकेयाचा जन्म</span></span></span>
+</a>
+<a class="verse-link" href="sarga-038/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 38</span><span class="bl-mr lang-mr">सर्ग 38</span></span>
+  <span><span class="verse-first"><span class="lang-en">King Sagara and his two wives</span><span class="lang-sep"> &middot; </span><span class="lang-mr">राजा सगर आणि त्याच्या दोन राण्या</span></span></span>
+</a>
+<a class="verse-link" href="sarga-039/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 39</span><span class="bl-mr lang-mr">सर्ग 39</span></span>
+  <span><span class="verse-first"><span class="lang-en">The horse is stolen; the earth excavated</span><span class="lang-sep"> &middot; </span><span class="lang-mr">अश्व चोरीला जातो; पृथ्वी खोदली जाते</span></span></span>
+</a>
+<a class="verse-link" href="sarga-040/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 40</span><span class="bl-mr lang-mr">सर्ग 40</span></span>
+  <span><span class="verse-first"><span class="lang-en">The sons of Sagara burnt by Kapila</span><span class="lang-sep"> &middot; </span><span class="lang-mr">कपिलांकडून सगरपुत्रांचे दहन</span></span></span>
+</a>
+<a class="verse-link" href="sarga-041/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 41</span><span class="bl-mr lang-mr">सर्ग 41</span></span>
+  <span><span class="verse-first"><span class="lang-en">Aṃśumān brings back the sacrificial horse</span><span class="lang-sep"> &middot; </span><span class="lang-mr">अंशुमान् यज्ञाश्व परत आणतो</span></span></span>
+</a>
+<a class="verse-link" href="sarga-042/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 42</span><span class="bl-mr lang-mr">सर्ग 42</span></span>
+  <span><span class="verse-first"><span class="lang-en">Bhagīratha&#x27;s tapas and Brahmā&#x27;s boon</span><span class="lang-sep"> &middot; </span><span class="lang-mr">भगीरथाचे तप आणि ब्रह्मदेवांचे वरदान</span></span></span>
+</a>
+<a class="verse-link" href="sarga-043/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 43</span><span class="bl-mr lang-mr">सर्ग 43</span></span>
+  <span><span class="verse-first"><span class="lang-en">Gaṅgā&#x27;s descent — Śiva, Jahnu, and the liberation of the Sagaras</span><span class="lang-sep"> &middot; </span><span class="lang-mr">गंगावतरण — शिव, जह्नु आणि सगरांची मुक्ती</span></span></span>
+</a>
+<a class="verse-link" href="sarga-044/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 44</span><span class="bl-mr lang-mr">सर्ग 44</span></span>
+  <span><span class="verse-first"><span class="lang-en">Brahmā&#x27;s boon to Bhagīratha; the funeral rites fulfilled</span><span class="lang-sep"> &middot; </span><span class="lang-mr">भगीरथाला ब्रह्मदेवांचे वरदान; अंत्यविधी पूर्ण</span></span></span>
+</a>
+<a class="verse-link" href="sarga-045/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 45</span><span class="bl-mr lang-mr">सर्ग 45</span></span>
+  <span><span class="verse-first"><span class="lang-en">Crossing Gaṅgā; Viśālā — the tale of the ocean&#x27;s churning</span><span class="lang-sep"> &middot; </span><span class="lang-mr">गंगा ओलांडणे; विशाला — समुद्रमंथनाची कथा</span></span></span>
+</a>
+<a class="verse-link" href="sarga-046/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 46</span><span class="bl-mr lang-mr">सर्ग 46</span></span>
+  <span><span class="verse-first"><span class="lang-en">Diti&#x27;s vow for an Indra-slaying son; Indra&#x27;s stratagem</span><span class="lang-sep"> &middot; </span><span class="lang-mr">इंद्रवधी पुत्रासाठी दितीचे व्रत; इंद्राची युक्ती</span></span></span>
+</a>
+<a class="verse-link" href="sarga-047/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 47</span><span class="bl-mr lang-mr">सर्ग 47</span></span>
+  <span><span class="verse-first"><span class="lang-en">Diti&#x27;s grace for the Maruts; the kings of Viśālā</span><span class="lang-sep"> &middot; </span><span class="lang-mr">मरुतांसाठी दितीची कृपा; विशालाचे राजे</span></span></span>
+</a>
+<a class="verse-link" href="sarga-048/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 48</span><span class="bl-mr lang-mr">सर्ग 48</span></span>
+  <span><span class="verse-first"><span class="lang-en">Sumati&#x27;s hospitality; Gautama&#x27;s curse on Ahalyā</span><span class="lang-sep"> &middot; </span><span class="lang-mr">सुमतीचे आतिथ्य; अहल्येवर गौतमाचा शाप</span></span></span>
+</a>
+<a class="verse-link" href="sarga-049/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 49</span><span class="bl-mr lang-mr">सर्ग 49</span></span>
+  <span><span class="verse-first"><span class="lang-en">Indra&#x27;s restoration; Ahalyā&#x27;s liberation</span><span class="lang-sep"> &middot; </span><span class="lang-mr">इंद्राची पुनःस्थापना; अहल्येची मुक्ती</span></span></span>
+</a>
+<a class="verse-link" href="sarga-050/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 50</span><span class="bl-mr lang-mr">सर्ग 50</span></span>
+  <span><span class="verse-first"><span class="lang-en">Rāma reaches Janaka&#x27;s sacrifice; Viśvāmitra introduces the princes</span><span class="lang-sep"> &middot; </span><span class="lang-mr">राम जनकाच्या यज्ञात पोहोचतो; विश्वामित्र राजकुमारांची ओळख करून देतात</span></span></span>
+</a>
+<a class="verse-link" href="sarga-051/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 51</span><span class="bl-mr lang-mr">सर्ग 51</span></span>
+  <span><span class="verse-first"><span class="lang-en">Śatānanda extols Viśvāmitra and begins his history</span><span class="lang-sep"> &middot; </span><span class="lang-mr">शतानंद विश्वामित्रांची स्तुती करतो आणि त्यांचा इतिहास सुरू करतो</span></span></span>
+</a>
+<a class="verse-link" href="sarga-052/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 52</span><span class="bl-mr lang-mr">सर्ग 52</span></span>
+  <span><span class="verse-first"><span class="lang-en">Vasiṣṭha&#x27;s hospitality — the summoning of Śabalā</span><span class="lang-sep"> &middot; </span><span class="lang-mr">वसिष्ठांचे आतिथ्य — शबलेचे आवाहन</span></span></span>
+</a>
+<a class="verse-link" href="sarga-053/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 53</span><span class="bl-mr lang-mr">सर्ग 53</span></span>
+  <span><span class="verse-first"><span class="lang-en">The feast of Śabalā — Viśvāmitra demands the wish-cow</span><span class="lang-sep"> &middot; </span><span class="lang-mr">शबलेचे भोजन — विश्वामित्र कामधेनूची मागणी करतात</span></span></span>
+</a>
+<a class="verse-link" href="sarga-054/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 54</span><span class="bl-mr lang-mr">सर्ग 54</span></span>
+  <span><span class="verse-first"><span class="lang-en">Śabalā&#x27;s revenge — the armies born of her lowing</span><span class="lang-sep"> &middot; </span><span class="lang-mr">शबलेचा प्रतिशोध — तिच्या हंबरण्यातून जन्मलेली सेना</span></span></span>
+</a>
+<a class="verse-link" href="sarga-055/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 55</span><span class="bl-mr lang-mr">सर्ग 55</span></span>
+  <span><span class="verse-first"><span class="lang-en">Defeat and resolve — Viśvāmitra wins weapons from Śiva</span><span class="lang-sep"> &middot; </span><span class="lang-mr">पराभव आणि निश्चय — विश्वामित्र शिवाकडून अस्त्रे मिळवतात</span></span></span>
+</a>
+<a class="verse-link" href="sarga-056/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 56</span><span class="bl-mr lang-mr">सर्ग 56</span></span>
+  <span><span class="verse-first"><span class="lang-en">The Brahmadaṇḍa — Viśvāmitra&#x27;s resolve for brahminhood</span><span class="lang-sep"> &middot; </span><span class="lang-mr">ब्रह्मदंड — विश्वामित्रांचा ब्राह्मणत्वाचा निश्चय</span></span></span>
+</a>
+<a class="verse-link" href="sarga-057/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 57</span><span class="bl-mr lang-mr">सर्ग 57</span></span>
+  <span><span class="verse-first"><span class="lang-en">Triśaṅku&#x27;s resolve — the road to Vasiṣṭha&#x27;s sons</span><span class="lang-sep"> &middot; </span><span class="lang-mr">त्रिशंकूचा निश्चय — वसिष्ठपुत्रांकडे जाणारा मार्ग</span></span></span>
+</a>
+<a class="verse-link" href="sarga-058/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 58</span><span class="bl-mr lang-mr">सर्ग 58</span></span>
+  <span><span class="verse-first"><span class="lang-en">Cursed and pitied — Triśaṅku takes refuge with Viśvāmitra</span><span class="lang-sep"> &middot; </span><span class="lang-mr">शापित आणि दयेपात्र — त्रिशंकू विश्वामित्रांना शरण जातो</span></span></span>
+</a>
+<a class="verse-link" href="sarga-059/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 59</span><span class="bl-mr lang-mr">सर्ग 59</span></span>
+  <span><span class="verse-first"><span class="lang-en">Viśvāmitra&#x27;s vow — the curse on Vasiṣṭha&#x27;s sons and Mahodaya</span><span class="lang-sep"> &middot; </span><span class="lang-mr">विश्वामित्रांचे व्रत — वसिष्ठपुत्र व महोदयावर शाप</span></span></span>
+</a>
+<a class="verse-link" href="sarga-060/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 60</span><span class="bl-mr lang-mr">सर्ग 60</span></span>
+  <span><span class="verse-first"><span class="lang-en">Triśaṅku&#x27;s ascent — Viśvāmitra creates a new heaven</span><span class="lang-sep"> &middot; </span><span class="lang-mr">त्रिशंकूचे आरोहण — विश्वामित्र नवा स्वर्ग निर्माण करतात</span></span></span>
+</a>
+<a class="verse-link" href="sarga-061/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 61</span><span class="bl-mr lang-mr">सर्ग 61</span></span>
+  <span><span class="verse-first"><span class="lang-en">Ambarīṣa&#x27;s sacrifice and Śunaḥśepa&#x27;s self-offering</span><span class="lang-sep"> &middot; </span><span class="lang-mr">अंबरीषाचा यज्ञ आणि शुनःशेपाचे आत्मार्पण</span></span></span>
+</a>
+<a class="verse-link" href="sarga-062/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 62</span><span class="bl-mr lang-mr">सर्ग 62</span></span>
+  <span><span class="verse-first"><span class="lang-en">Viśvāmitra protects Śunaḥśepa</span><span class="lang-sep"> &middot; </span><span class="lang-mr">विश्वामित्र शुनःशेपाचे रक्षण करतात</span></span></span>
+</a>
+<a class="verse-link" href="sarga-063/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 63</span><span class="bl-mr lang-mr">सर्ग 63</span></span>
+  <span><span class="verse-first"><span class="lang-en">Menakā and the title of Maharṣi</span><span class="lang-sep"> &middot; </span><span class="lang-mr">मेनका आणि महर्षिपदवी</span></span></span>
+</a>
+<a class="verse-link" href="sarga-064/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 64</span><span class="bl-mr lang-mr">सर्ग 64</span></span>
+  <span><span class="verse-first"><span class="lang-en">Rambhā&#x27;s curse and the vow of breathlessness</span><span class="lang-sep"> &middot; </span><span class="lang-mr">रंभेचा शाप आणि प्राणरोधाचे व्रत</span></span></span>
+</a>
+<a class="verse-link" href="sarga-065/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 65</span><span class="bl-mr lang-mr">सर्ग 65</span></span>
+  <span><span class="verse-first"><span class="lang-en">Viśvāmitra attains Brahmarṣi-hood</span><span class="lang-sep"> &middot; </span><span class="lang-mr">विश्वामित्रांना ब्रह्मर्षिपद प्राप्त होते</span></span></span>
+</a>
+<a class="verse-link" href="sarga-066/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 66</span><span class="bl-mr lang-mr">सर्ग 66</span></span>
+  <span><span class="verse-first"><span class="lang-en">Janaka narrates the story of Śiva&#x27;s bow</span><span class="lang-sep"> &middot; </span><span class="lang-mr">जनक शिवधनुष्याची कथा सांगतो</span></span></span>
+</a>
+<a class="verse-link" href="sarga-067/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 67</span><span class="bl-mr lang-mr">सर्ग 67</span></span>
+  <span><span class="verse-first"><span class="lang-en">Rāma breaks Śiva&#x27;s bow</span><span class="lang-sep"> &middot; </span><span class="lang-mr">राम शिवधनुष्य मोडतो</span></span></span>
+</a>
+<a class="verse-link" href="sarga-068/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 68</span><span class="bl-mr lang-mr">सर्ग 68</span></span>
+  <span><span class="verse-first"><span class="lang-en">Daśaratha receives Janaka&#x27;s message</span><span class="lang-sep"> &middot; </span><span class="lang-mr">दशरथाला जनकाचा संदेश मिळतो</span></span></span>
+</a>
+<a class="verse-link" href="sarga-069/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 69</span><span class="bl-mr lang-mr">सर्ग 69</span></span>
+  <span><span class="verse-first"><span class="lang-en">Daśaratha marches to Mithilā</span><span class="lang-sep"> &middot; </span><span class="lang-mr">दशरथ मिथिलेकडे कूच करतो</span></span></span>
+</a>
+<a class="verse-link" href="sarga-070/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 70</span><span class="bl-mr lang-mr">सर्ग 70</span></span>
+  <span><span class="verse-first"><span class="lang-en">The solar dynasty: Vasiṣṭha narrates the Ikṣvāku vaṁśa</span><span class="lang-sep"> &middot; </span><span class="lang-mr">सूर्यवंश: वसिष्ठ इक्ष्वाकु वंश सांगतात</span></span></span>
+</a>
+<a class="verse-link" href="sarga-071/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 71</span><span class="bl-mr lang-mr">सर्ग 71</span></span>
+  <span><span class="verse-first"><span class="lang-en">Janaka&#x27;s lineage and the offer of Sītā and Ūrmilā</span><span class="lang-sep"> &middot; </span><span class="lang-mr">जनकाचा वंश आणि सीता-ऊर्मिलेची अर्पण</span></span></span>
+</a>
+<a class="verse-link" href="sarga-072/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 72</span><span class="bl-mr lang-mr">सर्ग 72</span></span>
+  <span><span class="verse-first"><span class="lang-en">The fourfold alliance and the godana</span><span class="lang-sep"> &middot; </span><span class="lang-mr">चतुर्विध संबंध आणि गोदान</span></span></span>
+</a>
+<a class="verse-link" href="sarga-073/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 73</span><span class="bl-mr lang-mr">सर्ग 73</span></span>
+  <span><span class="verse-first"><span class="lang-en">The four weddings at Mithilā</span><span class="lang-sep"> &middot; </span><span class="lang-mr">मिथिलेत चार विवाह</span></span></span>
+</a>
+<a class="verse-link" href="sarga-074/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 74</span><span class="bl-mr lang-mr">सर्ग 74</span></span>
+  <span><span class="verse-first"><span class="lang-en">Paraśurāma appears on the road</span><span class="lang-sep"> &middot; </span><span class="lang-mr">मार्गात परशुराम प्रकट होतात</span></span></span>
+</a>
+<a class="verse-link" href="sarga-075/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 75</span><span class="bl-mr lang-mr">सर्ग 75</span></span>
+  <span><span class="verse-first"><span class="lang-en">Paraśurāma&#x27;s challenge and the two bows</span><span class="lang-sep"> &middot; </span><span class="lang-mr">परशुरामाचे आव्हान आणि दोन धनुष्ये</span></span></span>
+</a>
+<a class="verse-link" href="sarga-076/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 76</span><span class="bl-mr lang-mr">सर्ग 76</span></span>
+  <span><span class="verse-first"><span class="lang-en">Rāma strings the Vaiṣṇava bow; Paraśurāma departs</span><span class="lang-sep"> &middot; </span><span class="lang-mr">राम वैष्णव धनुष्याला प्रत्यंचा चढवतो; परशुराम निघून जातात</span></span></span>
+</a>
+<a class="verse-link" href="sarga-077/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 77</span><span class="bl-mr lang-mr">सर्ग 77</span></span>
+  <span><span class="verse-first"><span class="lang-en">Return to Ayodhyā; Bharata departs for Kekaya; Rāma and Sītā</span><span class="lang-sep"> &middot; </span><span class="lang-mr">अयोध्येस परतणे; भरत केकयाला निघतो; राम आणि सीता</span></span></span>
+</a>
+<div class="pagenav"><a href="../index.html"><div class="lbl"><span class="bl-en lang-en">← Back</span><span class="bl-mr lang-mr">← मागे</span></div><div><span class="lang-en">Vālmīki Rāmāyaṇa</span><span class="lang-sep"> &middot; </span><span class="lang-mr">वाल्मीकि रामायण</span></div></a><a class="next" href="../kanda-02-ayodhyakanda/index.html"><div class="lbl"><span class="lang-en">Next kāṇḍa &rarr;</span><span class="lang-sep"> &middot; </span><span class="lang-mr">पुढील काण्ड &rarr;</span></div><div><span class="lang-en">Ayodhyākāṇḍa</span><span class="lang-sep"> &middot; </span><span class="lang-mr">अयोध्याकाण्ड</span></div></a></div>
+
+<div class="jayjay end deva">॥ श्रीरामजयम् ॥</div>
+<div class="footer"><span class="bl-en lang-en">Vālmīki Rāmāyaṇa Study &middot; a local library &mdash; works offline, no internet needed.</span><span class="bl-mr lang-mr">वाल्मीकि रामायण अभ्यास &middot; स्थानिक ग्रंथालय &mdash; ऑफलाइन चालते, इंटरनेट लागत नाही.</span></div>
+</div>
+
+<script>
+(function(){
+  var LANG_KEY = 'ramayana-lang';
+  function applyLang(l){
+    document.body.setAttribute('data-lang', l);
+    var btns = document.querySelectorAll('[data-setlang]');
+    for(var i = 0; i < btns.length; i++)
+      btns[i].classList.toggle('on', btns[i].getAttribute('data-setlang') === l);
+    try { localStorage.setItem(LANG_KEY, l); } catch(e) {}
+  }
+  var initLang = 'both';
+  try { initLang = localStorage.getItem(LANG_KEY) || 'both'; } catch(e) {}
+  applyLang(initLang);
+  document.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('[data-setlang]') : null;
+    if(b) applyLang(b.getAttribute('data-setlang'));
+  });
+})();
+</script>
+
+</body>
+</html>

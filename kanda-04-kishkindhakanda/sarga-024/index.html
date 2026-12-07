@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sarga 24 — Kiṣkindhākāṇḍa</title>
+<style>:root{
+  --paper:#faf6ee; --ink:#2b241c; --muted:#6f6355;
+  --accent:#9a3b1e; --accent-soft:#f5e7d2; --card:#fffdf8;
+  --border:#e5d9c3; --gold:#a8791f;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:Georgia,'Times New Roman','Noto Serif Devanagari','Tiro Devanagari Sanskrit',serif;
+  line-height:1.7;font-size:17px}
+.deva{font-family:'Tiro Devanagari Sanskrit','Noto Sans Devanagari','Noto Serif Devanagari','Kokila','Mangal',serif}
+.wrap{max-width:780px;margin:0 auto;padding:1.25rem 1.25rem 4rem}
+a{color:var(--accent)}
+.apphead{display:flex;align-items:center;justify-content:space-between;gap:.6rem;
+  padding:.9rem 0;border-bottom:1px solid var(--border);margin-bottom:1.2rem}
+.apphead a.brand{text-decoration:none;color:var(--ink);font-weight:bold;font-size:1.1rem}
+.apphead a.brand span{color:var(--accent)}
+.topbar{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;
+  font-size:.95rem;margin-bottom:.6rem}
+.topbar .crumb{color:var(--muted);text-decoration:none}
+.topbar .crumb:hover{color:var(--accent)}
+.topbar .here{font-weight:bold}
+.speaker{display:inline-block;background:var(--accent-soft);color:var(--accent);
+  border-radius:20px;padding:.25rem 1rem;font-size:.95rem;margin-bottom:.8rem}
+.verse-block{background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:1.75rem 1.5rem;text-align:center;margin:1.5rem 0;box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.verse-deva{font-size:1.65rem;line-height:2.1;color:var(--ink)}
+.verse-iast{font-style:italic;color:var(--muted);margin-top:.9rem;line-height:1.9}
+.verse-trans{margin-top:1rem;padding-top:1rem;border-top:1px dashed var(--border);
+  font-size:1.05rem;text-align:left}
+.verse-vigraha{margin-top:.9rem;padding:.8rem 1rem;background:#f7f1e3;border-radius:8px;text-align:left}
+.verse-vigraha .lbl{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:.3rem}
+.verse-vigraha .deva{font-size:1.15rem;line-height:2}
+.vig-iast{font-style:italic;color:var(--muted);font-size:.9rem;margin-top:.3rem}
+.trans-label{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:.2rem}
+.lang-mr{margin-top:.7rem}
+body[data-lang="en"] .lang-mr{display:none}
+body[data-lang="mr"] .lang-en{display:none}
+body[data-lang="en"] .lang-sep,body[data-lang="mr"] .lang-sep{display:none}
+h2 .lang-mr,h3 .lang-mr{font-weight:normal}
+.langset{display:flex;gap:.25rem;background:var(--accent-soft);border-radius:20px;padding:.2rem}
+.langset button{border:0;background:transparent;border-radius:14px;padding:.25rem .7rem;
+  font-size:.8rem;cursor:pointer;color:var(--muted);font-family:inherit}
+.langset button.on{background:var(--card);color:var(--accent);font-weight:bold;
+  box-shadow:0 1px 3px rgba(0,0,0,.12)}
+h1{font-size:1.9rem;margin:.4rem 0 .2rem}
+h2{font-size:1.3rem;color:var(--accent);margin:2.2rem 0 .8rem;
+  padding-bottom:.3rem;border-bottom:2px solid var(--accent-soft)}
+.meta{color:var(--muted);font-size:.95rem}
+.themes{margin:0 0 1rem;padding-left:1.2rem}
+.themes li{margin:.3rem 0}
+.word{background:var(--card);border:1px solid var(--border);border-radius:10px;
+  padding:1rem 1.1rem;margin:0 0 .9rem}
+.word-head{display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap}
+.word-deva{font-size:1.35rem;font-weight:bold;color:var(--accent)}
+.word-iast{font-style:italic;color:var(--muted)}
+.word-grammar{display:inline-block;font-size:.8rem;background:var(--accent-soft);
+  color:#7a4a12;border-radius:20px;padding:.1rem .7rem;margin:.5rem 0}
+.word-meaning{margin:.4rem 0}
+.word-form{font-size:.85rem;color:var(--muted);font-style:italic}
+.word-usage{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:.7rem .9rem;margin-top:.7rem}
+.word-usage .deva{font-size:1.1rem}
+.usage-iast{font-style:italic;color:var(--muted);font-size:.92rem}
+.usage-meaning{font-size:.95rem}
+.commentary{background:var(--card);border:1px solid var(--border);border-radius:10px;
+  padding:1rem 1.2rem;margin:0 0 .9rem}
+.commentary .src{font-weight:bold;color:var(--accent);font-size:.95rem;
+  text-transform:uppercase;letter-spacing:.04em}
+.ch-card{display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:1.4rem;margin:0 0 1rem;text-decoration:none;color:var(--ink);
+  box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.ch-card:hover{border-color:var(--accent)}
+.ch-card h3{margin:0 0 .2rem;font-size:1.4rem;color:var(--accent)}
+.ch-card .deva{font-size:1.2rem;color:var(--muted)}
+.verse-link{display:flex;gap:1rem;align-items:baseline;background:var(--card);
+  border:1px solid var(--border);border-radius:10px;padding:.9rem 1.1rem;
+  margin:0 0 .7rem;text-decoration:none;color:var(--ink)}
+.verse-link:hover{border-color:var(--accent)}
+.verse-num{font-weight:bold;color:var(--accent);min-width:5.5rem;flex-shrink:0}
+.verse-first{font-size:1.05rem}
+.pagenav{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:2.5rem}
+.pagenav a{display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:10px;padding:.8rem 1rem;text-decoration:none;color:var(--ink)}
+.pagenav a:hover{border-color:var(--accent)}
+.pagenav .lbl{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.pagenav .next{text-align:right}
+.footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);
+  color:var(--muted);font-size:.85rem;text-align:center}
+.catch{font-size:1.25rem;color:var(--accent);margin:2.2rem 0 .7rem;
+  padding-bottom:.25rem;border-bottom:2px solid var(--accent-soft)}
+.recnote{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:.7rem .9rem;margin:1rem 0;font-size:.95rem}
+@media (max-width:600px){ .verse-deva{font-size:1.35rem} h1{font-size:1.5rem} }
+@media print{ .apphead,.pagenav{display:none} }
+.jayjay{text-align:center;color:var(--accent);font-size:1.2rem;letter-spacing:.02em;margin:.2rem 0 1.1rem}
+.jayjay.end{margin:2rem 0 1rem}
+.goto{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin:.9rem 0 .4rem;font-size:.92rem;color:var(--muted)}
+.goto select,.goto input{font:inherit;font-size:.92rem;padding:.2rem .5rem;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--ink)}
+.goto input{width:4.5rem}.goto button{font:inherit;font-size:.88rem;border:0;border-radius:14px;padding:.25rem .9rem;background:var(--accent);color:#fff;cursor:pointer}
+body[data-lang="both"] .goto .bl-mr{display:inline;margin:0}body[data-lang="both"] .goto .bl-mr::before{content:" / ";opacity:.6}
+body[data-lang="both"] .verse-num .bl-mr,body[data-lang="both"] .meta .bl-mr{display:inline;margin-top:0}
+body[data-lang="both"] .verse-num .bl-mr::before,body[data-lang="both"] .meta .bl-mr::before{content:" / ";font-weight:normal;opacity:.6}
+body[data-lang="both"] .tag .bl-mr,body[data-lang="both"] .toc a .bl-mr{display:inline;margin:0}
+body[data-lang="both"] .tag .bl-mr::before,body[data-lang="both"] .toc a .bl-mr::before{content:" / ";opacity:.6}
+body[data-lang="both"] .verse-link{flex-wrap:wrap;row-gap:.3rem}body[data-lang="both"] .verse-link .verse-num{min-width:0}
+body[data-lang="both"] .verse-link>span:last-child{flex:1 1 16rem}
+/*CSS-POLISH-2*/body[data-lang="both"] .bl-mr{display:block;margin-top:.12em}/*CSS-BLOCK*/</style>
+</head>
+<body data-lang="both">
+<div class="wrap">
+<div class="apphead">
+  <a class="brand" href="../../index.html"><span>&#x0950;</span> <span class="lang-en">Vālmīki Rāmāyaṇa Study</span><span class="lang-sep"> &middot; </span><span class="lang-mr">वाल्मीकि रामायण अभ्यास</span></a>
+  <div class="langset" role="group" aria-label="Language">
+    <button type="button" data-setlang="en">EN</button><button type="button" data-setlang="both" class="on">EN + मराठी</button><button type="button" data-setlang="mr">मराठी</button>
+  </div>
+</div>
+<div class="jayjay deva">॥ श्रीरामजयम् ॥</div>
+
+<div class="topbar">
+  <a class="crumb" href="../../index.html"><span class="lang-en">Vālmīki Rāmāyaṇa</span><span class="lang-sep"> &middot; </span><span class="lang-mr">वाल्मीकि रामायण</span></a><span>&rsaquo;</span>
+  <a class="crumb" href="../index.html"><span class="lang-en">Kiṣkindhākāṇḍa</span><span class="lang-sep"> &middot; </span><span class="lang-mr">किष्किन्धाकाण्ड</span></a><span>&rsaquo;</span>
+  <span class="here"><span class="lang-en">Sarga 24</span><span class="lang-sep"> &middot; </span><span class="lang-mr">सर्ग 24</span></span>
+</div>
+<h1><span class="lang-en">Sarga 24: Sugrīva&#x27;s remorse and Tārā&#x27;s plea</span><span class="lang-sep"> &middot; </span><span class="lang-mr">सर्ग 24: सुग्रीवाचा पश्चात्ताप आणि तारेची याचना</span></h1>
+<p class="meta"><span class="bl-en lang-en">Kiṣkindhākāṇḍa &middot; 44 verses</span><span class="bl-mr lang-mr">किष्किन्धाकाण्ड · 44 श्लोक</span></p>
+<div class="lang-en"><div class="trans-label">English</div><p>Sugrīva, seeing Tārā drowned in grief, is seized by remorse for having brought about Vālin&#x27;s death; he extols his brother&#x27;s nobility, renounces kingdom and life itself, and begs Rāma&#x27;s leave to enter the fire. Rāma is moved, and Tārā — clinging to Vālin&#x27;s body — begs Rāma to slay her with the same arrow so she may follow her husband to heaven, arguing it would be no woman-slaughter. Rāma consoles her with words on the Creator&#x27;s ordainment and the duty of heroes&#x27; wives.</p></div><div class="lang-mr"><div class="trans-label">मराठी</div><p>दुःखात बुडालेली तारा पाहून सुग्रीव वालीच्या मृत्यूला कारणीभूत ठरल्याबद्दल पश्चात्तापाने ग्रासला जातो; तो भावाच्या थोरवीचे गुणगान करतो, राज्य आणि प्राणच त्यागतो आणि अग्नीत प्रवेश करण्याची रामाची परवानगी मागतो. राम विचलित होतो आणि वालीच्या शरीराला चिकटलेली तारा रामाला त्याच बाणाने तिला मारून पतीच्या मागे स्वर्गाला जाण्याची विनवणी करते, ते स्त्रीवध ठरणार नाही असा युक्तिवाद करून. राम निर्मात्याच्या नियतीबद्दल आणि वीरपत्नींच्या कर्तव्याबद्दलच्या शब्दांनी तिचे सांत्वन करतो.</p></div>
+<form class="goto" data-pat="verse-{k}.html" data-min="1" data-max="44"><span><span class="bl-en lang-en">Go to</span><span class="bl-mr lang-mr">येथे जा</span>:</span><label><span class="bl-en lang-en">verse</span><span class="bl-mr lang-mr">श्लोक</span> <input name="k" type="number" min="1" max="44" required></label><button type="submit"><span class="bl-en lang-en">Go</span><span class="bl-mr lang-mr">जा</span></button></form>
+<h2><span class="lang-en">Verses</span><span class="lang-mr"><br>श्लोक</span></h2>
+
+<a class="verse-link" href="verse-1.html">
+  <span class="verse-num">4.24.1</span>
+  <span><span class="deva verse-first">तां चाश्रुवेगेन दुरासदेन त्वभिप्लुतां शोकमहार्णवेन।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-2.html">
+  <span class="verse-num">4.24.2</span>
+  <span><span class="deva verse-first">स बाष्पपूर्णेन मुखेन वीक्ष्य क्षणेन निर्विण्णमना मनस्वी।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-3.html">
+  <span class="verse-num">4.24.3</span>
+  <span><span class="deva verse-first">स तं समासाद्य गृहीतचापमुदात्तमाशीविषतुल्यबाणम्।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-4.html">
+  <span class="verse-num">4.24.4</span>
+  <span><span class="deva verse-first">यथा प्रतिज्ञातमिदं नरेन्द्र कृतं त्वया दृष्टफलं च कर्म।</span> <span class="meta">· <span class="deva">सुग्रीवः</span></span></span>
+</a>
+<a class="verse-link" href="verse-5.html">
+  <span class="verse-num">4.24.5</span>
+  <span><span class="deva verse-first">अस्यां महिष्यां तु भृशं रुदन्त्यां पुरे च विक्रोशति दुःखतप्ते।</span> <span class="meta">· <span class="deva">सुग्रीवः</span></span></span>
+</a>
+<a class="verse-link" href="verse-6.html">
+  <span class="verse-num">4.24.6</span>
+  <span><span class="deva verse-first">क्रोधादमर्षादतिविप्रधर्षाद् भ्रातुर्वधो मेऽनुमतः पुरस्तात्।</span> <span class="meta">· <span class="deva">सुग्रीवः</span></span></span>
+</a>
+<a class="verse-link" href="verse-7.html">
+  <span class="verse-num">4.24.7</span>
+  <span><span class="deva verse-first">श्रेयोऽद्य मन्ये मम शैलमुख्ये तस्मिन्निवासश्चिरमृश्यमूके।</span> <span class="meta">· <span class="deva">सुग्रीवः</span></span></span>
+</a>
+<a class="verse-link" href="verse-8.html">
+  <span class="verse-num">4.24.8</span>
+  <span><span class="deva verse-first">न त्वां जिघांसामि चरेति यन्मा मयं महात्मा मतिमानुवाच।</span> <span class="meta">· <span class="deva">सुग्रीवः</span></span></span>
+</a>
+<a class="verse-link" href="verse-9.html">
+  <span class="verse-num">4.24.9</span>
+  <span><span class="deva verse-first">भ्राता कथं नाम महागुणस्य भ्रातुर्वधं राघव रोचयेत।</span> <span class="meta">· <span class="deva">सुग्रीवः</span></span></span>
+</a>
+<a class="verse-link" href="verse-10.html">
+  <span class="verse-num">4.24.10</span>
+  <span><span class="deva verse-first">वधो हि मे मतो नासीत्स्वमाहात्म्याव्यतिक्रमात्।</span> <span class="meta">· <span class="deva">सुग्रीवः</span></span></span>
+</a>
+<a class="verse-link" href="verse-11.html">
+  <span class="verse-num">4.24.11</span>
+  <span><span class="deva verse-first">द्रुमशाखावभग्नोऽहं मुहूर्तं परिनिष्टनन्।</span> <span class="meta">· <span class="deva">सुग्रीवः</span></span></span>
+</a>
+<a class="verse-link" href="verse-12.html">
+  <span class="verse-num">4.24.12</span>
+  <span><span class="deva verse-first">भ्रातृत्वमार्यभावश्च धर्मश्चानेन रक्षितः।</span> <span class="meta">· <span class="deva">सुग्रीवः</span></span></span>
+</a>
+<a class="verse-link" href="verse-13.html">
+  <span class="verse-num">4.24.13</span>
+  <span><span class="deva verse-first">अचिन्तनीयं परिवर्जनीयं ममानीप्सनीयं स्वनवेक्षणीयम्।</span> <span class="meta">· <span class="deva">सुग्रीवः</span></span></span>
+</a>
+<a class="verse-link" href="verse-14.html">
+  <span class="verse-num">4.24.14</span>
+  <span><span class="deva verse-first">पाप्मानमिन्द्रस्य मही जलं च वृक्षाश्च कामं जगृहुः स्त्रियश्च।</span> <span class="meta">· <span class="deva">सुग्रीवः</span></span></span>
+</a>
+<a class="verse-link" href="verse-15.html">
+  <span class="verse-num">4.24.15</span>
+  <span><span class="deva verse-first">नार्हामि सम्मानमिमं प्रजानां न यौवराज्यं कुत एव राज्यम्।</span> <span class="meta">· <span class="deva">सुग्रीवः</span></span></span>
+</a>
+<a class="verse-link" href="verse-16.html">
+  <span class="verse-num">4.24.16</span>
+  <span><span class="deva verse-first">पापस्य कर्ताऽस्मि विगर्हितस्य क्षुद्रस्य लोकापकृतस्य चैव।</span> <span class="meta">· <span class="deva">सुग्रीवः</span></span></span>
+</a>
+<a class="verse-link" href="verse-17.html">
+  <span class="verse-num">4.24.17</span>
+  <span><span class="deva verse-first">सोदर्यघातापरगात्रवालः सन्तापहस्ताक्षिशिरोविषाणः।</span> <span class="meta">· <span class="deva">सुग्रीवः</span></span></span>
+</a>
+<a class="verse-link" href="verse-18.html">
+  <span class="verse-num">4.24.18</span>
+  <span><span class="deva verse-first">अंहो बतेदं नृवराविषह्यं निवर्तते मे हृदि साधुवृत्तम्।</span> <span class="meta">· <span class="deva">सुग्रीवः</span></span></span>
+</a>
+<a class="verse-link" href="verse-19.html">
+  <span class="verse-num">4.24.19</span>
+  <span><span class="deva verse-first">महाबलानां हरियूथपानामिदं कुलं राघव मन्निमित्तम्।</span> <span class="meta">· <span class="deva">सुग्रीवः</span></span></span>
+</a>
+<a class="verse-link" href="verse-20.html">
+  <span class="verse-num">4.24.20</span>
+  <span><span class="deva verse-first">सुतस्सुलभ्यस्सुजनस्सुवश्यः कुतस्तु पुत्रस्सदृशोऽङ्गदेन।</span> <span class="meta">· <span class="deva">सुग्रीवः</span></span></span>
+</a>
+<a class="verse-link" href="verse-21.html">
+  <span class="verse-num">4.24.21</span>
+  <span><span class="deva verse-first">यद्यङ्गदो वीरवरार्ह जीवेत् जीवेच्छ माता परिपालनार्थम्।</span> <span class="meta">· <span class="deva">सुग्रीवः</span></span></span>
+</a>
+<a class="verse-link" href="verse-22.html">
+  <span class="verse-num">4.24.22</span>
+  <span><span class="deva verse-first">सोऽहं प्रवेक्ष्याम्यतिदीप्तमग्निं भ्रात्रा च पुत्रेण च सख्यमिच्छन्।</span> <span class="meta">· <span class="deva">सुग्रीवः</span></span></span>
+</a>
+<a class="verse-link" href="verse-23.html">
+  <span class="verse-num">4.24.23</span>
+  <span><span class="deva verse-first">कृत्स्नं तु ते सेत्स्यति कार्यमेतन्मय्यप्रतीते मनुजेन्द्रपुत्र।</span> <span class="meta">· <span class="deva">सुग्रीवः</span></span></span>
+</a>
+<a class="verse-link" href="verse-24.html">
+  <span class="verse-num">4.24.24</span>
+  <span><span class="deva verse-first">इत्येवमार्तस्य रघुप्रवीरः श्रुत्वा वचो वाल्यनुजस्य तस्य।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-25.html">
+  <span class="verse-num">4.24.25</span>
+  <span><span class="deva verse-first">तस्मिन् क्षणेऽभीक्ष्णमवेक्ष्यमाणः क्षितिक्षमावान्भुवनस्य गोप्ता।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-26.html">
+  <span class="verse-num">4.24.26</span>
+  <span><span class="deva verse-first">तां चारुनेत्रां कपिसिंहनाथां पतिं समाश्लिष्य तदा शयानाम्।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-27.html">
+  <span class="verse-num">4.24.27</span>
+  <span><span class="deva verse-first">सा विस्फुरन्ती परिरभ्यमाणा भर्तुस्सकाशादपनीयमाना।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-28.html">
+  <span class="verse-num">4.24.28</span>
+  <span><span class="deva verse-first">सुसंवृतं पार्थिवलक्षणैश्च तं चारुनेत्रं मृगशावनेत्रा।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-29.html">
+  <span class="verse-num">4.24.29</span>
+  <span><span class="deva verse-first">तस्येन्द्रकल्पस्य दुरासदस्य महानुभावस्य समीपमार्या।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-30.html">
+  <span class="verse-num">4.24.30</span>
+  <span><span class="deva verse-first">सा तं समासाद्य विशुद्धसत्त्वा शोकेन सम्भ्रान्तशरीरभावा।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-31.html">
+  <span class="verse-num">4.24.31</span>
+  <span><span class="deva verse-first">त्वमप्रमेयश्च दुरासदश्च जितेन्द्रियश्चोत्तमधार्मिकश्च।</span> <span class="meta">· <span class="deva">तारा</span></span></span>
+</a>
+<a class="verse-link" href="verse-32.html">
+  <span class="verse-num">4.24.32</span>
+  <span><span class="deva verse-first">त्वमात्तबाणासनबाणपाणिर्महाबलस्संहननोपपन्नः।</span> <span class="meta">· <span class="deva">तारा</span></span></span>
+</a>
+<a class="verse-link" href="verse-33.html">
+  <span class="verse-num">4.24.33</span>
+  <span><span class="deva verse-first">येनैकबाणेन हतः प्रियो मे तेनैव मां त्वं जहि सायकेन।</span> <span class="meta">· <span class="deva">तारा</span></span></span>
+</a>
+<a class="verse-link" href="verse-34.html">
+  <span class="verse-num">4.24.34</span>
+  <span><span class="deva verse-first">स्वर्गेऽपि पद्मामलपत्रनेत्रः समेत्य सम्प्रेक्ष्य च मामपश्यन्।</span> <span class="meta">· <span class="deva">तारा</span></span></span>
+</a>
+<a class="verse-link" href="verse-35.html">
+  <span class="verse-num">4.24.35</span>
+  <span><span class="deva verse-first">स्वर्गेऽपि शोकं च विवर्णतां च मया विना प्राप्स्यति वीर वाली।</span> <span class="meta">· <span class="deva">तारा</span></span></span>
+</a>
+<a class="verse-link" href="verse-36.html">
+  <span class="verse-num">4.24.36</span>
+  <span><span class="deva verse-first">त्वं वेत्थ यावद्वनिताविहीनः प्राप्नोति दुःखं पुरुषः कुमारः।</span> <span class="meta">· <span class="deva">तारा</span></span></span>
+</a>
+<a class="verse-link" href="verse-37.html">
+  <span class="verse-num">4.24.37</span>
+  <span><span class="deva verse-first">एवमुक्तस्तु ताराया रामो वचनमब्रवीत्।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-38.html">
+  <span class="verse-num">4.24.38</span>
+  <span><span class="deva verse-first">न शोचितव्यो हि हतः शूरः शस्त्रेण रणे रणे।</span> <span class="meta">· <span class="deva">रामः</span></span></span>
+</a>
+<a class="verse-link" href="verse-39.html">
+  <span class="verse-num">4.24.39</span>
+  <span><span class="deva verse-first">साधुवृत्तो महात्मा च वाली वानरपुङ्गवः।</span> <span class="meta">· <span class="deva">रामः</span></span></span>
+</a>
+<a class="verse-link" href="verse-40.html">
+  <span class="verse-num">4.24.40</span>
+  <span><span class="deva verse-first">अङ्गदं चैव युवराजानं कृत्वा धर्मेण धर्मवित्।</span> <span class="meta">· <span class="deva">रामः</span></span></span>
+</a>
+<a class="verse-link" href="verse-41.html">
+  <span class="verse-num">4.24.41</span>
+  <span><span class="deva verse-first">ततः सा तारा साध्वी तु समाश्वास्यात्मनात्मना।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-42.html">
+  <span class="verse-num">4.24.42</span>
+  <span><span class="deva verse-first">अभिषिच्याङ्गदं चैव यौवराज्ये महात्मानम्।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-43.html">
+  <span class="verse-num">4.24.43</span>
+  <span><span class="deva verse-first">ततः प्रविष्टा गुहां घोरां किष्किन्धां वानरर्षभाः।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-44.html">
+  <span class="verse-num">4.24.44</span>
+  <span><span class="deva verse-first">सुग्रीवस्तु महातेजाः पूजयामास वानरान्।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+
+<div class="jayjay end deva">॥ श्रीरामजयम् ॥</div>
+<div class="footer"><span class="bl-en lang-en">Vālmīki Rāmāyaṇa Study &middot; a local library &mdash; works offline, no internet needed.</span><span class="bl-mr lang-mr">वाल्मीकि रामायण अभ्यास &middot; स्थानिक ग्रंथालय &mdash; ऑफलाइन चालते, इंटरनेट लागत नाही.</span></div>
+</div>
+
+<script>
+(function(){
+  var LANG_KEY = 'ramayana-lang';
+  function applyLang(l){
+    document.body.setAttribute('data-lang', l);
+    var btns = document.querySelectorAll('[data-setlang]');
+    for(var i = 0; i < btns.length; i++)
+      btns[i].classList.toggle('on', btns[i].getAttribute('data-setlang') === l);
+    try { localStorage.setItem(LANG_KEY, l); } catch(e) {}
+  }
+  var initLang = 'both';
+  try { initLang = localStorage.getItem(LANG_KEY) || 'both'; } catch(e) {}
+  applyLang(initLang);
+  document.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('[data-setlang]') : null;
+    if(b) applyLang(b.getAttribute('data-setlang'));
+  });
+})();
+</script>
+
+<script>(function(){document.querySelectorAll('form.goto').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();
+var k=parseInt(f.k.value,10),m=parseInt(f.getAttribute('data-max'),10),n=parseInt(f.getAttribute('data-min'),10)||1;
+if(!k||k<n||k>m){f.k.setCustomValidity(n+'–'+m);f.k.reportValidity();return;}f.k.setCustomValidity('');
+location.href=f.getAttribute('data-pat').replace('{k}',k);});});})();</script>
+</body>
+</html>

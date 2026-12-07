@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sarga 73 — Yuddhakāṇḍa</title>
+<style>:root{
+  --paper:#faf6ee; --ink:#2b241c; --muted:#6f6355;
+  --accent:#9a3b1e; --accent-soft:#f5e7d2; --card:#fffdf8;
+  --border:#e5d9c3; --gold:#a8791f;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:Georgia,'Times New Roman','Noto Serif Devanagari','Tiro Devanagari Sanskrit',serif;
+  line-height:1.7;font-size:17px}
+.deva{font-family:'Tiro Devanagari Sanskrit','Noto Sans Devanagari','Noto Serif Devanagari','Kokila','Mangal',serif}
+.wrap{max-width:780px;margin:0 auto;padding:1.25rem 1.25rem 4rem}
+a{color:var(--accent)}
+.apphead{display:flex;align-items:center;justify-content:space-between;gap:.6rem;
+  padding:.9rem 0;border-bottom:1px solid var(--border);margin-bottom:1.2rem}
+.apphead a.brand{text-decoration:none;color:var(--ink);font-weight:bold;font-size:1.1rem}
+.apphead a.brand span{color:var(--accent)}
+.topbar{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;
+  font-size:.95rem;margin-bottom:.6rem}
+.topbar .crumb{color:var(--muted);text-decoration:none}
+.topbar .crumb:hover{color:var(--accent)}
+.topbar .here{font-weight:bold}
+.speaker{display:inline-block;background:var(--accent-soft);color:var(--accent);
+  border-radius:20px;padding:.25rem 1rem;font-size:.95rem;margin-bottom:.8rem}
+.verse-block{background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:1.75rem 1.5rem;text-align:center;margin:1.5rem 0;box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.verse-deva{font-size:1.65rem;line-height:2.1;color:var(--ink)}
+.verse-iast{font-style:italic;color:var(--muted);margin-top:.9rem;line-height:1.9}
+.verse-trans{margin-top:1rem;padding-top:1rem;border-top:1px dashed var(--border);
+  font-size:1.05rem;text-align:left}
+.verse-vigraha{margin-top:.9rem;padding:.8rem 1rem;background:#f7f1e3;border-radius:8px;text-align:left}
+.verse-vigraha .lbl{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:.3rem}
+.verse-vigraha .deva{font-size:1.15rem;line-height:2}
+.vig-iast{font-style:italic;color:var(--muted);font-size:.9rem;margin-top:.3rem}
+.trans-label{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:.2rem}
+.lang-mr{margin-top:.7rem}
+body[data-lang="en"] .lang-mr{display:none}
+body[data-lang="mr"] .lang-en{display:none}
+body[data-lang="en"] .lang-sep,body[data-lang="mr"] .lang-sep{display:none}
+h2 .lang-mr,h3 .lang-mr{font-weight:normal}
+.langset{display:flex;gap:.25rem;background:var(--accent-soft);border-radius:20px;padding:.2rem}
+.langset button{border:0;background:transparent;border-radius:14px;padding:.25rem .7rem;
+  font-size:.8rem;cursor:pointer;color:var(--muted);font-family:inherit}
+.langset button.on{background:var(--card);color:var(--accent);font-weight:bold;
+  box-shadow:0 1px 3px rgba(0,0,0,.12)}
+h1{font-size:1.9rem;margin:.4rem 0 .2rem}
+h2{font-size:1.3rem;color:var(--accent);margin:2.2rem 0 .8rem;
+  padding-bottom:.3rem;border-bottom:2px solid var(--accent-soft)}
+.meta{color:var(--muted);font-size:.95rem}
+.themes{margin:0 0 1rem;padding-left:1.2rem}
+.themes li{margin:.3rem 0}
+.word{background:var(--card);border:1px solid var(--border);border-radius:10px;
+  padding:1rem 1.1rem;margin:0 0 .9rem}
+.word-head{display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap}
+.word-deva{font-size:1.35rem;font-weight:bold;color:var(--accent)}
+.word-iast{font-style:italic;color:var(--muted)}
+.word-grammar{display:inline-block;font-size:.8rem;background:var(--accent-soft);
+  color:#7a4a12;border-radius:20px;padding:.1rem .7rem;margin:.5rem 0}
+.word-meaning{margin:.4rem 0}
+.word-form{font-size:.85rem;color:var(--muted);font-style:italic}
+.word-usage{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:.7rem .9rem;margin-top:.7rem}
+.word-usage .deva{font-size:1.1rem}
+.usage-iast{font-style:italic;color:var(--muted);font-size:.92rem}
+.usage-meaning{font-size:.95rem}
+.commentary{background:var(--card);border:1px solid var(--border);border-radius:10px;
+  padding:1rem 1.2rem;margin:0 0 .9rem}
+.commentary .src{font-weight:bold;color:var(--accent);font-size:.95rem;
+  text-transform:uppercase;letter-spacing:.04em}
+.ch-card{display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:1.4rem;margin:0 0 1rem;text-decoration:none;color:var(--ink);
+  box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.ch-card:hover{border-color:var(--accent)}
+.ch-card h3{margin:0 0 .2rem;font-size:1.4rem;color:var(--accent)}
+.ch-card .deva{font-size:1.2rem;color:var(--muted)}
+.verse-link{display:flex;gap:1rem;align-items:baseline;background:var(--card);
+  border:1px solid var(--border);border-radius:10px;padding:.9rem 1.1rem;
+  margin:0 0 .7rem;text-decoration:none;color:var(--ink)}
+.verse-link:hover{border-color:var(--accent)}
+.verse-num{font-weight:bold;color:var(--accent);min-width:5.5rem;flex-shrink:0}
+.verse-first{font-size:1.05rem}
+.pagenav{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:2.5rem}
+.pagenav a{display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:10px;padding:.8rem 1rem;text-decoration:none;color:var(--ink)}
+.pagenav a:hover{border-color:var(--accent)}
+.pagenav .lbl{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.pagenav .next{text-align:right}
+.footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);
+  color:var(--muted);font-size:.85rem;text-align:center}
+.catch{font-size:1.25rem;color:var(--accent);margin:2.2rem 0 .7rem;
+  padding-bottom:.25rem;border-bottom:2px solid var(--accent-soft)}
+.recnote{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:.7rem .9rem;margin:1rem 0;font-size:.95rem}
+@media (max-width:600px){ .verse-deva{font-size:1.35rem} h1{font-size:1.5rem} }
+@media print{ .apphead,.pagenav{display:none} }
+.jayjay{text-align:center;color:var(--accent);font-size:1.2rem;letter-spacing:.02em;margin:.2rem 0 1.1rem}
+.jayjay.end{margin:2rem 0 1rem}
+.goto{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin:.9rem 0 .4rem;font-size:.92rem;color:var(--muted)}
+.goto select,.goto input{font:inherit;font-size:.92rem;padding:.2rem .5rem;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--ink)}
+.goto input{width:4.5rem}.goto button{font:inherit;font-size:.88rem;border:0;border-radius:14px;padding:.25rem .9rem;background:var(--accent);color:#fff;cursor:pointer}
+body[data-lang="both"] .goto .bl-mr{display:inline;margin:0}body[data-lang="both"] .goto .bl-mr::before{content:" / ";opacity:.6}
+body[data-lang="both"] .verse-num .bl-mr,body[data-lang="both"] .meta .bl-mr{display:inline;margin-top:0}
+body[data-lang="both"] .verse-num .bl-mr::before,body[data-lang="both"] .meta .bl-mr::before{content:" / ";font-weight:normal;opacity:.6}
+body[data-lang="both"] .tag .bl-mr,body[data-lang="both"] .toc a .bl-mr{display:inline;margin:0}
+body[data-lang="both"] .tag .bl-mr::before,body[data-lang="both"] .toc a .bl-mr::before{content:" / ";opacity:.6}
+body[data-lang="both"] .verse-link{flex-wrap:wrap;row-gap:.3rem}body[data-lang="both"] .verse-link .verse-num{min-width:0}
+body[data-lang="both"] .verse-link>span:last-child{flex:1 1 16rem}
+/*CSS-POLISH-2*/body[data-lang="both"] .bl-mr{display:block;margin-top:.12em}/*CSS-BLOCK*/</style>
+</head>
+<body data-lang="both">
+<div class="wrap">
+<div class="apphead">
+  <a class="brand" href="../../index.html"><span>&#x0950;</span> <span class="lang-en">Vālmīki Rāmāyaṇa Study</span><span class="lang-sep"> &middot; </span><span class="lang-mr">वाल्मीकि रामायण अभ्यास</span></a>
+  <div class="langset" role="group" aria-label="Language">
+    <button type="button" data-setlang="en">EN</button><button type="button" data-setlang="both" class="on">EN + मराठी</button><button type="button" data-setlang="mr">मराठी</button>
+  </div>
+</div>
+<div class="jayjay deva">॥ श्रीरामजयम् ॥</div>
+
+<div class="topbar">
+  <a class="crumb" href="../../index.html"><span class="lang-en">Vālmīki Rāmāyaṇa</span><span class="lang-sep"> &middot; </span><span class="lang-mr">वाल्मीकि रामायण</span></a><span>&rsaquo;</span>
+  <a class="crumb" href="../index.html"><span class="lang-en">Yuddhakāṇḍa</span><span class="lang-sep"> &middot; </span><span class="lang-mr">युद्धकाण्ड</span></a><span>&rsaquo;</span>
+  <span class="here"><span class="lang-en">Sarga 73</span><span class="lang-sep"> &middot; </span><span class="lang-mr">सर्ग 73</span></span>
+</div>
+<h1><span class="lang-en">Sarga 73: Indrajit&#x27;s Brahmāstra Fells Rāma and Lakṣmaṇa</span><span class="lang-sep"> &middot; </span><span class="lang-mr">सर्ग 73: इंद्रजिताचे ब्रह्मास्त्र राम-लक्ष्मणांना पाडते</span></h1>
+<p class="meta"><span class="bl-en lang-en">Yuddhakāṇḍa &middot; 74 verses</span><span class="bl-mr lang-mr">युद्धकाण्ड · 74 श्लोक</span></p>
+<div class="lang-en"><div class="trans-label">English</div><p>Grieving Devanātaka, Trishira and Atikāya, Rāvaṇa sinks into despair until Indrajit vows to slay Rāma and Lakṣmaṇa. After a dark rite invoking Brahmā&#x27;s weapon, Indrajit turns invisible and rains arrows on the vānara host, felling its greatest chiefs. Rāma, recognising the Brahmāstra, bids Lakṣmaṇa endure the storm with undisturbed mind; both princes fall senseless under the net of missiles, and Indrajit returns triumphant to Laṅkā to report to his father.</p></div><div class="lang-mr"><div class="trans-label">मराठी</div><p>देवांतक, त्रिशिरा आणि अतिकाय यांच्या शोकाने रावण नैराश्यात बुडतो, तेव्हा इंद्रजित राम-लक्ष्मणांचा वध करण्याची शपथ घेतो. ब्रह्माच्या अस्त्राची अंधारली पूजा केल्यानंतर इंद्रजित अदृश्य होतो आणि वानरसेनेवर बाणांचा वर्षाव करतो, तिच्या महाश्रेष्ठ नायकांना पाडतो. ब्रह्मास्त्र ओळखून राम लक्ष्मणाला बाणवर्षा अविचल मनाने सहन करण्यास सांगतो; दोघे राजपुत्र बाणजाळ्यात अचेत होऊन पडतात, आणि इंद्रजित विजयी होऊन लंकेत परतून पित्याला वृत्त सांगतो.</p></div>
+<form class="goto" data-pat="verse-{k}.html" data-min="1" data-max="74"><span><span class="bl-en lang-en">Go to</span><span class="bl-mr lang-mr">येथे जा</span>:</span><label><span class="bl-en lang-en">verse</span><span class="bl-mr lang-mr">श्लोक</span> <input name="k" type="number" min="1" max="74" required></label><button type="submit"><span class="bl-en lang-en">Go</span><span class="bl-mr lang-mr">जा</span></button></form>
+<h2><span class="lang-en">Verses</span><span class="lang-mr"><br>श्लोक</span></h2>
+
+<a class="verse-link" href="verse-1.html">
+  <span class="verse-num">6.73.1</span>
+  <span><span class="deva verse-first">ततो हतान् राक्षसपुङ्गवांस्तान् देवान्तकादित्रिशिरोऽतिकायान् ।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-2.html">
+  <span class="verse-num">6.73.2</span>
+  <span><span class="deva verse-first">ततो हतांस्तान् सहसा निशम्य राजा मुमोहाश्रुपरिप्लुताक्षः ।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-3.html">
+  <span class="verse-num">6.73.3</span>
+  <span><span class="deva verse-first">ततस्तु राजानमुदीक्ष्य दीनं शोकार्णवे सम्परिपुप्लुवानम् ।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-4.html">
+  <span class="verse-num">6.73.4</span>
+  <span><span class="deva verse-first">न तात मोहं परिगन्तुमर्हसि यत्रेन्द्रजिज्जीवति राक्षसेन्द्र ।</span> <span class="meta">· <span class="deva">इन्द्रजित्</span></span></span>
+</a>
+<a class="verse-link" href="verse-5.html">
+  <span class="verse-num">6.73.5</span>
+  <span><span class="deva verse-first">पश्याद्य रामं सहलक्ष्मणेन मद्बाणनिर्भिन्नविकीर्णदेहम् ।</span> <span class="meta">· <span class="deva">इन्द्रजित्</span></span></span>
+</a>
+<a class="verse-link" href="verse-6.html">
+  <span class="verse-num">6.73.6</span>
+  <span><span class="deva verse-first">इमां प्रतिज्ञां शृणु शक्रशत्रोः सुनिश्चितां पौरुषदैवयुक्ताम् ।</span> <span class="meta">· <span class="deva">इन्द्रजित्</span></span></span>
+</a>
+<a class="verse-link" href="verse-7.html">
+  <span class="verse-num">6.73.7</span>
+  <span><span class="deva verse-first">अद्येन्द्रवैवस्वतविष्णुमित्रसाध्याश्च वैश्वानरचन्द्रसूर्याः ।</span> <span class="meta">· <span class="deva">इन्द्रजित्</span></span></span>
+</a>
+<a class="verse-link" href="verse-8.html">
+  <span class="verse-num">6.73.8</span>
+  <span><span class="deva verse-first">स एवमुक्त्वा त्रिदशेन्द्रशत्रुरापृच्छ्य राजानमदीनसत्त्वः ।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-9.html">
+  <span class="verse-num">6.73.9</span>
+  <span><span class="deva verse-first">तमास्थाय महातेजा रथं हरिरथोपमम् ।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-10.html">
+  <span class="verse-num">6.73.10</span>
+  <span><span class="deva verse-first">तं प्रस्थितं महात्मानमनुजग्मुर्महाबलाः ।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-11.html">
+  <span class="verse-num">6.73.11</span>
+  <span><span class="deva verse-first">गजस्कन्धगताः केचित् केचित् प्रवरवाजिभिः ।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-12.html">
+  <span class="verse-num">6.73.12</span>
+  <span><span class="deva verse-first">वराहैः श्वापदैः सिंहैर्जम्बुकैः पर्वतोपमैः ।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-13.html">
+  <span class="verse-num">6.73.13</span>
+  <span><span class="deva verse-first">प्रासमुद्गरनिस्त्रिंशपरश्वथगदाधराः ।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-14.html">
+  <span class="verse-num">6.73.14</span>
+  <span><span class="deva verse-first">स शङ्खनिनदैः पूर्णैर्भेरीणां चापि निःस्वनैः ।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-15.html">
+  <span class="verse-num">6.73.15</span>
+  <span><span class="deva verse-first">स शङ्खशशिवर्णेन छत्रेण रिपुसूदनः ।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-16.html">
+  <span class="verse-num">6.73.16</span>
+  <span><span class="deva verse-first">अवीज्यत ततो वीरो हैमैर्हेमविभूषितैः ।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-17.html">
+  <span class="verse-num">6.73.17</span>
+  <span><span class="deva verse-first">स तु दृष्ट्वा विनिर्यान्तं बलेन महता वृतम् ।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-18.html">
+  <span class="verse-num">6.73.18</span>
+  <span><span class="deva verse-first">त्वमप्रतिरथः पुत्र त्वया वै वासवो जितः ।</span> <span class="meta">· <span class="deva">रावणः</span></span></span>
+</a>
+<a class="verse-link" href="verse-19.html">
+  <span class="verse-num">6.73.19</span>
+  <span><span class="deva verse-first">तथोक्तो राक्षसेन्द्रेण प्रत्यगृह्णान्महाशिषः ।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-20.html">
+  <span class="verse-num">6.73.20</span>
+  <span><span class="deva verse-first">स सम्प्राप्य महातेजा युद्धभूमिमरिन्दमः ।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-21.html">
+  <span class="verse-num">6.73.21</span>
+  <span><span class="deva verse-first">ततस्तु हुतभोक्तारं हुतभुक्सदृशप्रभः ।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-22.html">
+  <span class="verse-num">6.73.22</span>
+  <span><span class="deva verse-first">स हविर्लाजसंस्कारैर्माल्यगन्धपुरस्कृतैः ।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-23.html">
+  <span class="verse-num">6.73.23</span>
+  <span><span class="deva verse-first">शस्त्राणि शरपत्राणि समिधोऽथ विभीतकाः ।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-24.html">
+  <span class="verse-num">6.73.24</span>
+  <span><span class="deva verse-first">स तत्राग्निं समास्तीर्य शरपत्रैः सतोमरैः ।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-25.html">
+  <span class="verse-num">6.73.25</span>
+  <span><span class="deva verse-first">सकृदेव समिद्धस्य विधूमस्य महार्चिषः ।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-26.html">
+  <span class="verse-num">6.73.26</span>
+  <span><span class="deva verse-first">प्रदक्षिणावर्तशिखस्तप्तकाञ्चनभूषणः ।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-27.html">
+  <span class="verse-num">6.73.27</span>
+  <span><span class="deva verse-first">सोऽस्त्रमाहारयामास ब्राह्ममस्त्रविदां वरः ।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-28.html">
+  <span class="verse-num">6.73.28</span>
+  <span><span class="deva verse-first">तस्मिन्नाहूयमानेऽस्त्रे हूयमाने च पावके ।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-29.html">
+  <span class="verse-num">6.73.29</span>
+  <span><span class="deva verse-first">स पावकं पावकदीप्ततेजा हुत्वा महेन्द्रप्रतिमप्रभावः ।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-30.html">
+  <span class="verse-num">6.73.30</span>
+  <span><span class="deva verse-first">ततो हयरथाकीर्णं पताकाध्वजशोभितम् ।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-31.html">
+  <span class="verse-num">6.73.31</span>
+  <span><span class="deva verse-first">ते शरैर्बहुभिश्चित्रैस्तीक्ष्णवेगैरलङ्कृतैः ।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-32.html">
+  <span class="verse-num">6.73.32</span>
+  <span><span class="deva verse-first">रावणिस्तु ततः सङ्क्रुद्धस्तान्निरीक्ष्य निशाचरान् ।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-33.html">
+  <span class="verse-num">6.73.33</span>
+  <span><span class="deva verse-first">ततस्ते राक्षसाः सर्वे गर्जन्तो जयकाङ्क्षिणः ।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-34.html">
+  <span class="verse-num">6.73.34</span>
+  <span><span class="deva verse-first">स तु नालीकनाराचैर्गदाभिर्मुसलैरपि ।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-35.html">
+  <span class="verse-num">6.73.35</span>
+  <span><span class="deva verse-first">ते वध्यमानाः समरे वानराः पादपायुधाः ।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-36.html">
+  <span class="verse-num">6.73.36</span>
+  <span><span class="deva verse-first">इन्द्रजित्तु तदा क्रुद्धो महातेजा महाबलः ।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-37.html">
+  <span class="verse-num">6.73.37</span>
+  <span><span class="deva verse-first">शरेणैकेन च हरीन् नव पञ्च च सप्त च ।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-38.html">
+  <span class="verse-num">6.73.38</span>
+  <span><span class="deva verse-first">स शरैः सूर्यसङ्काशैः शातकुम्भविभूषितैः ।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-39.html">
+  <span class="verse-num">6.73.39</span>
+  <span><span class="deva verse-first">ते भिन्नगात्राः समरे वानराः शरपीडिताः ।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-40.html">
+  <span class="verse-num">6.73.40</span>
+  <span><span class="deva verse-first">तं तपन्तमिवादित्यं घोरैर्बाणगभस्तिभिः ।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-41.html">
+  <span class="verse-num">6.73.41</span>
+  <span><span class="deva verse-first">ततस्तु वानराः सर्वे भिन्नदेहा विचेतसः ।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-42.html">
+  <span class="verse-num">6.73.42</span>
+  <span><span class="deva verse-first">रामस्यार्थे पराक्रम्य वानरास्त्यक्तजीविताः ।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-43.html">
+  <span class="verse-num">6.73.43</span>
+  <span><span class="deva verse-first">ते द्रुमैः पर्वताग्रैश्च शिलाभिश्च प्लवङ्गमाः ।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-44.html">
+  <span class="verse-num">6.73.44</span>
+  <span><span class="deva verse-first">तद्द्रुमाणां शिलानां च वर्षं प्राणहरं महत् ।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-45.html">
+  <span class="verse-num">6.73.45</span>
+  <span><span class="deva verse-first">ततः पावकसङ्काशैः शरैराशीविषोपमैः ।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-46.html">
+  <span class="verse-num">6.73.46</span>
+  <span><span class="deva verse-first">अष्टादश शरैस्तीक्ष्णैः स विद्ध्वा गन्धमादनम् ।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-47.html">
+  <span class="verse-num">6.73.47</span>
+  <span><span class="deva verse-first">सप्तभिस्तु महावीर्यो मैन्दं मर्मविदारणैः ।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-48.html">
+  <span class="verse-num">6.73.48</span>
+  <span><span class="deva verse-first">जाम्बवन्तं तु दशभिर्नीलं त्रिंशद्भिरेव च ।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-49.html">
+  <span class="verse-num">6.73.49</span>
+  <span><span class="deva verse-first">घोरैर्दत्तवरैस्तीक्ष्णैर्निष्प्राणानकरोत्तदा ।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-50.html">
+  <span class="verse-num">6.73.50</span>
+  <span><span class="deva verse-first">अर्दयामास सङ्क्रुद्धः कालानल इव मूर्छितः ।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-51.html">
+  <span class="verse-num">6.73.51</span>
+  <span><span class="deva verse-first">वानराणामनीकानि निर्ममन्थ महारणे ।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-52.html">
+  <span class="verse-num">6.73.52</span>
+  <span><span class="deva verse-first">हृष्टः स परया प्रीत्या ददर्श क्षतजोक्षिताम् ।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-53.html">
+  <span class="verse-num">6.73.53</span>
+  <span><span class="deva verse-first">संसृज्य बाणवर्षं च शस्त्रवर्षं च दारुणम् ।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-54.html">
+  <span class="verse-num">6.73.54</span>
+  <span><span class="deva verse-first">स्वसैन्यमुत्सृज्य समेत्य तूर्णं महारणे वानरवाहिनीषु ।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-55.html">
+  <span class="verse-num">6.73.55</span>
+  <span><span class="deva verse-first">ते शक्रजिद्बाणविशीर्णदेहा मायाहता विस्वरमुन्नदन्तः ।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-56.html">
+  <span class="verse-num">6.73.56</span>
+  <span><span class="deva verse-first">ते केवलं संददृशुः शिताग्रान् बाणान् रणे वानरवाहिनीषु ।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-57.html">
+  <span class="verse-num">6.73.57</span>
+  <span><span class="deva verse-first">ततः स रक्षोधिपतिर्महात्मा सर्वा दिशो बाणगणैः शिताग्रैः ।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-58.html">
+  <span class="verse-num">6.73.58</span>
+  <span><span class="deva verse-first">स शूलनिस्त्रिंशपरश्वधानि व्याविध्य दीप्तानलसन्निभानि ।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-59.html">
+  <span class="verse-num">6.73.59</span>
+  <span><span class="deva verse-first">ततो ज्वलनसङ्काशैः शरैर्वानरयूथपाः ।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-60.html">
+  <span class="verse-num">6.73.60</span>
+  <span><span class="deva verse-first">तेऽन्योन्यमभिसर्पन्तो निनदन्तश्च विस्वरम् ।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-61.html">
+  <span class="verse-num">6.73.61</span>
+  <span><span class="deva verse-first">उदीक्षमाणा गगनं केचिन्नेत्रेषु ताडिताः ।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-62.html">
+  <span class="verse-num">6.73.62</span>
+  <span><span class="deva verse-first">हनूमन्तं च सुग्रीवमङ्गदं गन्धमादनम् ।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-63.html">
+  <span class="verse-num">6.73.63</span>
+  <span><span class="deva verse-first">मैन्दं च द्विविदं नीलं गवाक्षं गवयं तथा ।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-64.html">
+  <span class="verse-num">6.73.64</span>
+  <span><span class="deva verse-first">सूर्याननं ज्योतिमुखं तथा दधिमुखं हरिम् ।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-65.html">
+  <span class="verse-num">6.73.65</span>
+  <span><span class="deva verse-first">प्रासैः शूलैः शितैर्बाणैरिन्द्रजिन्मन्त्रसंहितैः ।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-66.html">
+  <span class="verse-num">6.73.66</span>
+  <span><span class="deva verse-first">स वै गदाभिर्हरियूथमुख्यान् निर्भिद्य बाणैस्तपनीयवर्णैः ।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-67.html">
+  <span class="verse-num">6.73.67</span>
+  <span><span class="deva verse-first">स बाणवर्षैरभिवृष्यमाणो धारानिपातानिव तानचिन्त्य ।</span> <span class="meta">· <span class="deva">रामः</span></span></span>
+</a>
+<a class="verse-link" href="verse-68.html">
+  <span class="verse-num">6.73.68</span>
+  <span><span class="deva verse-first">असौ पुनर्लक्ष्मण राक्षसेन्द्रो ब्रह्मास्त्रमाश्रित्य सुरेन्द्रशत्रुः ।</span> <span class="meta">· <span class="deva">रामः</span></span></span>
+</a>
+<a class="verse-link" href="verse-69.html">
+  <span class="verse-num">6.73.69</span>
+  <span><span class="deva verse-first">स्वयम्भुवा दत्तवरो महात्मा समाहितोऽन्तर्हितभीमकायः ।</span> <span class="meta">· <span class="deva">रामः</span></span></span>
+</a>
+<a class="verse-link" href="verse-70.html">
+  <span class="verse-num">6.73.70</span>
+  <span><span class="deva verse-first">मन्ये स्वयम्भूर्भगवानचिन्त्यो यस्यैतदस्त्रं प्रभवश्च योऽस्य ।</span> <span class="meta">· <span class="deva">रामः</span></span></span>
+</a>
+<a class="verse-link" href="verse-71.html">
+  <span class="verse-num">6.73.71</span>
+  <span><span class="deva verse-first">प्रच्छादयत्येष हि राक्षसेन्द्रः सर्वा दिशः सायकवृष्टिजालैः ।</span> <span class="meta">· <span class="deva">रामः</span></span></span>
+</a>
+<a class="verse-link" href="verse-72.html">
+  <span class="verse-num">6.73.72</span>
+  <span><span class="deva verse-first">आवां तु दृष्ट्वा पतितौ विसंज्ञौ निवृत्तयुद्धौ गतरोषहर्षौ ।</span> <span class="meta">· <span class="deva">रामः</span></span></span>
+</a>
+<a class="verse-link" href="verse-73.html">
+  <span class="verse-num">6.73.73</span>
+  <span><span class="deva verse-first">ततस्तु ताविन्द्रजिदस्त्रजालैर्बभूवतुस्तत्र तथा विशस्तौ ।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-74.html">
+  <span class="verse-num">6.73.74</span>
+  <span><span class="deva verse-first">ततस्तदा वानरसैन्यमेवं रामं च सङ्ख्ये सहलक्ष्मणेन ।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+
+<div class="jayjay end deva">॥ श्रीरामजयम् ॥</div>
+<div class="footer"><span class="bl-en lang-en">Vālmīki Rāmāyaṇa Study &middot; a local library &mdash; works offline, no internet needed.</span><span class="bl-mr lang-mr">वाल्मीकि रामायण अभ्यास &middot; स्थानिक ग्रंथालय &mdash; ऑफलाइन चालते, इंटरनेट लागत नाही.</span></div>
+</div>
+
+<script>
+(function(){
+  var LANG_KEY = 'ramayana-lang';
+  function applyLang(l){
+    document.body.setAttribute('data-lang', l);
+    var btns = document.querySelectorAll('[data-setlang]');
+    for(var i = 0; i < btns.length; i++)
+      btns[i].classList.toggle('on', btns[i].getAttribute('data-setlang') === l);
+    try { localStorage.setItem(LANG_KEY, l); } catch(e) {}
+  }
+  var initLang = 'both';
+  try { initLang = localStorage.getItem(LANG_KEY) || 'both'; } catch(e) {}
+  applyLang(initLang);
+  document.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('[data-setlang]') : null;
+    if(b) applyLang(b.getAttribute('data-setlang'));
+  });
+})();
+</script>
+
+<script>(function(){document.querySelectorAll('form.goto').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();
+var k=parseInt(f.k.value,10),m=parseInt(f.getAttribute('data-max'),10),n=parseInt(f.getAttribute('data-min'),10)||1;
+if(!k||k<n||k>m){f.k.setCustomValidity(n+'–'+m);f.k.reportValidity();return;}f.k.setCustomValidity('');
+location.href=f.getAttribute('data-pat').replace('{k}',k);});});})();</script>
+</body>
+</html>

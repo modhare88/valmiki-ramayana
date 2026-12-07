@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sarga 7 — Ayodhyākāṇḍa</title>
+<style>:root{
+  --paper:#faf6ee; --ink:#2b241c; --muted:#6f6355;
+  --accent:#9a3b1e; --accent-soft:#f5e7d2; --card:#fffdf8;
+  --border:#e5d9c3; --gold:#a8791f;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:Georgia,'Times New Roman','Noto Serif Devanagari','Tiro Devanagari Sanskrit',serif;
+  line-height:1.7;font-size:17px}
+.deva{font-family:'Tiro Devanagari Sanskrit','Noto Sans Devanagari','Noto Serif Devanagari','Kokila','Mangal',serif}
+.wrap{max-width:780px;margin:0 auto;padding:1.25rem 1.25rem 4rem}
+a{color:var(--accent)}
+.apphead{display:flex;align-items:center;justify-content:space-between;gap:.6rem;
+  padding:.9rem 0;border-bottom:1px solid var(--border);margin-bottom:1.2rem}
+.apphead a.brand{text-decoration:none;color:var(--ink);font-weight:bold;font-size:1.1rem}
+.apphead a.brand span{color:var(--accent)}
+.topbar{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;
+  font-size:.95rem;margin-bottom:.6rem}
+.topbar .crumb{color:var(--muted);text-decoration:none}
+.topbar .crumb:hover{color:var(--accent)}
+.topbar .here{font-weight:bold}
+.speaker{display:inline-block;background:var(--accent-soft);color:var(--accent);
+  border-radius:20px;padding:.25rem 1rem;font-size:.95rem;margin-bottom:.8rem}
+.verse-block{background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:1.75rem 1.5rem;text-align:center;margin:1.5rem 0;box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.verse-deva{font-size:1.65rem;line-height:2.1;color:var(--ink)}
+.verse-iast{font-style:italic;color:var(--muted);margin-top:.9rem;line-height:1.9}
+.verse-trans{margin-top:1rem;padding-top:1rem;border-top:1px dashed var(--border);
+  font-size:1.05rem;text-align:left}
+.verse-vigraha{margin-top:.9rem;padding:.8rem 1rem;background:#f7f1e3;border-radius:8px;text-align:left}
+.verse-vigraha .lbl{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:.3rem}
+.verse-vigraha .deva{font-size:1.15rem;line-height:2}
+.vig-iast{font-style:italic;color:var(--muted);font-size:.9rem;margin-top:.3rem}
+.trans-label{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:.2rem}
+.lang-mr{margin-top:.7rem}
+body[data-lang="en"] .lang-mr{display:none}
+body[data-lang="mr"] .lang-en{display:none}
+body[data-lang="en"] .lang-sep,body[data-lang="mr"] .lang-sep{display:none}
+h2 .lang-mr,h3 .lang-mr{font-weight:normal}
+.langset{display:flex;gap:.25rem;background:var(--accent-soft);border-radius:20px;padding:.2rem}
+.langset button{border:0;background:transparent;border-radius:14px;padding:.25rem .7rem;
+  font-size:.8rem;cursor:pointer;color:var(--muted);font-family:inherit}
+.langset button.on{background:var(--card);color:var(--accent);font-weight:bold;
+  box-shadow:0 1px 3px rgba(0,0,0,.12)}
+h1{font-size:1.9rem;margin:.4rem 0 .2rem}
+h2{font-size:1.3rem;color:var(--accent);margin:2.2rem 0 .8rem;
+  padding-bottom:.3rem;border-bottom:2px solid var(--accent-soft)}
+.meta{color:var(--muted);font-size:.95rem}
+.themes{margin:0 0 1rem;padding-left:1.2rem}
+.themes li{margin:.3rem 0}
+.word{background:var(--card);border:1px solid var(--border);border-radius:10px;
+  padding:1rem 1.1rem;margin:0 0 .9rem}
+.word-head{display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap}
+.word-deva{font-size:1.35rem;font-weight:bold;color:var(--accent)}
+.word-iast{font-style:italic;color:var(--muted)}
+.word-grammar{display:inline-block;font-size:.8rem;background:var(--accent-soft);
+  color:#7a4a12;border-radius:20px;padding:.1rem .7rem;margin:.5rem 0}
+.word-meaning{margin:.4rem 0}
+.word-form{font-size:.85rem;color:var(--muted);font-style:italic}
+.word-usage{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:.7rem .9rem;margin-top:.7rem}
+.word-usage .deva{font-size:1.1rem}
+.usage-iast{font-style:italic;color:var(--muted);font-size:.92rem}
+.usage-meaning{font-size:.95rem}
+.commentary{background:var(--card);border:1px solid var(--border);border-radius:10px;
+  padding:1rem 1.2rem;margin:0 0 .9rem}
+.commentary .src{font-weight:bold;color:var(--accent);font-size:.95rem;
+  text-transform:uppercase;letter-spacing:.04em}
+.ch-card{display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:1.4rem;margin:0 0 1rem;text-decoration:none;color:var(--ink);
+  box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.ch-card:hover{border-color:var(--accent)}
+.ch-card h3{margin:0 0 .2rem;font-size:1.4rem;color:var(--accent)}
+.ch-card .deva{font-size:1.2rem;color:var(--muted)}
+.verse-link{display:flex;gap:1rem;align-items:baseline;background:var(--card);
+  border:1px solid var(--border);border-radius:10px;padding:.9rem 1.1rem;
+  margin:0 0 .7rem;text-decoration:none;color:var(--ink)}
+.verse-link:hover{border-color:var(--accent)}
+.verse-num{font-weight:bold;color:var(--accent);min-width:5.5rem;flex-shrink:0}
+.verse-first{font-size:1.05rem}
+.pagenav{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:2.5rem}
+.pagenav a{display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:10px;padding:.8rem 1rem;text-decoration:none;color:var(--ink)}
+.pagenav a:hover{border-color:var(--accent)}
+.pagenav .lbl{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.pagenav .next{text-align:right}
+.footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);
+  color:var(--muted);font-size:.85rem;text-align:center}
+.catch{font-size:1.25rem;color:var(--accent);margin:2.2rem 0 .7rem;
+  padding-bottom:.25rem;border-bottom:2px solid var(--accent-soft)}
+.recnote{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:.7rem .9rem;margin:1rem 0;font-size:.95rem}
+@media (max-width:600px){ .verse-deva{font-size:1.35rem} h1{font-size:1.5rem} }
+@media print{ .apphead,.pagenav{display:none} }
+.jayjay{text-align:center;color:var(--accent);font-size:1.2rem;letter-spacing:.02em;margin:.2rem 0 1.1rem}
+.jayjay.end{margin:2rem 0 1rem}
+.goto{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin:.9rem 0 .4rem;font-size:.92rem;color:var(--muted)}
+.goto select,.goto input{font:inherit;font-size:.92rem;padding:.2rem .5rem;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--ink)}
+.goto input{width:4.5rem}.goto button{font:inherit;font-size:.88rem;border:0;border-radius:14px;padding:.25rem .9rem;background:var(--accent);color:#fff;cursor:pointer}
+body[data-lang="both"] .goto .bl-mr{display:inline;margin:0}body[data-lang="both"] .goto .bl-mr::before{content:" / ";opacity:.6}
+body[data-lang="both"] .verse-num .bl-mr,body[data-lang="both"] .meta .bl-mr{display:inline;margin-top:0}
+body[data-lang="both"] .verse-num .bl-mr::before,body[data-lang="both"] .meta .bl-mr::before{content:" / ";font-weight:normal;opacity:.6}
+body[data-lang="both"] .tag .bl-mr,body[data-lang="both"] .toc a .bl-mr{display:inline;margin:0}
+body[data-lang="both"] .tag .bl-mr::before,body[data-lang="both"] .toc a .bl-mr::before{content:" / ";opacity:.6}
+body[data-lang="both"] .verse-link{flex-wrap:wrap;row-gap:.3rem}body[data-lang="both"] .verse-link .verse-num{min-width:0}
+body[data-lang="both"] .verse-link>span:last-child{flex:1 1 16rem}
+/*CSS-POLISH-2*/body[data-lang="both"] .bl-mr{display:block;margin-top:.12em}/*CSS-BLOCK*/</style>
+</head>
+<body data-lang="both">
+<div class="wrap">
+<div class="apphead">
+  <a class="brand" href="../../index.html"><span>&#x0950;</span> <span class="lang-en">Vālmīki Rāmāyaṇa Study</span><span class="lang-sep"> &middot; </span><span class="lang-mr">वाल्मीकि रामायण अभ्यास</span></a>
+  <div class="langset" role="group" aria-label="Language">
+    <button type="button" data-setlang="en">EN</button><button type="button" data-setlang="both" class="on">EN + मराठी</button><button type="button" data-setlang="mr">मराठी</button>
+  </div>
+</div>
+<div class="jayjay deva">॥ श्रीरामजयम् ॥</div>
+
+<div class="topbar">
+  <a class="crumb" href="../../index.html"><span class="lang-en">Vālmīki Rāmāyaṇa</span><span class="lang-sep"> &middot; </span><span class="lang-mr">वाल्मीकि रामायण</span></a><span>&rsaquo;</span>
+  <a class="crumb" href="../index.html"><span class="lang-en">Ayodhyākāṇḍa</span><span class="lang-sep"> &middot; </span><span class="lang-mr">अयोध्याकाण्ड</span></a><span>&rsaquo;</span>
+  <span class="here"><span class="lang-en">Sarga 7</span><span class="lang-sep"> &middot; </span><span class="lang-mr">सर्ग 7</span></span>
+</div>
+<h1><span class="lang-en">Sarga 7: Mantharā learns of the consecration — Kaikeyī rejoices and rewards her</span><span class="lang-sep"> &middot; </span><span class="lang-mr">सर्ग 7: मंथरेला अभिषेकाची बातमी — कैकेयीचा आनंद आणि बक्षीस</span></h1>
+<p class="meta"><span class="bl-en lang-en">Ayodhyākāṇḍa &middot; 36 verses</span><span class="bl-mr lang-mr">अयोध्याकाण्ड · 36 श्लोक</span></p>
+<div class="lang-en"><div class="trans-label">English</div><p>Mantharā, Kaikeyī&#x27;s family servant since her birth, casually ascends the moon-like palace and beholds all Ayodhyā — highways sprinkled and strewn with heaps of flowers, adorned with costly banners and flags, labyrinthine roads crowded with head-bathed people wandering at will, white-doored temples resounding with the best of brahmins holding garlands and sweetmeats, every kind of musical instrument, joyful crowds, Vedic chanting, spirited elephants and horses, lowing cows and bellowing bulls, citizens joyfully raising encircling pennants — and is filled with astonishment. Seeing a royal maid with delight-expanded eyes in white silk standing near, Mantharā asks why Rāma&#x27;s mother, ever fond of wealth, is joyfully giving away riches, why the people are so exceedingly happy, and what the delighted king proposes to do. Bursting with joy, the maid tells the hunchback of Rāma&#x27;s great fortune: tomorrow under Puṣya, King Daśaratha will consecrate blameless Rāma, conqueror of anger, as heir-apparent. Hearing this, the hunchback becomes furious and swiftly descends from the Kailāsa-peak-like palace; burning with anger, malevolent Mantharā reaches Kaikeyī lying on her couch and speaks: &#x27;Rise, senseless one! Why do you sleep? Fear approaches you — do you not realise you float in a sea of perils? O disliked one who seems the darling, you boast of fortune, but your fortune is unstable as a river&#x27;s stream in summer.&#x27; At these harsh words of the enraged, evil-eyed hunchback, Kaikeyī falls into deep despondency and asks Mantharā whether all is well, seeing her dejected, deeply sorrowful face. Hearing Kaikeyī&#x27;s sweet words, Mantharā, skilled in speech, filled with anger — growing more dejected, wishing Kaikeyī&#x27;s welfare, intending to sadden her and estrange Rāghava — speaks at length: &#x27;O queen, unending, immense ruin of yours is at hand — King Daśaratha will crown Rāma as heir-apparent. Plunged in unfathomable fear, stricken with grief, burning as with fire, I have come for your welfare. Your sorrow would be my great sorrow; your prosperity, mine — no doubt. Born in a royal house, the king&#x27;s chief queen — how do you not see statecraft&#x27;s cruelty? Your husband speaks of dharma but is deceitful, speaks gently but is cruel; in your innocence you are beguiled and do not know it. Approaching you he uses meaningless soothing words, but today he will bestow advantage on Kausalyā alone. That evil-minded one, having sent Bharata away to your kinsfolk, will at dawn install Rāma in the thornless kingdom. O child, like a mother wishing well, believing him your husband, you cherish on your lap a venomous serpent — an enemy. As a neglected snake or enemy would do, so has King Daśaratha done to you and your son. O child accustomed to comfort, with deceitful soothing words that wicked one, installing Rāma, has surely ruined you with your followers. O Kaikeyī, the time has come — act quickly for your welfare; save your son, yourself, and me, O wondrous-eyed one.&#x27; Hearing Mantharā&#x27;s words, Kaikeyī of lovely face, lying on her couch, rose full of joy like the autumnal crescent moon; exceedingly pleased and astonished, she gave the hunchback one beautiful ornament. Having given the ornament, Kaikeyī, best of lovely women, looked at Mantharā and said again: &#x27;O Mantharā, you tell me this most welcome news — what more shall I do for you, bringer of glad tidings? I see no distinction between Rāma and Bharata; I am content that the king will consecrate Rāma. O worthy of love, nothing dearer than this could you tell me — you have spoken the best of dear words; I shall grant you a still greater boon — ask it.&#x27;</p></div><div class="lang-mr"><div class="trans-label">मराठी</div><p>कैकेयीची जन्मापासूनची दासी मंथरा महालावर चढून फुलांनी विखुरलेली, ध्वजांनी सजलेली, आनंदी जमावांनी भरलेली अयोध्या पाहून चकित होते. पांढऱ्या रेशमी वस्त्रातील एका राजदासीला ती विचारते — रामाची आई धन का वाटत आहे, लोक इतके आनंदी का, राजा काय करू पाहतो? आनंदाने फुललेली दासी कुब्जेला रामाचे भाग्य सांगते: उद्या पुष्य नक्षत्रात राजा दशरथ निर्दोष रामाला युवराज करणार आहे. हे ऐकून कुब्जा क्रोधाने पेटते, कैलासशिखरासारख्या महालावरून धावत उतरते, निद्रिस्त कैकेयीकडे जाते आणि म्हणते: &#x27;ऊठ, मूर्खे! तुला भय जवळ आले आहे — तू संकटांच्या समुद्रात तरंगत आहेस.&#x27; कैकेयी तिचा खिन्न चेहरा पाहून सर्व ठीक आहे का विचारते; मग मंथरा दीर्घ भाषण करते: तुझा अनंत विनाश जवळ आहे — दशरथ रामाला युवराज करणार आहे, भरताला नातेवाईकांकडे पाठवून कौसल्येलाच तो लाभ देणार आहे, विषारी सापाला तू मांडीवर खेळवत आहेस. पण कैकेयी शरदऋतूच्या चंद्रकोरीसारखी आनंदाने उठते, कुब्जेला एक सुंदर अलंकार देते आणि म्हणते: &#x27;राम आणि भरत यांत मी भेद पाहत नाही; राजा रामाचा अभिषेक करणार यात मी संतुष्ट आहे — यापेक्षा प्रिय वार्ता काय सांगशील? मी तुला आणखी मोठे वरदान देईन.&#x27;</p></div>
+<form class="goto" data-pat="verse-{k}.html" data-min="1" data-max="36"><span><span class="bl-en lang-en">Go to</span><span class="bl-mr lang-mr">येथे जा</span>:</span><label><span class="bl-en lang-en">verse</span><span class="bl-mr lang-mr">श्लोक</span> <input name="k" type="number" min="1" max="36" required></label><button type="submit"><span class="bl-en lang-en">Go</span><span class="bl-mr lang-mr">जा</span></button></form>
+<h2><span class="lang-en">Verses</span><span class="lang-mr"><br>श्लोक</span></h2>
+
+<a class="verse-link" href="verse-1.html">
+  <span class="verse-num">2.7.1</span>
+  <span><span class="deva verse-first">ज्ञातिदासी यतो जाता कैकेय्यास्तु सहोषिता।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-2.html">
+  <span class="verse-num">2.7.2</span>
+  <span><span class="deva verse-first">सिक्तराजपथां कृत्स्नां प्रकीर्णकुसुमोत्कराम्।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-3.html">
+  <span class="verse-num">2.7.3</span>
+  <span><span class="deva verse-first">पताकाभिर्वरार्हाभिर्ध्वजैश्च समलङ्कृताम्।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-4.html">
+  <span class="verse-num">2.7.4</span>
+  <span><span class="deva verse-first">माल्यमोदकहस्तैश्च द्विजेन्द्रैरभिनादिताम्।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-5.html">
+  <span class="verse-num">2.7.5</span>
+  <span><span class="deva verse-first">सम्प्रहृष्टजनाकीर्णां ब्रह्मघोषाभिनादिताम्।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-6.html">
+  <span class="verse-num">2.7.6</span>
+  <span><span class="deva verse-first">प्रहृष्टमुदितैः पौरैरुच्छ्रितध्वजमालिनीम्।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-7.html">
+  <span class="verse-num">2.7.7</span>
+  <span><span class="deva verse-first">प्रहर्षोत्फुल्लनयनां पाण्डुरक्षौमवासिनीम्।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-8.html">
+  <span class="verse-num">2.7.8</span>
+  <span><span class="deva verse-first">उत्तमेनाभिसंयुक्ता हर्षेणार्थपरा सती।</span> <span class="meta">· <span class="deva">मन्थरा</span></span></span>
+</a>
+<a class="verse-link" href="verse-9.html">
+  <span class="verse-num">2.7.9</span>
+  <span><span class="deva verse-first">अतिमात्रप्रहर्षोऽयं किं जनस्य च शंस मे।</span> <span class="meta">· <span class="deva">मन्थरा</span></span></span>
+</a>
+<a class="verse-link" href="verse-10.html">
+  <span class="verse-num">2.7.10</span>
+  <span><span class="deva verse-first">विदीर्यमाणा हर्षेण धात्री तु परया मुदा।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-11.html">
+  <span class="verse-num">2.7.11</span>
+  <span><span class="deva verse-first">श्वः पुष्येण जितक्रोधं यौवराज्येन राघवम्।</span> <span class="meta">· <span class="deva">धात्री</span></span></span>
+</a>
+<a class="verse-link" href="verse-12.html">
+  <span class="verse-num">2.7.12</span>
+  <span><span class="deva verse-first">धात्र्यास्तु वचनं शृत्वा कुब्जा क्षिप्रममर्षिता।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-13.html">
+  <span class="verse-num">2.7.13</span>
+  <span><span class="deva verse-first">सा दह्यमाना कोपेन मन्थरा पापदर्शिनी।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-14.html">
+  <span class="verse-num">2.7.14</span>
+  <span><span class="deva verse-first">उत्तिष्ठ मूढे किं शेषे भयं त्वामभिवर्तते।</span> <span class="meta">· <span class="deva">मन्थरा</span></span></span>
+</a>
+<a class="verse-link" href="verse-15.html">
+  <span class="verse-num">2.7.15</span>
+  <span><span class="deva verse-first">अनिष्टे सुभगाकारे सौभाग्येन विकत्थसे।</span> <span class="meta">· <span class="deva">मन्थरा</span></span></span>
+</a>
+<a class="verse-link" href="verse-16.html">
+  <span class="verse-num">2.7.16</span>
+  <span><span class="deva verse-first">एवमुक्ता तु कैकेयी रुष्टया परुषं वचः।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-17.html">
+  <span class="verse-num">2.7.17</span>
+  <span><span class="deva verse-first">कैकेयी त्वब्रवीत्कुब्जां कच्चित्क्षेमं नु मन्थरे।</span> <span class="meta">· <span class="deva">कैकेयी</span></span></span>
+</a>
+<a class="verse-link" href="verse-18.html">
+  <span class="verse-num">2.7.18</span>
+  <span><span class="deva verse-first">मन्थरा तु वच श्श्रुत्वा कैकेय्या मधुराक्षरम्।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-19.html">
+  <span class="verse-num">2.7.19</span>
+  <span><span class="deva verse-first">सा विषण्णतरा भूत्वा कुब्जा तस्या हितैषिणी।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-20.html">
+  <span class="verse-num">2.7.20</span>
+  <span><span class="deva verse-first">अक्षय्यं सुमहद्देवि प्रवृत्तं त्वद्विनाशनम्।</span> <span class="meta">· <span class="deva">मन्थरा</span></span></span>
+</a>
+<a class="verse-link" href="verse-21.html">
+  <span class="verse-num">2.7.21</span>
+  <span><span class="deva verse-first">साऽस्म्यगाधे भये मग्ना दुःखशोकसमन्विता।</span> <span class="meta">· <span class="deva">मन्थरा</span></span></span>
+</a>
+<a class="verse-link" href="verse-22.html">
+  <span class="verse-num">2.7.22</span>
+  <span><span class="deva verse-first">तव दुःखेन कैकेयि मम दुःखं महद्भवेत्।</span> <span class="meta">· <span class="deva">मन्थरा</span></span></span>
+</a>
+<a class="verse-link" href="verse-23.html">
+  <span class="verse-num">2.7.23</span>
+  <span><span class="deva verse-first">नराधिपकुले जाता महिषी त्वं महीपतेः।</span> <span class="meta">· <span class="deva">मन्थरा</span></span></span>
+</a>
+<a class="verse-link" href="verse-24.html">
+  <span class="verse-num">2.7.24</span>
+  <span><span class="deva verse-first">धर्मावादी शठो भर्ता श्लक्ष्णवादी च दारुणः।</span> <span class="meta">· <span class="deva">मन्थरा</span></span></span>
+</a>
+<a class="verse-link" href="verse-25.html">
+  <span class="verse-num">2.7.25</span>
+  <span><span class="deva verse-first">उपस्थितः प्रयुञ्जानस्त्वयि सान्त्वमनर्थकम्।</span> <span class="meta">· <span class="deva">मन्थरा</span></span></span>
+</a>
+<a class="verse-link" href="verse-26.html">
+  <span class="verse-num">2.7.26</span>
+  <span><span class="deva verse-first">उपवाह्य स दुष्टात्मा भरतं तव बन्धुषु।</span> <span class="meta">· <span class="deva">मन्थरा</span></span></span>
+</a>
+<a class="verse-link" href="verse-27.html">
+  <span class="verse-num">2.7.27</span>
+  <span><span class="deva verse-first">शत्रुः पतिप्रवादेन मात्रेव हितकाम्यया।</span> <span class="meta">· <span class="deva">मन्थरा</span></span></span>
+</a>
+<a class="verse-link" href="verse-28.html">
+  <span class="verse-num">2.7.28</span>
+  <span><span class="deva verse-first">यथा हि कुर्यात्सर्पो वा शत्रुर्वा प्रत्युपेक्षितः।</span> <span class="meta">· <span class="deva">मन्थरा</span></span></span>
+</a>
+<a class="verse-link" href="verse-29.html">
+  <span class="verse-num">2.7.29</span>
+  <span><span class="deva verse-first">पापेनानृतसान्त्वेन बाले नित्यसुखोचिते।</span> <span class="meta">· <span class="deva">मन्थरा</span></span></span>
+</a>
+<a class="verse-link" href="verse-30.html">
+  <span class="verse-num">2.7.30</span>
+  <span><span class="deva verse-first">सा प्राप्तकालं कैकेयि क्षिप्रं कुरु हितं तव।</span> <span class="meta">· <span class="deva">मन्थरा</span></span></span>
+</a>
+<a class="verse-link" href="verse-31.html">
+  <span class="verse-num">2.7.31</span>
+  <span><span class="deva verse-first">मन्थाराया वचश्श्रुत्वा शयाना सा शुभानना।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-32.html">
+  <span class="verse-num">2.7.32</span>
+  <span><span class="deva verse-first">अतीव सा तु संहृष्टा कैकेयी विस्मयान्विता।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-33.html">
+  <span class="verse-num">2.7.33</span>
+  <span><span class="deva verse-first">दत्वा त्वाभरणं तस्यै कुब्जायै प्रमदोत्तमा।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-34.html">
+  <span class="verse-num">2.7.34</span>
+  <span><span class="deva verse-first">इदं तु मन्थरे मह्यमाख्यासि परमं प्रियम्।</span> <span class="meta">· <span class="deva">कैकेयी</span></span></span>
+</a>
+<a class="verse-link" href="verse-35.html">
+  <span class="verse-num">2.7.35</span>
+  <span><span class="deva verse-first">रामे वा भरते वाऽहं विशेषं नोपलक्षये।</span> <span class="meta">· <span class="deva">कैकेयी</span></span></span>
+</a>
+<a class="verse-link" href="verse-36.html">
+  <span class="verse-num">2.7.36</span>
+  <span><span class="deva verse-first">न मे परं किञ्चिदितस्त्वया पुनः</span> <span class="meta">· <span class="deva">कैकेयी</span></span></span>
+</a>
+
+<div class="jayjay end deva">॥ श्रीरामजयम् ॥</div>
+<div class="footer"><span class="bl-en lang-en">Vālmīki Rāmāyaṇa Study &middot; a local library &mdash; works offline, no internet needed.</span><span class="bl-mr lang-mr">वाल्मीकि रामायण अभ्यास &middot; स्थानिक ग्रंथालय &mdash; ऑफलाइन चालते, इंटरनेट लागत नाही.</span></div>
+</div>
+
+<script>
+(function(){
+  var LANG_KEY = 'ramayana-lang';
+  function applyLang(l){
+    document.body.setAttribute('data-lang', l);
+    var btns = document.querySelectorAll('[data-setlang]');
+    for(var i = 0; i < btns.length; i++)
+      btns[i].classList.toggle('on', btns[i].getAttribute('data-setlang') === l);
+    try { localStorage.setItem(LANG_KEY, l); } catch(e) {}
+  }
+  var initLang = 'both';
+  try { initLang = localStorage.getItem(LANG_KEY) || 'both'; } catch(e) {}
+  applyLang(initLang);
+  document.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('[data-setlang]') : null;
+    if(b) applyLang(b.getAttribute('data-setlang'));
+  });
+})();
+</script>
+
+<script>(function(){document.querySelectorAll('form.goto').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();
+var k=parseInt(f.k.value,10),m=parseInt(f.getAttribute('data-max'),10),n=parseInt(f.getAttribute('data-min'),10)||1;
+if(!k||k<n||k>m){f.k.setCustomValidity(n+'–'+m);f.k.reportValidity();return;}f.k.setCustomValidity('');
+location.href=f.getAttribute('data-pat').replace('{k}',k);});});})();</script>
+</body>
+</html>

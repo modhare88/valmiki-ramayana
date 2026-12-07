@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sarga 50 — Bālakāṇḍa</title>
+<style>:root{
+  --paper:#faf6ee; --ink:#2b241c; --muted:#6f6355;
+  --accent:#9a3b1e; --accent-soft:#f5e7d2; --card:#fffdf8;
+  --border:#e5d9c3; --gold:#a8791f;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:Georgia,'Times New Roman','Noto Serif Devanagari','Tiro Devanagari Sanskrit',serif;
+  line-height:1.7;font-size:17px}
+.deva{font-family:'Tiro Devanagari Sanskrit','Noto Sans Devanagari','Noto Serif Devanagari','Kokila','Mangal',serif}
+.wrap{max-width:780px;margin:0 auto;padding:1.25rem 1.25rem 4rem}
+a{color:var(--accent)}
+.apphead{display:flex;align-items:center;justify-content:space-between;gap:.6rem;
+  padding:.9rem 0;border-bottom:1px solid var(--border);margin-bottom:1.2rem}
+.apphead a.brand{text-decoration:none;color:var(--ink);font-weight:bold;font-size:1.1rem}
+.apphead a.brand span{color:var(--accent)}
+.topbar{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;
+  font-size:.95rem;margin-bottom:.6rem}
+.topbar .crumb{color:var(--muted);text-decoration:none}
+.topbar .crumb:hover{color:var(--accent)}
+.topbar .here{font-weight:bold}
+.speaker{display:inline-block;background:var(--accent-soft);color:var(--accent);
+  border-radius:20px;padding:.25rem 1rem;font-size:.95rem;margin-bottom:.8rem}
+.verse-block{background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:1.75rem 1.5rem;text-align:center;margin:1.5rem 0;box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.verse-deva{font-size:1.65rem;line-height:2.1;color:var(--ink)}
+.verse-iast{font-style:italic;color:var(--muted);margin-top:.9rem;line-height:1.9}
+.verse-trans{margin-top:1rem;padding-top:1rem;border-top:1px dashed var(--border);
+  font-size:1.05rem;text-align:left}
+.verse-vigraha{margin-top:.9rem;padding:.8rem 1rem;background:#f7f1e3;border-radius:8px;text-align:left}
+.verse-vigraha .lbl{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:.3rem}
+.verse-vigraha .deva{font-size:1.15rem;line-height:2}
+.vig-iast{font-style:italic;color:var(--muted);font-size:.9rem;margin-top:.3rem}
+.trans-label{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:.2rem}
+.lang-mr{margin-top:.7rem}
+body[data-lang="en"] .lang-mr{display:none}
+body[data-lang="mr"] .lang-en{display:none}
+body[data-lang="en"] .lang-sep,body[data-lang="mr"] .lang-sep{display:none}
+h2 .lang-mr,h3 .lang-mr{font-weight:normal}
+.langset{display:flex;gap:.25rem;background:var(--accent-soft);border-radius:20px;padding:.2rem}
+.langset button{border:0;background:transparent;border-radius:14px;padding:.25rem .7rem;
+  font-size:.8rem;cursor:pointer;color:var(--muted);font-family:inherit}
+.langset button.on{background:var(--card);color:var(--accent);font-weight:bold;
+  box-shadow:0 1px 3px rgba(0,0,0,.12)}
+h1{font-size:1.9rem;margin:.4rem 0 .2rem}
+h2{font-size:1.3rem;color:var(--accent);margin:2.2rem 0 .8rem;
+  padding-bottom:.3rem;border-bottom:2px solid var(--accent-soft)}
+.meta{color:var(--muted);font-size:.95rem}
+.themes{margin:0 0 1rem;padding-left:1.2rem}
+.themes li{margin:.3rem 0}
+.word{background:var(--card);border:1px solid var(--border);border-radius:10px;
+  padding:1rem 1.1rem;margin:0 0 .9rem}
+.word-head{display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap}
+.word-deva{font-size:1.35rem;font-weight:bold;color:var(--accent)}
+.word-iast{font-style:italic;color:var(--muted)}
+.word-grammar{display:inline-block;font-size:.8rem;background:var(--accent-soft);
+  color:#7a4a12;border-radius:20px;padding:.1rem .7rem;margin:.5rem 0}
+.word-meaning{margin:.4rem 0}
+.word-form{font-size:.85rem;color:var(--muted);font-style:italic}
+.word-usage{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:.7rem .9rem;margin-top:.7rem}
+.word-usage .deva{font-size:1.1rem}
+.usage-iast{font-style:italic;color:var(--muted);font-size:.92rem}
+.usage-meaning{font-size:.95rem}
+.commentary{background:var(--card);border:1px solid var(--border);border-radius:10px;
+  padding:1rem 1.2rem;margin:0 0 .9rem}
+.commentary .src{font-weight:bold;color:var(--accent);font-size:.95rem;
+  text-transform:uppercase;letter-spacing:.04em}
+.ch-card{display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:1.4rem;margin:0 0 1rem;text-decoration:none;color:var(--ink);
+  box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.ch-card:hover{border-color:var(--accent)}
+.ch-card h3{margin:0 0 .2rem;font-size:1.4rem;color:var(--accent)}
+.ch-card .deva{font-size:1.2rem;color:var(--muted)}
+.verse-link{display:flex;gap:1rem;align-items:baseline;background:var(--card);
+  border:1px solid var(--border);border-radius:10px;padding:.9rem 1.1rem;
+  margin:0 0 .7rem;text-decoration:none;color:var(--ink)}
+.verse-link:hover{border-color:var(--accent)}
+.verse-num{font-weight:bold;color:var(--accent);min-width:5.5rem;flex-shrink:0}
+.verse-first{font-size:1.05rem}
+.pagenav{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:2.5rem}
+.pagenav a{display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:10px;padding:.8rem 1rem;text-decoration:none;color:var(--ink)}
+.pagenav a:hover{border-color:var(--accent)}
+.pagenav .lbl{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.pagenav .next{text-align:right}
+.footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);
+  color:var(--muted);font-size:.85rem;text-align:center}
+.catch{font-size:1.25rem;color:var(--accent);margin:2.2rem 0 .7rem;
+  padding-bottom:.25rem;border-bottom:2px solid var(--accent-soft)}
+.recnote{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:.7rem .9rem;margin:1rem 0;font-size:.95rem}
+@media (max-width:600px){ .verse-deva{font-size:1.35rem} h1{font-size:1.5rem} }
+@media print{ .apphead,.pagenav{display:none} }
+.jayjay{text-align:center;color:var(--accent);font-size:1.2rem;letter-spacing:.02em;margin:.2rem 0 1.1rem}
+.jayjay.end{margin:2rem 0 1rem}
+.goto{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin:.9rem 0 .4rem;font-size:.92rem;color:var(--muted)}
+.goto select,.goto input{font:inherit;font-size:.92rem;padding:.2rem .5rem;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--ink)}
+.goto input{width:4.5rem}.goto button{font:inherit;font-size:.88rem;border:0;border-radius:14px;padding:.25rem .9rem;background:var(--accent);color:#fff;cursor:pointer}
+body[data-lang="both"] .goto .bl-mr{display:inline;margin:0}body[data-lang="both"] .goto .bl-mr::before{content:" / ";opacity:.6}
+body[data-lang="both"] .verse-num .bl-mr,body[data-lang="both"] .meta .bl-mr{display:inline;margin-top:0}
+body[data-lang="both"] .verse-num .bl-mr::before,body[data-lang="both"] .meta .bl-mr::before{content:" / ";font-weight:normal;opacity:.6}
+body[data-lang="both"] .tag .bl-mr,body[data-lang="both"] .toc a .bl-mr{display:inline;margin:0}
+body[data-lang="both"] .tag .bl-mr::before,body[data-lang="both"] .toc a .bl-mr::before{content:" / ";opacity:.6}
+body[data-lang="both"] .verse-link{flex-wrap:wrap;row-gap:.3rem}body[data-lang="both"] .verse-link .verse-num{min-width:0}
+body[data-lang="both"] .verse-link>span:last-child{flex:1 1 16rem}
+/*CSS-POLISH-2*/body[data-lang="both"] .bl-mr{display:block;margin-top:.12em}/*CSS-BLOCK*/</style>
+</head>
+<body data-lang="both">
+<div class="wrap">
+<div class="apphead">
+  <a class="brand" href="../../index.html"><span>&#x0950;</span> <span class="lang-en">Vālmīki Rāmāyaṇa Study</span><span class="lang-sep"> &middot; </span><span class="lang-mr">वाल्मीकि रामायण अभ्यास</span></a>
+  <div class="langset" role="group" aria-label="Language">
+    <button type="button" data-setlang="en">EN</button><button type="button" data-setlang="both" class="on">EN + मराठी</button><button type="button" data-setlang="mr">मराठी</button>
+  </div>
+</div>
+<div class="jayjay deva">॥ श्रीरामजयम् ॥</div>
+
+<div class="topbar">
+  <a class="crumb" href="../../index.html"><span class="lang-en">Vālmīki Rāmāyaṇa</span><span class="lang-sep"> &middot; </span><span class="lang-mr">वाल्मीकि रामायण</span></a><span>&rsaquo;</span>
+  <a class="crumb" href="../index.html"><span class="lang-en">Bālakāṇḍa</span><span class="lang-sep"> &middot; </span><span class="lang-mr">बालकाण्ड</span></a><span>&rsaquo;</span>
+  <span class="here"><span class="lang-en">Sarga 50</span><span class="lang-sep"> &middot; </span><span class="lang-mr">सर्ग 50</span></span>
+</div>
+<h1><span class="lang-en">Sarga 50: Rāma reaches Janaka&#x27;s sacrifice; Viśvāmitra introduces the princes</span><span class="lang-sep"> &middot; </span><span class="lang-mr">सर्ग 50: राम जनकाच्या यज्ञात पोहोचतो; विश्वामित्र राजकुमारांची ओळख करून देतात</span></h1>
+<p class="meta"><span class="bl-en lang-en">Bālakāṇḍa &middot; 25 verses</span><span class="bl-mr lang-mr">बालकाण्ड · 25 श्लोक</span></p>
+<div class="lang-en"><div class="trans-label">English</div><p>Then Rāma with Lakṣmaṇa, placing Viśvāmitra ahead, went northeast and reached the sacrificial ground. Rāma with Lakṣmaṇa said to the tiger among sages: Janaka&#x27;s sacrifice-prosperity is excellent — thousands of brāhmaṇas from many lands, versed in Veda-study, are here; the sages&#x27; shelters thronged with hundreds of carts are seen — let a place be assigned, O brahman, where we may dwell. Hearing Rāma&#x27;s words, Viśvāmitra chose a secluded, well-watered spot for encampment. Hearing of Viśvāmitra&#x27;s arrival, the king, placing the blameless family priest Śatānanda ahead, went forth quickly with humility to welcome him. The eminent ṛtvijas too, quickly bringing arghya, offered it to Viśvāmitra duly with mantras. Having received Janaka&#x27;s worship, he enquired of the king&#x27;s welfare and the sacrifice&#x27;s smooth course; and having duly enquired of the sages with their teachers and priests, he then joined them all, greatly delighted. Then the king, with folded hands, addressed the best of sages: &#x27;O venerable one, be seated with these eminent sages.&#x27; Hearing Janaka&#x27;s words, the great sage sat; the family priest, the ṛtvijas, and the king with his ministers sat too. Seeing them seated all around duly in their seats, the king addressed Viśvāmitra: &#x27;Today my sacrifice&#x27;s prosperity has been made fruitful by the gods; today I have obtained the sacrifice&#x27;s fruit through the venerable one&#x27;s sight. Blessed am I, favoured am I, O best of sages, whose sacrificial hall you have reached, O brahman, with the sages. The wise say twelve days remain, O brahmarṣi; then, O Kauśika, you may see the gods come for their shares.&#x27; Having thus spoken to the tiger among sages, the king, cheerful-faced, with folded palms, bowing, again asked him: &#x27;These two princes — blessings be to you — godlike in prowess, elephant-and-lion-gaited heroes, tiger-and-bull-like, lotus-petal broad-eyed, sword-quiver-and-bow-bearing, like the Aśvins in beauty, their youth arrived, as if come to earth from heaven by chance — how have they come here on foot, for what purpose, and whose are they, O sage? These excellent-weapon-bearing heroes — whose sons, O great sage? Adorning this land like sun and moon the sky, resembling each other in measure, gesture and conduct, wearing the crow&#x27;s-feather side-locks — I wish to hear truly about these heroes.&#x27; Hearing magnanimous Janaka&#x27;s words, he presented the two illustrious ones as Daśaratha&#x27;s sons — the stay at Siddhāśrama, the slaying of the rākṣasas, the undaunted journey, the sight of Viśālā, the sight of Ahalyā, the meeting with Gautama, and the arrival to see the great bow — all this the highly lustrous great sage Viśvāmitra related to magnanimous Janaka, and then fell silent.</p></div><div class="lang-mr"><div class="trans-label">मराठी</div><p>राम-लक्ष्मण विश्वामित्रांसह यज्ञभूमीवर पोहोचतात; जनक ऋषींचे स्वागत करून राजकुमारांबद्दल विचारतो. विश्वामित्र त्यांना दशरथपुत्र म्हणून सादर करतात — सिद्धाश्रम, राक्षसवध, विशाला, अहल्या, गौतम — आणि महाधनुष्य पाहण्यासाठी आल्याचे सांगतात.</p></div>
+<form class="goto" data-pat="verse-{k}.html" data-min="1" data-max="25"><span><span class="bl-en lang-en">Go to</span><span class="bl-mr lang-mr">येथे जा</span>:</span><label><span class="bl-en lang-en">verse</span><span class="bl-mr lang-mr">श्लोक</span> <input name="k" type="number" min="1" max="25" required></label><button type="submit"><span class="bl-en lang-en">Go</span><span class="bl-mr lang-mr">जा</span></button></form>
+<h2><span class="lang-en">Verses</span><span class="lang-mr"><br>श्लोक</span></h2>
+
+<a class="verse-link" href="verse-1.html">
+  <span class="verse-num">1.50.1</span>
+  <span><span class="deva verse-first">तत: प्रागुत्तरां गत्वा रामस्सौमित्रिणा सह।</span> <span class="meta">· <span class="deva">विश्वामित्रः</span></span></span>
+</a>
+<a class="verse-link" href="verse-2.html">
+  <span class="verse-num">1.50.2</span>
+  <span><span class="deva verse-first">रामस्तु मुनिशार्दूलमुवाच सहलक्ष्मण:।</span> <span class="meta">· <span class="deva">रामः</span></span></span>
+</a>
+<a class="verse-link" href="verse-3.html">
+  <span class="verse-num">1.50.3</span>
+  <span><span class="deva verse-first">बहूनीह सहस्राणि नानादेशनिवासिनाम्।</span> <span class="meta">· <span class="deva">रामः</span></span></span>
+</a>
+<a class="verse-link" href="verse-4.html">
+  <span class="verse-num">1.50.4</span>
+  <span><span class="deva verse-first">ऋषिवाटाश्च दृश्यन्ते शकटीशतसङ्कुला:।</span> <span class="meta">· <span class="deva">रामः</span></span></span>
+</a>
+<a class="verse-link" href="verse-5.html">
+  <span class="verse-num">1.50.5</span>
+  <span><span class="deva verse-first">रामस्य वचनं श्रुत्वा विश्वामित्रो महामुनि:।</span> <span class="meta">· <span class="deva">विश्वामित्रः</span></span></span>
+</a>
+<a class="verse-link" href="verse-6.html">
+  <span class="verse-num">1.50.6</span>
+  <span><span class="deva verse-first">विश्वामित्रमनुप्राप्तं श्रुत्वा स नृपतिस्तदा।</span> <span class="meta">· <span class="deva">विश्वामित्रः</span></span></span>
+</a>
+<a class="verse-link" href="verse-7.html">
+  <span class="verse-num">1.50.7</span>
+  <span><span class="deva verse-first">प्रत्युज्जगाम सहसा विनयेन समन्वित:।</span> <span class="meta">· <span class="deva">विश्वामित्रः</span></span></span>
+</a>
+<a class="verse-link" href="verse-8.html">
+  <span class="verse-num">1.50.8</span>
+  <span><span class="deva verse-first">विश्वामित्राय धर्मेण ददुर्मंन्त्रपुरस्कृतम्।</span> <span class="meta">· <span class="deva">विश्वामित्रः</span></span></span>
+</a>
+<a class="verse-link" href="verse-9.html">
+  <span class="verse-num">1.50.9</span>
+  <span><span class="deva verse-first">पप्रच्छ कुशलं राज्ञो यज्ञस्य च निरामयम्।</span> <span class="meta">· <span class="deva">विश्वामित्रः</span></span></span>
+</a>
+<a class="verse-link" href="verse-10.html">
+  <span class="verse-num">1.50.10</span>
+  <span><span class="deva verse-first">यथान्यायं ततस्सर्वैस्समागच्छत्प्रहृष्टवत्।</span> <span class="meta">· <span class="deva">विश्वामित्रः</span></span></span>
+</a>
+<a class="verse-link" href="verse-11.html">
+  <span class="verse-num">1.50.11</span>
+  <span><span class="deva verse-first">आसने भगवानास्तां सहैभिर्मुनिपुङ्गवै:।</span> <span class="meta">· <span class="deva">जनकः</span></span></span>
+</a>
+<a class="verse-link" href="verse-12.html">
+  <span class="verse-num">1.50.12</span>
+  <span><span class="deva verse-first">पुरोधा ऋत्विजश्चैव राजा च सह मन्त्रिभि:।</span> <span class="meta">· <span class="deva">विश्वामित्रः</span></span></span>
+</a>
+<a class="verse-link" href="verse-13.html">
+  <span class="verse-num">1.50.13</span>
+  <span><span class="deva verse-first">दृष्ट्वा स नृपतिस्तत्र विश्वामित्रमथाब्रवीत्।</span> <span class="meta">· <span class="deva">जनकः</span></span></span>
+</a>
+<a class="verse-link" href="verse-14.html">
+  <span class="verse-num">1.50.14</span>
+  <span><span class="deva verse-first">अद्य यज्ञफलं प्राप्तं भगवद्दर्शनान्मया।</span> <span class="meta">· <span class="deva">जनकः</span></span></span>
+</a>
+<a class="verse-link" href="verse-15.html">
+  <span class="verse-num">1.50.15</span>
+  <span><span class="deva verse-first">यज्ञोपसदनं ब्रह्मन् प्राप्तोऽसि मुनिभि: सह।</span> <span class="meta">· <span class="deva">जनकः</span></span></span>
+</a>
+<a class="verse-link" href="verse-16.html">
+  <span class="verse-num">1.50.16</span>
+  <span><span class="deva verse-first">ततो भागार्थिनो देवान् द्रष्टुमर्हसि कौशिक।</span> <span class="meta">· <span class="deva">जनकः</span></span></span>
+</a>
+<a class="verse-link" href="verse-17.html">
+  <span class="verse-num">1.50.17</span>
+  <span><span class="deva verse-first">पुनस्तं परिपप्रच्छ प्राञ्जलि: प्रणतो नृप:।</span> <span class="meta">· <span class="deva">जनकः</span></span></span>
+</a>
+<a class="verse-link" href="verse-18.html">
+  <span class="verse-num">1.50.18</span>
+  <span><span class="deva verse-first">गजसिंहगती वीरौ शार्दूलवृषभोपमौ।</span> <span class="meta">· <span class="deva">जनकः</span></span></span>
+</a>
+<a class="verse-link" href="verse-19.html">
+  <span class="verse-num">1.50.19</span>
+  <span><span class="deva verse-first">अश्विनाविव रूपेण समुपस्थितयौवनौ।</span> <span class="meta">· <span class="deva">जनकः</span></span></span>
+</a>
+<a class="verse-link" href="verse-20.html">
+  <span class="verse-num">1.50.20</span>
+  <span><span class="deva verse-first">कथं पद्भ्यामिह प्राप्तौ किमर्थं कस्य वा मुने।</span> <span class="meta">· <span class="deva">जनकः</span></span></span>
+</a>
+<a class="verse-link" href="verse-21.html">
+  <span class="verse-num">1.50.21</span>
+  <span><span class="deva verse-first">भूषयन्ताविमं देशं चन्द्रसूर्याविवाम्बरम्।</span> <span class="meta">· <span class="deva">जनकः</span></span></span>
+</a>
+<a class="verse-link" href="verse-22.html">
+  <span class="verse-num">1.50.22</span>
+  <span><span class="deva verse-first">काकपक्षधरौ वीरौ श्रोतुमिच्छामि तत्त्वत:।</span> <span class="meta">· <span class="deva">जनकः</span></span></span>
+</a>
+<a class="verse-link" href="verse-23.html">
+  <span class="verse-num">1.50.23</span>
+  <span><span class="deva verse-first">न्यवेदयन्महात्मानौ पुत्रौ दशरथस्य तौ।</span> <span class="meta">· <span class="deva">विश्वामित्रः</span></span></span>
+</a>
+<a class="verse-link" href="verse-24.html">
+  <span class="verse-num">1.50.24</span>
+  <span><span class="deva verse-first">तच्चागमनमव्यग्रं विशालायाश्च दर्शनम्।</span> <span class="meta">· <span class="deva">विश्वामित्रः</span></span></span>
+</a>
+<a class="verse-link" href="verse-25.html">
+  <span class="verse-num">1.50.25</span>
+  <span><span class="deva verse-first">महाधनुषि जिज्ञासां कर्तुमागमनं तथा।</span> <span class="meta">· <span class="deva">विश्वामित्रः</span></span></span>
+</a>
+
+<div class="jayjay end deva">॥ श्रीरामजयम् ॥</div>
+<div class="footer"><span class="bl-en lang-en">Vālmīki Rāmāyaṇa Study &middot; a local library &mdash; works offline, no internet needed.</span><span class="bl-mr lang-mr">वाल्मीकि रामायण अभ्यास &middot; स्थानिक ग्रंथालय &mdash; ऑफलाइन चालते, इंटरनेट लागत नाही.</span></div>
+</div>
+
+<script>
+(function(){
+  var LANG_KEY = 'ramayana-lang';
+  function applyLang(l){
+    document.body.setAttribute('data-lang', l);
+    var btns = document.querySelectorAll('[data-setlang]');
+    for(var i = 0; i < btns.length; i++)
+      btns[i].classList.toggle('on', btns[i].getAttribute('data-setlang') === l);
+    try { localStorage.setItem(LANG_KEY, l); } catch(e) {}
+  }
+  var initLang = 'both';
+  try { initLang = localStorage.getItem(LANG_KEY) || 'both'; } catch(e) {}
+  applyLang(initLang);
+  document.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('[data-setlang]') : null;
+    if(b) applyLang(b.getAttribute('data-setlang'));
+  });
+})();
+</script>
+
+<script>(function(){document.querySelectorAll('form.goto').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();
+var k=parseInt(f.k.value,10),m=parseInt(f.getAttribute('data-max'),10),n=parseInt(f.getAttribute('data-min'),10)||1;
+if(!k||k<n||k>m){f.k.setCustomValidity(n+'–'+m);f.k.reportValidity();return;}f.k.setCustomValidity('');
+location.href=f.getAttribute('data-pat').replace('{k}',k);});});})();</script>
+</body>
+</html>

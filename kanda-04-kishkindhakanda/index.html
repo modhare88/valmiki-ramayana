@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kāṇḍa 4: Kiṣkindhākāṇḍa — Vālmīki Rāmāyaṇa</title>
+<style>:root{
+  --paper:#faf6ee; --ink:#2b241c; --muted:#6f6355;
+  --accent:#9a3b1e; --accent-soft:#f5e7d2; --card:#fffdf8;
+  --border:#e5d9c3; --gold:#a8791f;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:Georgia,'Times New Roman','Noto Serif Devanagari','Tiro Devanagari Sanskrit',serif;
+  line-height:1.7;font-size:17px}
+.deva{font-family:'Tiro Devanagari Sanskrit','Noto Sans Devanagari','Noto Serif Devanagari','Kokila','Mangal',serif}
+.wrap{max-width:780px;margin:0 auto;padding:1.25rem 1.25rem 4rem}
+a{color:var(--accent)}
+.apphead{display:flex;align-items:center;justify-content:space-between;gap:.6rem;
+  padding:.9rem 0;border-bottom:1px solid var(--border);margin-bottom:1.2rem}
+.apphead a.brand{text-decoration:none;color:var(--ink);font-weight:bold;font-size:1.1rem}
+.apphead a.brand span{color:var(--accent)}
+.topbar{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;
+  font-size:.95rem;margin-bottom:.6rem}
+.topbar .crumb{color:var(--muted);text-decoration:none}
+.topbar .crumb:hover{color:var(--accent)}
+.topbar .here{font-weight:bold}
+.speaker{display:inline-block;background:var(--accent-soft);color:var(--accent);
+  border-radius:20px;padding:.25rem 1rem;font-size:.95rem;margin-bottom:.8rem}
+.verse-block{background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:1.75rem 1.5rem;text-align:center;margin:1.5rem 0;box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.verse-deva{font-size:1.65rem;line-height:2.1;color:var(--ink)}
+.verse-iast{font-style:italic;color:var(--muted);margin-top:.9rem;line-height:1.9}
+.verse-trans{margin-top:1rem;padding-top:1rem;border-top:1px dashed var(--border);
+  font-size:1.05rem;text-align:left}
+.verse-vigraha{margin-top:.9rem;padding:.8rem 1rem;background:#f7f1e3;border-radius:8px;text-align:left}
+.verse-vigraha .lbl{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:.3rem}
+.verse-vigraha .deva{font-size:1.15rem;line-height:2}
+.vig-iast{font-style:italic;color:var(--muted);font-size:.9rem;margin-top:.3rem}
+.trans-label{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:.2rem}
+.lang-mr{margin-top:.7rem}
+body[data-lang="en"] .lang-mr{display:none}
+body[data-lang="mr"] .lang-en{display:none}
+body[data-lang="en"] .lang-sep,body[data-lang="mr"] .lang-sep{display:none}
+h2 .lang-mr,h3 .lang-mr{font-weight:normal}
+.langset{display:flex;gap:.25rem;background:var(--accent-soft);border-radius:20px;padding:.2rem}
+.langset button{border:0;background:transparent;border-radius:14px;padding:.25rem .7rem;
+  font-size:.8rem;cursor:pointer;color:var(--muted);font-family:inherit}
+.langset button.on{background:var(--card);color:var(--accent);font-weight:bold;
+  box-shadow:0 1px 3px rgba(0,0,0,.12)}
+h1{font-size:1.9rem;margin:.4rem 0 .2rem}
+h2{font-size:1.3rem;color:var(--accent);margin:2.2rem 0 .8rem;
+  padding-bottom:.3rem;border-bottom:2px solid var(--accent-soft)}
+.meta{color:var(--muted);font-size:.95rem}
+.themes{margin:0 0 1rem;padding-left:1.2rem}
+.themes li{margin:.3rem 0}
+.word{background:var(--card);border:1px solid var(--border);border-radius:10px;
+  padding:1rem 1.1rem;margin:0 0 .9rem}
+.word-head{display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap}
+.word-deva{font-size:1.35rem;font-weight:bold;color:var(--accent)}
+.word-iast{font-style:italic;color:var(--muted)}
+.word-grammar{display:inline-block;font-size:.8rem;background:var(--accent-soft);
+  color:#7a4a12;border-radius:20px;padding:.1rem .7rem;margin:.5rem 0}
+.word-meaning{margin:.4rem 0}
+.word-form{font-size:.85rem;color:var(--muted);font-style:italic}
+.word-usage{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:.7rem .9rem;margin-top:.7rem}
+.word-usage .deva{font-size:1.1rem}
+.usage-iast{font-style:italic;color:var(--muted);font-size:.92rem}
+.usage-meaning{font-size:.95rem}
+.commentary{background:var(--card);border:1px solid var(--border);border-radius:10px;
+  padding:1rem 1.2rem;margin:0 0 .9rem}
+.commentary .src{font-weight:bold;color:var(--accent);font-size:.95rem;
+  text-transform:uppercase;letter-spacing:.04em}
+.ch-card{display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:1.4rem;margin:0 0 1rem;text-decoration:none;color:var(--ink);
+  box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.ch-card:hover{border-color:var(--accent)}
+.ch-card h3{margin:0 0 .2rem;font-size:1.4rem;color:var(--accent)}
+.ch-card .deva{font-size:1.2rem;color:var(--muted)}
+.verse-link{display:flex;gap:1rem;align-items:baseline;background:var(--card);
+  border:1px solid var(--border);border-radius:10px;padding:.9rem 1.1rem;
+  margin:0 0 .7rem;text-decoration:none;color:var(--ink)}
+.verse-link:hover{border-color:var(--accent)}
+.verse-num{font-weight:bold;color:var(--accent);min-width:5.5rem;flex-shrink:0}
+.verse-first{font-size:1.05rem}
+.pagenav{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:2.5rem}
+.pagenav a{display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:10px;padding:.8rem 1rem;text-decoration:none;color:var(--ink)}
+.pagenav a:hover{border-color:var(--accent)}
+.pagenav .lbl{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.pagenav .next{text-align:right}
+.footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);
+  color:var(--muted);font-size:.85rem;text-align:center}
+.catch{font-size:1.25rem;color:var(--accent);margin:2.2rem 0 .7rem;
+  padding-bottom:.25rem;border-bottom:2px solid var(--accent-soft)}
+.recnote{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:.7rem .9rem;margin:1rem 0;font-size:.95rem}
+@media (max-width:600px){ .verse-deva{font-size:1.35rem} h1{font-size:1.5rem} }
+@media print{ .apphead,.pagenav{display:none} }
+.jayjay{text-align:center;color:var(--accent);font-size:1.2rem;letter-spacing:.02em;margin:.2rem 0 1.1rem}
+.jayjay.end{margin:2rem 0 1rem}
+.goto{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin:.9rem 0 .4rem;font-size:.92rem;color:var(--muted)}
+.goto select,.goto input{font:inherit;font-size:.92rem;padding:.2rem .5rem;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--ink)}
+.goto input{width:4.5rem}.goto button{font:inherit;font-size:.88rem;border:0;border-radius:14px;padding:.25rem .9rem;background:var(--accent);color:#fff;cursor:pointer}
+body[data-lang="both"] .goto .bl-mr{display:inline;margin:0}body[data-lang="both"] .goto .bl-mr::before{content:" / ";opacity:.6}
+body[data-lang="both"] .verse-num .bl-mr,body[data-lang="both"] .meta .bl-mr{display:inline;margin-top:0}
+body[data-lang="both"] .verse-num .bl-mr::before,body[data-lang="both"] .meta .bl-mr::before{content:" / ";font-weight:normal;opacity:.6}
+body[data-lang="both"] .tag .bl-mr,body[data-lang="both"] .toc a .bl-mr{display:inline;margin:0}
+body[data-lang="both"] .tag .bl-mr::before,body[data-lang="both"] .toc a .bl-mr::before{content:" / ";opacity:.6}
+body[data-lang="both"] .verse-link{flex-wrap:wrap;row-gap:.3rem}body[data-lang="both"] .verse-link .verse-num{min-width:0}
+body[data-lang="both"] .verse-link>span:last-child{flex:1 1 16rem}
+/*CSS-POLISH-2*/body[data-lang="both"] .bl-mr{display:block;margin-top:.12em}/*CSS-BLOCK*/</style>
+</head>
+<body data-lang="both">
+<div class="wrap">
+<div class="apphead">
+  <a class="brand" href="../index.html"><span>&#x0950;</span> <span class="lang-en">Vālmīki Rāmāyaṇa Study</span><span class="lang-sep"> &middot; </span><span class="lang-mr">वाल्मीकि रामायण अभ्यास</span></a>
+  <div class="langset" role="group" aria-label="Language">
+    <button type="button" data-setlang="en">EN</button><button type="button" data-setlang="both" class="on">EN + मराठी</button><button type="button" data-setlang="mr">मराठी</button>
+  </div>
+</div>
+<div class="jayjay deva">॥ श्रीरामजयम् ॥</div>
+
+<div class="topbar">
+  <a class="crumb" href="../index.html"><span class="lang-en">Vālmīki Rāmāyaṇa</span><span class="lang-sep"> &middot; </span><span class="lang-mr">वाल्मीकि रामायण</span></a><span>&rsaquo;</span>
+  <span class="here"><span class="lang-en">Kāṇḍa 4</span><span class="lang-sep"> &middot; </span><span class="lang-mr">काण्ड 4</span></span>
+</div>
+<h1><span class="bl-en lang-en">Kāṇḍa 4: Kiṣkindhākāṇḍa</span><span class="bl-mr lang-mr">काण्ड 4: किष्किन्धाकाण्ड</span></h1>
+<div class="deva" style="font-size:1.4rem;color:var(--muted)">किष्किन्धाकाण्डम्</div>
+<p class="meta"><span class="lang-en">The Book of Kiṣkindhā</span><span class="lang-sep"> &middot; </span><span class="lang-mr">किष्किंधाकाण्ड</span><span class="lang-sep"> &middot; </span><span class="lang-en">67 sargas &middot; 2350 verses deep-dived</span><span class="lang-sep"> &middot; </span><span class="lang-mr">67 सर्ग · 2350 श्लोक अभ्यासित</span></p>
+<div class="lang-en"><div class="trans-label">English</div><p>The Book of Kiṣkindhā. Searching for Sītā, Rāma meets Hanumān in the forest, who brings him to Sugrīva — the exiled vānara prince hiding from his brother Vālin. Rāma and Sugrīva forge a fire-witnessed alliance of mutual aid: Rāma will slay Vālin, Sugrīva will find Sītā. Rāma kills Vālin from concealment — an act debated for millennia — and crowns Sugrīva. But Sugrīva, lost in pleasure, forgets his promise until Lakṣmaṇa&#x27;s anger recalls him. The vānara hosts are dispatched to the four quarters; the southern party — Hanumān, Aṅgada, Jāmbavān — reaches the ocean&#x27;s shore, where Sampāti tells them Sītā is in Laṅkā, a hundred yojanas across the sea.</p></div><div class="lang-mr"><div class="trans-label">मराठी</div><p>किष्किंधाकाण्ड. सीतेच्या शोधात असलेला राम वनात हनुमानाला भेटतो; हनुमान् त्याला सुग्रीवाकडे नेतो — वालीच्या भीतीने लपून बसलेला निर्वासित वानरराजपुत्र. राम आणि सुग्रीव अग्नीला साक्षी ठेवून परस्परसाहाय्याची मैत्री करतात: राम वालीचा वध करील, सुग्रीव सीतेचा शोध घेईल. राम लपून वालीचा वध करतो — सहस्रकांपासून चर्चिला जाणारा प्रसंग — आणि सुग्रीवाचा राज्याभिषेक करतो. पण सुखविलासात मग्न झालेला सुग्रीव आपले वचन विसरतो; लक्ष्मणाच्या रोषानेच त्याला स्मरण होते. वानरसेना चारही दिशांना रवाना होते; दक्षिणेकडील टोळी — हनुमान्, अंगद, जांबवान् — समुद्रकिनारी पोहोचते, जेथे संपाति त्यांना सांगतो की सीता लंकेत आहे — समुद्रापलीकडे शंभर योजने अंतरावर.</p></div>
+<ul class="themes"><li><span class="lang-en">The alliance with Sugrīva — friendship sealed before fire</span><span class="lang-sep"> &middot; </span><span class="lang-mr">सुग्रीवाशी मैत्री — अग्निसाक्षीने बांधलेले बंधुत्व</span></li><li><span class="lang-en">The slaying of Vālin — dharma&#x27;s hardest question</span><span class="lang-sep"> &middot; </span><span class="lang-mr">वालीचा वध — धर्माचा कठीणतम प्रश्न</span></li><li><span class="lang-en">Promises and forgetfulness — the frailty even of allies</span><span class="lang-sep"> &middot; </span><span class="lang-mr">वचने आणि विस्मरण — मित्रांचीही दुर्बलता</span></li><li><span class="lang-en">Hanumān&#x27;s emergence — the devotee takes centre stage</span><span class="lang-sep"> &middot; </span><span class="lang-mr">हनुमानाचा उदय — भक्त केंद्रस्थानी येतो</span></li></ul>
+
+<h2><span class="lang-en">Sargas</span><span class="lang-mr"><br>सर्ग</span></h2>
+
+<a class="verse-link" href="sarga-001/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 1</span><span class="bl-mr lang-mr">सर्ग 1</span></span>
+  <span><span class="verse-first"><span class="lang-en">Rāma&#x27;s lament at Lake Pampā; Lakṣmaṇa&#x27;s counsel; Sugrīva&#x27;s alarm</span><span class="lang-sep"> &middot; </span><span class="lang-mr">पंपासरोवराजवळ रामाचा विलाप; लक्ष्मणाचा उपदेश; सुग्रीवाची भीती</span></span></span>
+</a>
+<a class="verse-link" href="sarga-002/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 2</span><span class="bl-mr lang-mr">सर्ग 2</span></span>
+  <span><span class="verse-first"><span class="lang-en">Sugrīva&#x27;s alarm; Hanumān sent as envoy</span><span class="lang-sep"> &middot; </span><span class="lang-mr">सुग्रीवाची भीती; दूत म्हणून हनुमान पाठविला</span></span></span>
+</a>
+<a class="verse-link" href="sarga-003/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 3</span><span class="bl-mr lang-mr">सर्ग 3</span></span>
+  <span><span class="verse-first"><span class="lang-en">Hanumān in mendicant guise; Rāma&#x27;s praise of his speech</span><span class="lang-sep"> &middot; </span><span class="lang-mr">भिक्षुकवेशात हनुमान; त्याच्या वक्तृत्वाची रामाची प्रशंसा</span></span></span>
+</a>
+<a class="verse-link" href="sarga-004/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 4</span><span class="bl-mr lang-mr">सर्ग 4</span></span>
+  <span><span class="verse-first"><span class="lang-en">Lakṣmaṇa&#x27;s tale; Hanumān carries them to Sugrīva</span><span class="lang-sep"> &middot; </span><span class="lang-mr">लक्ष्मणाची कहाणी; हनुमान दोघांना सुग्रीवाकडे घेऊन जातो</span></span></span>
+</a>
+<a class="verse-link" href="sarga-005/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 5</span><span class="bl-mr lang-mr">सर्ग 5</span></span>
+  <span><span class="verse-first"><span class="lang-en">The alliance by fire</span><span class="lang-sep"> &middot; </span><span class="lang-mr">अग्निसाक्षीने मैत्री</span></span></span>
+</a>
+<a class="verse-link" href="sarga-006/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 6</span><span class="bl-mr lang-mr">सर्ग 6</span></span>
+  <span><span class="verse-first"><span class="lang-en">Sītā&#x27;s veil and ornaments</span><span class="lang-sep"> &middot; </span><span class="lang-mr">सीतेचे वस्त्र आणि अलंकार</span></span></span>
+</a>
+<a class="verse-link" href="sarga-007/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 7</span><span class="bl-mr lang-mr">सर्ग 7</span></span>
+  <span><span class="verse-first"><span class="lang-en">Sugrīva consoles Rāma</span><span class="lang-sep"> &middot; </span><span class="lang-mr">सुग्रीव रामाचे सांत्वन करतो</span></span></span>
+</a>
+<a class="verse-link" href="sarga-008/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 8</span><span class="bl-mr lang-mr">सर्ग 8</span></span>
+  <span><span class="verse-first"><span class="lang-en">Sugrīva&#x27;s tale of woe</span><span class="lang-sep"> &middot; </span><span class="lang-mr">सुग्रीवाची दुःखकहाणी</span></span></span>
+</a>
+<a class="verse-link" href="sarga-009/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 9</span><span class="bl-mr lang-mr">सर्ग 9</span></span>
+  <span><span class="verse-first"><span class="lang-en">The Māyāvī episode</span><span class="lang-sep"> &middot; </span><span class="lang-mr">मायावीचा प्रसंग</span></span></span>
+</a>
+<a class="verse-link" href="sarga-010/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 10</span><span class="bl-mr lang-mr">सर्ग 10</span></span>
+  <span><span class="verse-first"><span class="lang-en">Sugrīva&#x27;s plea; Rāma&#x27;s promise</span><span class="lang-sep"> &middot; </span><span class="lang-mr">सुग्रीवाची याचना; रामाचे आश्वासन</span></span></span>
+</a>
+<a class="verse-link" href="sarga-011/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 11</span><span class="bl-mr lang-mr">सर्ग 11</span></span>
+  <span><span class="verse-first"><span class="lang-en">Sugrīva recounts Vālin&#x27;s might — Dundubhi, Matanga&#x27;s curse, and Rāma&#x27;s toe-flick</span><span class="lang-sep"> &middot; </span><span class="lang-mr">सुग्रीव वालीच्या पराक्रमाचे वर्णन करतो — दुंदुभी, मतंगांचा शाप आणि रामाची पायाच्या अंगठ्याने फेक</span></span></span>
+</a>
+<a class="verse-link" href="sarga-012/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 12</span><span class="bl-mr lang-mr">सर्ग 12</span></span>
+  <span><span class="verse-first"><span class="lang-en">Rāma pierces the seven sāla trees — the first duel of Vālin and Sugrīva</span><span class="lang-sep"> &middot; </span><span class="lang-mr">राम सात शालवृक्ष भेदतो — वाली आणि सुग्रीव यांचे पहिले द्वंद्व</span></span></span>
+</a>
+<a class="verse-link" href="sarga-013/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 13</span><span class="bl-mr lang-mr">सर्ग 13</span></span>
+  <span><span class="verse-first"><span class="lang-en">The hermitage of the Saptajana — the march to Kiṣkindhā</span><span class="lang-sep"> &middot; </span><span class="lang-mr">सप्तजनांचा आश्रम — किष्किंधेकडे कूच</span></span></span>
+</a>
+<a class="verse-link" href="sarga-014/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 14</span><span class="bl-mr lang-mr">सर्ग 14</span></span>
+  <span><span class="verse-first"><span class="lang-en">Sugrīva roars the challenge — Rāma&#x27;s encouragement</span><span class="lang-sep"> &middot; </span><span class="lang-mr">सुग्रीव आव्हानाची गर्जना करतो — रामाचे प्रोत्साहन</span></span></span>
+</a>
+<a class="verse-link" href="sarga-015/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 15</span><span class="bl-mr lang-mr">सर्ग 15</span></span>
+  <span><span class="verse-first"><span class="lang-en">Tārā&#x27;s counsel — the warning unheeded</span><span class="lang-sep"> &middot; </span><span class="lang-mr">तारेचा उपदेश — न ऐकलेली चेतावणी</span></span></span>
+</a>
+<a class="verse-link" href="sarga-016/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 16</span><span class="bl-mr lang-mr">सर्ग 16</span></span>
+  <span><span class="verse-first"><span class="lang-en">वालिनः प्रतियानम् — Vālin Spurns Tārā&#x27;s Counsel; the Duel with Sugrīva</span><span class="lang-sep"> &middot; </span><span class="lang-mr">वालिनः प्रतियानम् — वाली तारेचा उपदेश झुगारतो; सुग्रीवाशी द्वंद्व</span></span></span>
+</a>
+<a class="verse-link" href="sarga-017/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 17</span><span class="bl-mr lang-mr">सर्ग 17</span></span>
+  <span><span class="verse-first"><span class="lang-en">Vāli&#x27;s accusation — the fallen king reproaches Rāma</span><span class="lang-sep"> &middot; </span><span class="lang-mr">वालीचा आरोप — पडलेला राजा रामाला दोष देतो</span></span></span>
+</a>
+<a class="verse-link" href="sarga-018/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 18</span><span class="bl-mr lang-mr">सर्ग 18</span></span>
+  <span><span class="verse-first"><span class="lang-en">Rāma justifies the slaying of Vālin</span><span class="lang-sep"> &middot; </span><span class="lang-mr">राम वालीवधाचे समर्थन करतो</span></span></span>
+</a>
+<a class="verse-link" href="sarga-019/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 19</span><span class="bl-mr lang-mr">सर्ग 19</span></span>
+  <span><span class="verse-first"><span class="lang-en">Tārā learns of Vāli&#x27;s fall and rushes to him</span><span class="lang-sep"> &middot; </span><span class="lang-mr">तारेला वालीच्या पतनाची बातमी कळते आणि ती त्याच्याकडे धावते</span></span></span>
+</a>
+<a class="verse-link" href="sarga-020/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 20</span><span class="bl-mr lang-mr">सर्ग 20</span></span>
+  <span><span class="verse-first"><span class="lang-en">Tārā&#x27;s lament for Vāli</span><span class="lang-sep"> &middot; </span><span class="lang-mr">वालीसाठी तारेचा विलाप</span></span></span>
+</a>
+<a class="verse-link" href="sarga-021/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 21</span><span class="bl-mr lang-mr">सर्ग 21</span></span>
+  <span><span class="verse-first"><span class="lang-en">Hanumān consoles Tārā; Tārā&#x27;s resolve</span><span class="lang-sep"> &middot; </span><span class="lang-mr">हनुमान तारेचे सांत्वन करतो; तारेचा निश्चय</span></span></span>
+</a>
+<a class="verse-link" href="sarga-022/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 22</span><span class="bl-mr lang-mr">सर्ग 22</span></span>
+  <span><span class="verse-first"><span class="lang-en">Vāli&#x27;s repentance, bequests, and death</span><span class="lang-sep"> &middot; </span><span class="lang-mr">वालीचा पश्चात्ताप, वारसाहक्क आणि मृत्यू</span></span></span>
+</a>
+<a class="verse-link" href="sarga-023/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 23</span><span class="bl-mr lang-mr">सर्ग 23</span></span>
+  <span><span class="verse-first"><span class="lang-en">Tārā&#x27;s lament over the fallen Vāli</span><span class="lang-sep"> &middot; </span><span class="lang-mr">पडलेल्या वालीवर तारेचा विलाप</span></span></span>
+</a>
+<a class="verse-link" href="sarga-024/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 24</span><span class="bl-mr lang-mr">सर्ग 24</span></span>
+  <span><span class="verse-first"><span class="lang-en">Sugrīva&#x27;s remorse and Tārā&#x27;s plea</span><span class="lang-sep"> &middot; </span><span class="lang-mr">सुग्रीवाचा पश्चात्ताप आणि तारेची याचना</span></span></span>
+</a>
+<a class="verse-link" href="sarga-025/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 25</span><span class="bl-mr lang-mr">सर्ग 25</span></span>
+  <span><span class="verse-first"><span class="lang-en">Rāma&#x27;s counsel on fate; Vālin&#x27;s funeral</span><span class="lang-sep"> &middot; </span><span class="lang-mr">नियतीबद्दल रामाचा उपदेश; वालीचे अंत्यसंस्कार</span></span></span>
+</a>
+<a class="verse-link" href="sarga-026/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 26</span><span class="bl-mr lang-mr">सर्ग 26</span></span>
+  <span><span class="verse-first"><span class="lang-en">Sugrīva&#x27;s coronation — Aṅgada made heir-apparent</span><span class="lang-sep"> &middot; </span><span class="lang-mr">सुग्रीवाचा राज्याभिषेक — अंगद युवराज</span></span></span>
+</a>
+<a class="verse-link" href="sarga-027/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 27</span><span class="bl-mr lang-mr">सर्ग 27</span></span>
+  <span><span class="verse-first"><span class="lang-en">The Prasravaṇa dwelling — Lakṣmaṇa&#x27;s exhortation</span><span class="lang-sep"> &middot; </span><span class="lang-mr">प्रस्रवण निवास — लक्ष्मणाचा उपदेश</span></span></span>
+</a>
+<a class="verse-link" href="sarga-028/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 28</span><span class="bl-mr lang-mr">सर्ग 28</span></span>
+  <span><span class="verse-first"><span class="lang-en">The rains described — Rāma&#x27;s varṣā-varṇana</span><span class="lang-sep"> &middot; </span><span class="lang-mr">पावसाचे वर्णन — रामाचे वर्षावर्णन</span></span></span>
+</a>
+<a class="verse-link" href="sarga-029/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 29</span><span class="bl-mr lang-mr">सर्ग 29</span></span>
+  <span><span class="verse-first"><span class="lang-en">Hanumān awakens Sugrīva</span><span class="lang-sep"> &middot; </span><span class="lang-mr">हनुमान सुग्रीवाला जागे करतो</span></span></span>
+</a>
+<a class="verse-link" href="sarga-030/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 30</span><span class="bl-mr lang-mr">सर्ग 30</span></span>
+  <span><span class="verse-first"><span class="lang-en">Autumn&#x27;s arrival — Rāma&#x27;s śarad-varṇana and the embassy to Sugrīva</span><span class="lang-sep"> &middot; </span><span class="lang-mr">शरदाचे आगमन — रामाचे शरद्वर्णन आणि सुग्रीवाकडे दूत</span></span></span>
+</a>
+<a class="verse-link" href="sarga-031/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 31</span><span class="bl-mr lang-mr">सर्ग 31</span></span>
+  <span><span class="verse-first"><span class="lang-en">Lakṣmaṇa&#x27;s wrath — the mission to Kiṣkindhā</span><span class="lang-sep"> &middot; </span><span class="lang-mr">लक्ष्मणाचा क्रोध — किष्किंधेकडे मोहीम</span></span></span>
+</a>
+<a class="verse-link" href="sarga-032/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 32</span><span class="bl-mr lang-mr">सर्ग 32</span></span>
+  <span><span class="verse-first"><span class="lang-en">Sugrīva&#x27;s council and Hanumān&#x27;s counsel</span><span class="lang-sep"> &middot; </span><span class="lang-mr">सुग्रीवाची मंत्रिसभा आणि हनुमानाचा उपदेश</span></span></span>
+</a>
+<a class="verse-link" href="sarga-033/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 33</span><span class="bl-mr lang-mr">सर्ग 33</span></span>
+  <span><span class="verse-first"><span class="lang-en">Tārā pacifies Lakṣmaṇa</span><span class="lang-sep"> &middot; </span><span class="lang-mr">तारा लक्ष्मणाला शांत करते</span></span></span>
+</a>
+<a class="verse-link" href="sarga-034/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 34</span><span class="bl-mr lang-mr">सर्ग 34</span></span>
+  <span><span class="verse-first"><span class="lang-en">Lakṣmaṇa&#x27;s stern rebuke</span><span class="lang-sep"> &middot; </span><span class="lang-mr">लक्ष्मणाची कठोर फटकार</span></span></span>
+</a>
+<a class="verse-link" href="sarga-035/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 35</span><span class="bl-mr lang-mr">सर्ग 35</span></span>
+  <span><span class="verse-first"><span class="lang-en">Tārā pacifies Lakṣmaṇa</span><span class="lang-sep"> &middot; </span><span class="lang-mr">तारा लक्ष्मणाची समजूत काढते</span></span></span>
+</a>
+<a class="verse-link" href="sarga-036/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 36</span><span class="bl-mr lang-mr">सर्ग 36</span></span>
+  <span><span class="verse-first"><span class="lang-en">Reconciliation</span><span class="lang-sep"> &middot; </span><span class="lang-mr">समेट</span></span></span>
+</a>
+<a class="verse-link" href="sarga-037/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 37</span><span class="bl-mr lang-mr">सर्ग 37</span></span>
+  <span><span class="verse-first"><span class="lang-en">Sugrīva summons the vānara hosts</span><span class="lang-sep"> &middot; </span><span class="lang-mr">सुग्रीव वानरसेनेचे आवाहन करतो</span></span></span>
+</a>
+<a class="verse-link" href="sarga-038/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 38</span><span class="bl-mr lang-mr">सर्ग 38</span></span>
+  <span><span class="verse-first"><span class="lang-en">Sugrīva meets Rāma — the alliance renewed</span><span class="lang-sep"> &middot; </span><span class="lang-mr">सुग्रीव रामाला भेटतो — मैत्रीचे नूतनीकरण</span></span></span>
+</a>
+<a class="verse-link" href="sarga-039/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 39</span><span class="bl-mr lang-mr">सर्ग 39</span></span>
+  <span><span class="verse-first"><span class="lang-en">The chiefs arrive — Sugrīva presents the hosts</span><span class="lang-sep"> &middot; </span><span class="lang-mr">सेनापती येतात — सुग्रीव सेना सादर करतो</span></span></span>
+</a>
+<a class="verse-link" href="sarga-040/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 40</span><span class="bl-mr lang-mr">सर्ग 40</span></span>
+  <span><span class="verse-first"><span class="lang-en">Sugrīva briefs Vinata — the eastern quarter described</span><span class="lang-sep"> &middot; </span><span class="lang-mr">सुग्रीव विनताला सूचना देतो — पूर्व दिशेचे वर्णन</span></span></span>
+</a>
+<a class="verse-link" href="sarga-041/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 41</span><span class="bl-mr lang-mr">सर्ग 41</span></span>
+  <span><span class="verse-first"><span class="lang-en">Sugrīva dispatches the southern search party</span><span class="lang-sep"> &middot; </span><span class="lang-mr">सुग्रीव दक्षिणेकडील शोधटोळी पाठवतो</span></span></span>
+</a>
+<a class="verse-link" href="sarga-042/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 42</span><span class="bl-mr lang-mr">सर्ग 42</span></span>
+  <span><span class="verse-first"><span class="lang-en">The western expedition — Suṣeṇa&#x27;s command</span><span class="lang-sep"> &middot; </span><span class="lang-mr">पश्चिमेकडील मोहीम — सुषेणाची आज्ञा</span></span></span>
+</a>
+<a class="verse-link" href="sarga-043/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 43</span><span class="bl-mr lang-mr">सर्ग 43</span></span>
+  <span><span class="verse-first"><span class="lang-en">The northern expedition — Śatabali&#x27;s command</span><span class="lang-sep"> &middot; </span><span class="lang-mr">उत्तरेकडील मोहीम — शतबलीची आज्ञा</span></span></span>
+</a>
+<a class="verse-link" href="sarga-044/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 44</span><span class="bl-mr lang-mr">सर्ग 44</span></span>
+  <span><span class="verse-first"><span class="lang-en">Sugrīva honours Hanumān; Rāma&#x27;s ring</span><span class="lang-sep"> &middot; </span><span class="lang-mr">सुग्रीव हनुमानाचा गौरव करतो; रामाची अंगठी</span></span></span>
+</a>
+<a class="verse-link" href="sarga-045/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 45</span><span class="bl-mr lang-mr">सर्ग 45</span></span>
+  <span><span class="verse-first"><span class="lang-en">The armies depart in all directions</span><span class="lang-sep"> &middot; </span><span class="lang-mr">सर्व दिशांनी सैन्ये निघतात</span></span></span>
+</a>
+<a class="verse-link" href="sarga-046/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 46</span><span class="bl-mr lang-mr">सर्ग 46</span></span>
+  <span><span class="verse-first"><span class="lang-en">Sugrīva&#x27;s flight from Vāli — how he learned the earth&#x27;s geography</span><span class="lang-sep"> &middot; </span><span class="lang-mr">वालीपासून सुग्रीवाचे पलायन — त्याने पृथ्वीचे भूगोल कसे जाणले</span></span></span>
+</a>
+<a class="verse-link" href="sarga-047/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 47</span><span class="bl-mr lang-mr">सर्ग 47</span></span>
+  <span><span class="verse-first"><span class="lang-en">The search parties return empty-handed — hope rests on Hanumān</span><span class="lang-sep"> &middot; </span><span class="lang-mr">शोधटोळ्या रिकाम्या हातांनी परततात — आशा हनुमानावर टिकते</span></span></span>
+</a>
+<a class="verse-link" href="sarga-048/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 48</span><span class="bl-mr lang-mr">सर्ग 48</span></span>
+  <span><span class="verse-first"><span class="lang-en">The southern party&#x27;s march — Kaṇḍu&#x27;s cursed forest and the slain demon</span><span class="lang-sep"> &middot; </span><span class="lang-mr">दक्षिण टोळीची कूच — कंडूचे शापित वन आणि मारला गेलेला दानव</span></span></span>
+</a>
+<a class="verse-link" href="sarga-049/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 49</span><span class="bl-mr lang-mr">सर्ग 49</span></span>
+  <span><span class="verse-first"><span class="lang-en">Aṅgada rallies the despairing troops — the search resumes</span><span class="lang-sep"> &middot; </span><span class="lang-mr">अंगद निराश सैन्याला सावरतो — शोध पुन्हा सुरू</span></span></span>
+</a>
+<a class="verse-link" href="sarga-050/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 50</span><span class="bl-mr lang-mr">सर्ग 50</span></span>
+  <span><span class="verse-first"><span class="lang-en">The Ṛkṣabila cave — Svayamprabhā&#x27;s golden world</span><span class="lang-sep"> &middot; </span><span class="lang-mr">ऋक्षबिल गुहा — स्वयंप्भाचे सुवर्ण जग</span></span></span>
+</a>
+<a class="verse-link" href="sarga-051/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 51</span><span class="bl-mr lang-mr">सर्ग 51</span></span>
+  <span><span class="verse-first"><span class="lang-en">Hanumān questions Svayamprabhā in the golden cave</span><span class="lang-sep"> &middot; </span><span class="lang-mr">सुवर्ण गुहेत हनुमान स्वयंप्भाला प्रश्न विचारतो</span></span></span>
+</a>
+<a class="verse-link" href="sarga-052/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 52</span><span class="bl-mr lang-mr">सर्ग 52</span></span>
+  <span><span class="verse-first"><span class="lang-en">Hanumān narrates the mission to Svayamprabhā</span><span class="lang-sep"> &middot; </span><span class="lang-mr">हनुमान स्वयंप्भाला मोहिमेची कथा सांगतो</span></span></span>
+</a>
+<a class="verse-link" href="sarga-053/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 53</span><span class="bl-mr lang-mr">सर्ग 53</span></span>
+  <span><span class="verse-first"><span class="lang-en">Svayamprabhā frees the monkeys; Aṅgada resolves to fast unto death</span><span class="lang-sep"> &middot; </span><span class="lang-mr">स्वयंप्भा वानरांना मुक्त करते; अंगद मृत्यूपर्यंत उपवासाचा निश्चय करतो</span></span></span>
+</a>
+<a class="verse-link" href="sarga-054/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 54</span><span class="bl-mr lang-mr">सर्ग 54</span></span>
+  <span><span class="verse-first"><span class="lang-en">Hanumān dissuades Aṅgada from seizing the kingdom</span><span class="lang-sep"> &middot; </span><span class="lang-mr">हनुमान अंगदाला राज्य बळकावण्यापासून परावृत्त करतो</span></span></span>
+</a>
+<a class="verse-link" href="sarga-055/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 55</span><span class="bl-mr lang-mr">सर्ग 55</span></span>
+  <span><span class="verse-first"><span class="lang-en">Aṅgada resolves not to return; the monkeys decide to fast unto death</span><span class="lang-sep"> &middot; </span><span class="lang-mr">अंगद परत न येण्याचा निश्चय करतो; वानर मृत्यूपर्यंत उपवास ठरवतात</span></span></span>
+</a>
+<a class="verse-link" href="sarga-056/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 56</span><span class="bl-mr lang-mr">सर्ग 56</span></span>
+  <span><span class="verse-first"><span class="lang-en">Sampāti sees Aṅgada and the monkeys; hears of Jaṭāyu&#x27;s death</span><span class="lang-sep"> &middot; </span><span class="lang-mr">संपाति अंगद आणि वानरांना पाहतो; जटायूच्या मृत्यूची बातमी ऐकतो</span></span></span>
+</a>
+<a class="verse-link" href="sarga-057/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 57</span><span class="bl-mr lang-mr">सर्ग 57</span></span>
+  <span><span class="verse-first"><span class="lang-en">Aṅgada relates Jaṭāyu&#x27;s combat with Rāvaṇa to Sampāti</span><span class="lang-sep"> &middot; </span><span class="lang-mr">अंगद संपातिला जटायूच्या रावणाशी झालेल्या युद्धाची कथा सांगतो</span></span></span>
+</a>
+<a class="verse-link" href="sarga-058/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 58</span><span class="bl-mr lang-mr">सर्ग 58</span></span>
+  <span><span class="verse-first"><span class="lang-en">Sampāti narrates his tale; saw Sītā carried to Laṅkā</span><span class="lang-sep"> &middot; </span><span class="lang-mr">संपाति आपली कथा सांगतो; सीतेला लंकेला नेलेले पाहिले</span></span></span>
+</a>
+<a class="verse-link" href="sarga-059/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 59</span><span class="bl-mr lang-mr">सर्ग 59</span></span>
+  <span><span class="verse-first"><span class="lang-en">Information brought by Supārśva, Sampāti&#x27;s son</span><span class="lang-sep"> &middot; </span><span class="lang-mr">संपातिचा पुत्र सुपार्श्व याने आणलेली माहिती</span></span></span>
+</a>
+<a class="verse-link" href="sarga-060/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 60</span><span class="bl-mr lang-mr">सर्ग 60</span></span>
+  <span><span class="verse-first"><span class="lang-en">Sampāti gives his past account</span><span class="lang-sep"> &middot; </span><span class="lang-mr">संपाति आपला पूर्ववृत्तांत देतो</span></span></span>
+</a>
+<a class="verse-link" href="sarga-061/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 61</span><span class="bl-mr lang-mr">सर्ग 61</span></span>
+  <span><span class="verse-first"><span class="lang-en">Sampāti&#x27;s confession — the flight toward the sun</span><span class="lang-sep"> &middot; </span><span class="lang-mr">संपातिची कबुली — सूर्यकडे उड्डाण</span></span></span>
+</a>
+<a class="verse-link" href="sarga-062/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 62</span><span class="bl-mr lang-mr">सर्ग 62</span></span>
+  <span><span class="verse-first"><span class="lang-en">Niśākara&#x27;s prophecy — the task foretold</span><span class="lang-sep"> &middot; </span><span class="lang-mr">निशाकरांची भविष्यवाणी — कार्याचे पूर्वकथन</span></span></span>
+</a>
+<a class="verse-link" href="sarga-063/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 63</span><span class="bl-mr lang-mr">सर्ग 63</span></span>
+  <span><span class="verse-first"><span class="lang-en">Sampāti regains his wings</span><span class="lang-sep"> &middot; </span><span class="lang-mr">संपातिला त्याचे पंख परत मिळतात</span></span></span>
+</a>
+<a class="verse-link" href="sarga-064/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 64</span><span class="bl-mr lang-mr">सर्ग 64</span></span>
+  <span><span class="verse-first"><span class="lang-en">At the ocean&#x27;s shore — Aṅgada&#x27;s challenge</span><span class="lang-sep"> &middot; </span><span class="lang-mr">समुद्रकिनारी — अंगदाचे आव्हान</span></span></span>
+</a>
+<a class="verse-link" href="sarga-065/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 65</span><span class="bl-mr lang-mr">सर्ग 65</span></span>
+  <span><span class="verse-first"><span class="lang-en">Measuring the leap — Jāmbavān turns to Hanumān</span><span class="lang-sep"> &middot; </span><span class="lang-mr">उडीचे मोजमाप — जांबवान् हनुमानाकडे वळतो</span></span></span>
+</a>
+<a class="verse-link" href="sarga-066/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 66</span><span class="bl-mr lang-mr">सर्ग 66</span></span>
+  <span><span class="verse-first"><span class="lang-en">Jāmbavān rouses Hanumān — the boons recalled</span><span class="lang-sep"> &middot; </span><span class="lang-mr">जांबवान् हनुमानाला जागे करतो — वरदानांची आठवण</span></span></span>
+</a>
+<a class="verse-link" href="sarga-067/index.html">
+  <span class="verse-num"><span class="bl-en lang-en">Sarga 67</span><span class="bl-mr lang-mr">सर्ग 67</span></span>
+  <span><span class="verse-first"><span class="lang-en">Hanumān&#x27;s vow and the ascent of Mahendra</span><span class="lang-sep"> &middot; </span><span class="lang-mr">हनुमानाची शपथ आणि महेंद्राची चढाई</span></span></span>
+</a>
+<div class="pagenav"><a href="../kanda-03-aranyakanda/index.html"><div class="lbl"><span class="lang-en">&larr; Previous kāṇḍa</span><span class="lang-sep"> &middot; </span><span class="lang-mr">&larr; मागील काण्ड</span></div><div><span class="lang-en">Araṇyakāṇḍa</span><span class="lang-sep"> &middot; </span><span class="lang-mr">अरण्यकाण्ड</span></div></a><a class="next" href="../kanda-05-sundarakanda/index.html"><div class="lbl"><span class="lang-en">Next kāṇḍa &rarr;</span><span class="lang-sep"> &middot; </span><span class="lang-mr">पुढील काण्ड &rarr;</span></div><div><span class="lang-en">Sundarakāṇḍa</span><span class="lang-sep"> &middot; </span><span class="lang-mr">सुन्दरकाण्ड</span></div></a></div>
+
+<div class="jayjay end deva">॥ श्रीरामजयम् ॥</div>
+<div class="footer"><span class="bl-en lang-en">Vālmīki Rāmāyaṇa Study &middot; a local library &mdash; works offline, no internet needed.</span><span class="bl-mr lang-mr">वाल्मीकि रामायण अभ्यास &middot; स्थानिक ग्रंथालय &mdash; ऑफलाइन चालते, इंटरनेट लागत नाही.</span></div>
+</div>
+
+<script>
+(function(){
+  var LANG_KEY = 'ramayana-lang';
+  function applyLang(l){
+    document.body.setAttribute('data-lang', l);
+    var btns = document.querySelectorAll('[data-setlang]');
+    for(var i = 0; i < btns.length; i++)
+      btns[i].classList.toggle('on', btns[i].getAttribute('data-setlang') === l);
+    try { localStorage.setItem(LANG_KEY, l); } catch(e) {}
+  }
+  var initLang = 'both';
+  try { initLang = localStorage.getItem(LANG_KEY) || 'both'; } catch(e) {}
+  applyLang(initLang);
+  document.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('[data-setlang]') : null;
+    if(b) applyLang(b.getAttribute('data-setlang'));
+  });
+})();
+</script>
+
+</body>
+</html>

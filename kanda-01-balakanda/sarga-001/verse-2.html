@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Rāmāyaṇa 1.1.2 — Bālakāṇḍa: “कोऽन्वस्मिन्सांप्रतं लोके गुणवान्कश्च वीर्यवान्।” — English and Marathi translation, word-by-word analysis and commentary. Rāmāyaṇa Study.">
+<title>Rāmāyaṇa 1.1.2 — Bālakāṇḍa</title>
+<style>:root{
+  --paper:#faf6ee; --ink:#2b241c; --muted:#6f6355;
+  --accent:#9a3b1e; --accent-soft:#f5e7d2; --card:#fffdf8;
+  --border:#e5d9c3; --gold:#a8791f;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:Georgia,'Times New Roman','Noto Serif Devanagari','Tiro Devanagari Sanskrit',serif;
+  line-height:1.7;font-size:17px}
+.deva{font-family:'Tiro Devanagari Sanskrit','Noto Sans Devanagari','Noto Serif Devanagari','Kokila','Mangal',serif}
+.wrap{max-width:780px;margin:0 auto;padding:1.25rem 1.25rem 4rem}
+a{color:var(--accent)}
+.apphead{display:flex;align-items:center;justify-content:space-between;gap:.6rem;
+  padding:.9rem 0;border-bottom:1px solid var(--border);margin-bottom:1.2rem}
+.apphead a.brand{text-decoration:none;color:var(--ink);font-weight:bold;font-size:1.1rem}
+.apphead a.brand span{color:var(--accent)}
+.topbar{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;
+  font-size:.95rem;margin-bottom:.6rem}
+.topbar .crumb{color:var(--muted);text-decoration:none}
+.topbar .crumb:hover{color:var(--accent)}
+.topbar .here{font-weight:bold}
+.speaker{display:inline-block;background:var(--accent-soft);color:var(--accent);
+  border-radius:20px;padding:.25rem 1rem;font-size:.95rem;margin-bottom:.8rem}
+.verse-block{background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:1.75rem 1.5rem;text-align:center;margin:1.5rem 0;box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.verse-deva{font-size:1.65rem;line-height:2.1;color:var(--ink)}
+.verse-iast{font-style:italic;color:var(--muted);margin-top:.9rem;line-height:1.9}
+.verse-trans{margin-top:1rem;padding-top:1rem;border-top:1px dashed var(--border);
+  font-size:1.05rem;text-align:left}
+.verse-vigraha{margin-top:.9rem;padding:.8rem 1rem;background:#f7f1e3;border-radius:8px;text-align:left}
+.verse-vigraha .lbl{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:.3rem}
+.verse-vigraha .deva{font-size:1.15rem;line-height:2}
+.vig-iast{font-style:italic;color:var(--muted);font-size:.9rem;margin-top:.3rem}
+.trans-label{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:.2rem}
+.lang-mr{margin-top:.7rem}
+body[data-lang="en"] .lang-mr{display:none}
+body[data-lang="mr"] .lang-en{display:none}
+body[data-lang="en"] .lang-sep,body[data-lang="mr"] .lang-sep{display:none}
+h2 .lang-mr,h3 .lang-mr{font-weight:normal}
+.langset{display:flex;gap:.25rem;background:var(--accent-soft);border-radius:20px;padding:.2rem}
+.langset button{border:0;background:transparent;border-radius:14px;padding:.25rem .7rem;
+  font-size:.8rem;cursor:pointer;color:var(--muted);font-family:inherit}
+.langset button.on{background:var(--card);color:var(--accent);font-weight:bold;
+  box-shadow:0 1px 3px rgba(0,0,0,.12)}
+h1{font-size:1.9rem;margin:.4rem 0 .2rem}
+h2{font-size:1.3rem;color:var(--accent);margin:2.2rem 0 .8rem;
+  padding-bottom:.3rem;border-bottom:2px solid var(--accent-soft)}
+.meta{color:var(--muted);font-size:.95rem}
+.themes{margin:0 0 1rem;padding-left:1.2rem}
+.themes li{margin:.3rem 0}
+.word{background:var(--card);border:1px solid var(--border);border-radius:10px;
+  padding:1rem 1.1rem;margin:0 0 .9rem}
+.word-head{display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap}
+.word-deva{font-size:1.35rem;font-weight:bold;color:var(--accent)}
+.word-iast{font-style:italic;color:var(--muted)}
+.word-grammar{display:inline-block;font-size:.8rem;background:var(--accent-soft);
+  color:#7a4a12;border-radius:20px;padding:.1rem .7rem;margin:.5rem 0}
+.word-meaning{margin:.4rem 0}
+.word-form{font-size:.85rem;color:var(--muted);font-style:italic}
+.word-usage{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:.7rem .9rem;margin-top:.7rem}
+.word-usage .deva{font-size:1.1rem}
+.usage-iast{font-style:italic;color:var(--muted);font-size:.92rem}
+.usage-meaning{font-size:.95rem}
+.commentary{background:var(--card);border:1px solid var(--border);border-radius:10px;
+  padding:1rem 1.2rem;margin:0 0 .9rem}
+.commentary .src{font-weight:bold;color:var(--accent);font-size:.95rem;
+  text-transform:uppercase;letter-spacing:.04em}
+.ch-card{display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:1.4rem;margin:0 0 1rem;text-decoration:none;color:var(--ink);
+  box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.ch-card:hover{border-color:var(--accent)}
+.ch-card h3{margin:0 0 .2rem;font-size:1.4rem;color:var(--accent)}
+.ch-card .deva{font-size:1.2rem;color:var(--muted)}
+.verse-link{display:flex;gap:1rem;align-items:baseline;background:var(--card);
+  border:1px solid var(--border);border-radius:10px;padding:.9rem 1.1rem;
+  margin:0 0 .7rem;text-decoration:none;color:var(--ink)}
+.verse-link:hover{border-color:var(--accent)}
+.verse-num{font-weight:bold;color:var(--accent);min-width:5.5rem;flex-shrink:0}
+.verse-first{font-size:1.05rem}
+.pagenav{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:2.5rem}
+.pagenav a{display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:10px;padding:.8rem 1rem;text-decoration:none;color:var(--ink)}
+.pagenav a:hover{border-color:var(--accent)}
+.pagenav .lbl{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.pagenav .next{text-align:right}
+.footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);
+  color:var(--muted);font-size:.85rem;text-align:center}
+.catch{font-size:1.25rem;color:var(--accent);margin:2.2rem 0 .7rem;
+  padding-bottom:.25rem;border-bottom:2px solid var(--accent-soft)}
+.recnote{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:.7rem .9rem;margin:1rem 0;font-size:.95rem}
+@media (max-width:600px){ .verse-deva{font-size:1.35rem} h1{font-size:1.5rem} }
+@media print{ .apphead,.pagenav{display:none} }
+.jayjay{text-align:center;color:var(--accent);font-size:1.2rem;letter-spacing:.02em;margin:.2rem 0 1.1rem}
+.jayjay.end{margin:2rem 0 1rem}
+.goto{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin:.9rem 0 .4rem;font-size:.92rem;color:var(--muted)}
+.goto select,.goto input{font:inherit;font-size:.92rem;padding:.2rem .5rem;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--ink)}
+.goto input{width:4.5rem}.goto button{font:inherit;font-size:.88rem;border:0;border-radius:14px;padding:.25rem .9rem;background:var(--accent);color:#fff;cursor:pointer}
+body[data-lang="both"] .goto .bl-mr{display:inline;margin:0}body[data-lang="both"] .goto .bl-mr::before{content:" / ";opacity:.6}
+body[data-lang="both"] .verse-num .bl-mr,body[data-lang="both"] .meta .bl-mr{display:inline;margin-top:0}
+body[data-lang="both"] .verse-num .bl-mr::before,body[data-lang="both"] .meta .bl-mr::before{content:" / ";font-weight:normal;opacity:.6}
+body[data-lang="both"] .tag .bl-mr,body[data-lang="both"] .toc a .bl-mr{display:inline;margin:0}
+body[data-lang="both"] .tag .bl-mr::before,body[data-lang="both"] .toc a .bl-mr::before{content:" / ";opacity:.6}
+body[data-lang="both"] .verse-link{flex-wrap:wrap;row-gap:.3rem}body[data-lang="both"] .verse-link .verse-num{min-width:0}
+body[data-lang="both"] .verse-link>span:last-child{flex:1 1 16rem}
+/*CSS-POLISH-2*/body[data-lang="both"] .bl-mr{display:block;margin-top:.12em}/*CSS-BLOCK*/
+/* verse-labels */
+.pillrow{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;justify-content:inherit;margin:0 0 .8rem}
+.pillrow .speaker,.pillrow .chandas{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:20px;padding:.25rem 1rem;font-size:.95rem;line-height:1.5;margin:0}
+.pillrow .lang-mr,.pillrow .lang-en{display:inline;margin:0;font-size:inherit;color:inherit}
+body[data-lang="en"] .pillrow .lang-mr{display:none}
+body[data-lang="mr"] .pillrow .lang-en{display:none}
+body[data-lang="en"] .pillrow .lang-sep,body[data-lang="mr"] .pillrow .lang-sep{display:none}
+</style>
+</head>
+<body data-lang="both">
+<div class="wrap">
+<div class="apphead">
+  <a class="brand" href="../../index.html"><span>&#x0950;</span> <span class="lang-en">Vālmīki Rāmāyaṇa Study</span><span class="lang-sep"> &middot; </span><span class="lang-mr">वाल्मीकि रामायण अभ्यास</span></a>
+  <div class="langset" role="group" aria-label="Language">
+    <button type="button" data-setlang="en">EN</button><button type="button" data-setlang="both" class="on">EN + मराठी</button><button type="button" data-setlang="mr">मराठी</button>
+  </div>
+</div>
+<div class="jayjay deva">॥ श्रीरामजयम् ॥</div>
+
+<div class="topbar">
+  <a class="crumb" href="../../index.html"><span class="lang-en">Vālmīki Rāmāyaṇa</span><span class="lang-sep"> &middot; </span><span class="lang-mr">वाल्मीकि रामायण</span></a><span>&rsaquo;</span>
+  <a class="crumb" href="../index.html"><span class="lang-en">Bālakāṇḍa</span><span class="lang-sep"> &middot; </span><span class="lang-mr">बालकाण्ड</span></a><span>&rsaquo;</span>
+  <a class="crumb" href="index.html">Sarga 1</a><span>&rsaquo;</span>
+  <span class="here"><span class="lang-en">Verse 1.1.2</span><span class="lang-sep"> &middot; </span><span class="lang-mr">श्लोक 1.1.2</span></span>
+</div>
+<h1><span class="bl-en lang-en">Verse 1.1.2</span><span class="bl-mr lang-mr">श्लोक 1.1.2</span></h1>
+<p class="meta">Bālakāṇḍa &middot; बालकाण्डम् &middot; Sarga 1</p>
+<div class="pillrow"><span class="speaker"><span class="lang-mr"><span class="deva">वाल्मीकिः</span></span><span class="lang-sep"> &middot; </span><span class="lang-en">Vālmīki (questioner)</span></span><span class="chandas"><span class="lang-mr">छंद &middot; <span class="deva">अनुष्टुभ्</span></span><span class="lang-sep"> &middot; </span><span class="lang-en">Chandas &middot; Anuṣṭubh</span></span></div>
+<div class="verse-block">
+  <div class="deva verse-deva">कोऽन्वस्मिन्सांप्रतं लोके गुणवान्कश्च वीर्यवान्।<br>धर्मज्ञश्च कृतज्ञश्च सत्यवाक्यो दृढव्रतः॥२॥</div>
+  <div class="verse-iast">ko &#x27;nv asmin sāṃprataṃ loke guṇavān kaś ca vīryavān.<br>dharmajñaś ca kṛtajñaś ca satyavākyo dṛḍhavrataḥ..2..</div>
+  <div class="verse-vigraha"><div class="lbl">&#x0938;&#x0928;&#x094d;&#x0927;&#x093f;&#x0935;&#x093f;&#x0917;&#x094d;&#x0930;&#x0939; &middot; sandhi-vigraha (word by word)</div><div class="deva">कः अनु अस्मिन् सांप्रतम् लोके गुणवान् कः च वीर्यवान्।<br>धर्मज्ञः च कृतज्ञः च सत्यवाक्यः दृढव्रतः॥</div><div class="vig-iast">kaḥ anu asmin sāṃpratam loke guṇavān kaḥ ca vīryavān.<br>dharmajñaḥ ca kṛtajñaḥ ca satyavākyaḥ dṛḍhavrataḥ..</div></div>
+  <div class="verse-vigraha"><div class="lbl">अन्वय · anvaya (prose order)</div><div class="deva">कः अनु अस्मिन् सांप्रतम् लोके गुणवान् कः च वीर्यवान् धर्मज्ञः च कृतज्ञः च सत्यवाक्यः दृढव्रतः (अस्ति) ।</div><div class="vig-iast">kaḥ anu asmin sāmpratam loke guṇavān kaḥ ca vīryavān dharmajñaḥ ca kṛtajñaḥ ca satyavākyaḥ dṛḍhavrataḥ (asti) ।</div></div>
+  <div class="verse-trans"><div class="lang-en"><div class="trans-label">English</div><p>Who, indeed, in this world at the present time is endowed with virtues, and who is valiant? Who knows dharma and is grateful, whose word is truth and whose vow is firm?</p></div><div class="lang-mr"><div class="trans-label">मराठी</div><p>या जगात सध्या खरोखरच कोण गुणांनी युक्त आहे आणि कोण पराक्रमी आहे? धर्म जाणणारा आणि कृतज्ञ असा कोण? सत्यवाणी असलेला आणि दृढव्रत असा कोण?</p></div></div>
+</div>
+
+<h2><span class="bl-en lang-en">Word by word</span><span class="bl-mr lang-mr">शब्दार्थ</span></h2>
+
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">कः</span>
+    <span class="word-iast">kaḥ</span>
+  </div>
+  <div><span class="word-grammar">interrogative pronoun, masculine nominative singular (किम्)</span></div>
+  <div class="word-form">In this verse: कोऽनु (कः + अनु, visarga dropped with avagraha)</div>
+  <p class="word-meaning lang-en">who</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>कोण</p>
+  <div class="word-usage">
+    <div class="deva">कः सः पुरुषो यो धर्मं रक्षति।</div>
+    <div class="usage-iast">kaḥ saḥ puruṣo yo dharmaṃ rakṣati.</div>
+    <div class="usage-meaning lang-en">Who is that man who protects dharma?</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>तो पुरुष कोण जो धर्माचे रक्षण करतो?</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">अनु</span>
+    <span class="word-iast">anu</span>
+  </div>
+  <div><span class="word-grammar">indeclinable particle — emphasises and sharpens the question</span></div>
+  <div class="word-form">In this verse: कोऽनु (कः + अनु)</div>
+  <p class="word-meaning lang-en">indeed, pray (intensifying the question)</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>खरोखरच, तर (प्रश्नाला भर देणारा अव्यय)</p>
+  <div class="word-usage">
+    <div class="deva">कोऽनु न जानाति रामं सीतापतिम्।</div>
+    <div class="usage-iast">ko &#x27;nu na jānāti rāmaṃ sītāpatim.</div>
+    <div class="usage-meaning lang-en">Who indeed does not know Rāma, Sītā&#x27;s husband?</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>सीतापती रामांना कोण खरोखरच ओळखत नाही?</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">अस्मिन्</span>
+    <span class="word-iast">asmin</span>
+  </div>
+  <div><span class="word-grammar">demonstrative pronoun इदम्, masculine/neuter locative singular</span></div>
+  <div class="word-form">In this verse: अस्मिन् (in कोऽन्वस्मिन्)</div>
+  <p class="word-meaning lang-en">in this</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>या (मध्ये)</p>
+  <div class="word-usage">
+    <div class="deva">अस्मिन् युगे धर्मः क्षीयते।</div>
+    <div class="usage-iast">asmin yuge dharmaḥ kṣīyate.</div>
+    <div class="usage-meaning lang-en">In this age dharma declines.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>या युगात धर्म क्षीण होतो.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">सांप्रतम्</span>
+    <span class="word-iast">sāṃpratam</span>
+  </div>
+  <div><span class="word-grammar">adverb (from संप्रति)</span></div>
+  
+  <p class="word-meaning lang-en">at the present time, now, currently</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>सध्या, आजकाल</p>
+  <div class="word-usage">
+    <div class="deva">सांप्रतं कः सत्यं वदति।</div>
+    <div class="usage-iast">sāṃprataṃ kaḥ satyaṃ vadati.</div>
+    <div class="usage-meaning lang-en">Who speaks the truth nowadays?</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>आजकाल सत्य कोण बोलतो?</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">लोके</span>
+    <span class="word-iast">loke</span>
+  </div>
+  <div><span class="word-grammar">noun लोक, masculine, locative singular</span></div>
+  
+  <p class="word-meaning lang-en">in the world</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>जगात</p>
+  <div class="word-usage">
+    <div class="deva">लोके ख्यातोऽयं महात्मा।</div>
+    <div class="usage-iast">loke khyāto &#x27;yaṃ mahātmā.</div>
+    <div class="usage-meaning lang-en">This great soul is famed in the world.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>हा महात्मा जगात प्रसिद्ध आहे.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">गुणवान्</span>
+    <span class="word-iast">guṇavān</span>
+  </div>
+  <div><span class="word-grammar">adjective, masculine nominative singular (गुण + मतुप्)</span></div>
+  <div class="word-form">In this verse: गुणवान् (गुणवान्कश्च = गुणवान् + कः + च)</div>
+  <p class="word-meaning lang-en">endowed with virtues, virtuous</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>गुणांनी युक्त, गुणवान</p>
+  <div class="word-usage">
+    <div class="deva">गुणवान् पुरुषः सर्वत्र पूज्यते।</div>
+    <div class="usage-iast">guṇavān puruṣaḥ sarvatra pūjyate.</div>
+    <div class="usage-meaning lang-en">A virtuous man is honoured everywhere.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>गुणवान पुरुष सर्वत्र पूजला जातो.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">कश्च</span>
+    <span class="word-iast">kaś ca</span>
+  </div>
+  <div><span class="word-grammar">कः (nom. sg.) + च (and); क्→श् by sandhi before च</span></div>
+  <div class="word-form">In this verse: कश्च (कः + च)</div>
+  <p class="word-meaning lang-en">and who</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>आणि कोण</p>
+  <div class="word-usage">
+    <div class="deva">कश्चात्र वीर्यवानस्ति।</div>
+    <div class="usage-iast">kaś cātra vīryavān asti.</div>
+    <div class="usage-meaning lang-en">And who here is valiant?</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>आणि येथे पराक्रमी कोण आहे?</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">वीर्यवान्</span>
+    <span class="word-iast">vīryavān</span>
+  </div>
+  <div><span class="word-grammar">adjective, masculine nominative singular (वीर्य + मतुप्)</span></div>
+  
+  <p class="word-meaning lang-en">valiant, heroic, full of prowess</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>पराक्रमी, वीर्यवान</p>
+  <div class="word-usage">
+    <div class="deva">वीर्यवान् क्षत्रियो धर्मं रक्षति।</div>
+    <div class="usage-iast">vīryavān kṣatriyo dharmaṃ rakṣati.</div>
+    <div class="usage-meaning lang-en">The valiant warrior protects dharma.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>पराक्रमी क्षत्रिय धर्माचे रक्षण करतो.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">धर्मज्ञः</span>
+    <span class="word-iast">dharmajñaḥ</span>
+  </div>
+  <div><span class="word-grammar">compound noun (धर्म-ज्ञ, &#x27;knower&#x27;), masculine nominative singular</span></div>
+  <div class="word-form">In this verse: धर्मज्ञश्च (धर्मज्ञः + च)</div>
+  <p class="word-meaning lang-en">knower of dharma</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>धर्म जाणणारा</p>
+  <div class="word-usage">
+    <div class="deva">धर्मज्ञो राजा प्रजाः पालयति।</div>
+    <div class="usage-iast">dharmajño rājā prajāḥ pālayati.</div>
+    <div class="usage-meaning lang-en">The king who knows dharma protects his subjects.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>धर्म जाणणारा राजा प्रजांचे पालन करतो.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">कृतज्ञः</span>
+    <span class="word-iast">kṛtajñaḥ</span>
+  </div>
+  <div><span class="word-grammar">compound adjective (कृत-ज्ञ, &#x27;knowing what was done&#x27;), masculine nominative singular</span></div>
+  <div class="word-form">In this verse: कृतज्ञश्च (कृतज्ञः + च)</div>
+  <p class="word-meaning lang-en">grateful; one who remembers favours done to him</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>कृतज्ञ, उपकार स्मरणारा</p>
+  <div class="word-usage">
+    <div class="deva">कृतज्ञः सदा सुखं लभते।</div>
+    <div class="usage-iast">kṛtajñaḥ sadā sukhaṃ labhate.</div>
+    <div class="usage-meaning lang-en">The grateful one always finds happiness.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>कृतज्ञ माणूस नेहमी सुख मिळवतो.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">सत्यवाक्यः</span>
+    <span class="word-iast">satyavākyaḥ</span>
+  </div>
+  <div><span class="word-grammar">bahuvrīhi compound (सत्य-वाक्य), masculine nominative singular — &#x27;whose speech is truth&#x27;</span></div>
+  <div class="word-form">In this verse: सत्यवाक्यो (सत्यवाक्यः + दृढव्रतः, visarga→ओ)</div>
+  <p class="word-meaning lang-en">truthful; one whose word is truth</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>सत्यवाणी असलेला</p>
+  <div class="word-usage">
+    <div class="deva">सत्यवाक्यो नरः कदापि न वञ्च्यते।</div>
+    <div class="usage-iast">satyavākyo naraḥ kadāpi na vañcyate.</div>
+    <div class="usage-meaning lang-en">A truthful man is never deceived.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>सत्यवाणी माणूस कधीही फसवला जात नाही.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">दृढव्रतः</span>
+    <span class="word-iast">dṛḍhavrataḥ</span>
+  </div>
+  <div><span class="word-grammar">bahuvrīhi compound (दृढ-व्रत), masculine nominative singular — &#x27;whose vow is firm&#x27;</span></div>
+  
+  <p class="word-meaning lang-en">firm in resolve, steadfast in vows</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>दृढव्रत असलेला, निश्चयी</p>
+  <div class="word-usage">
+    <div class="deva">दृढव्रतो भीष्मो न चचाल।</div>
+    <div class="usage-iast">dṛḍhavrato bhīṣmo na cacāla.</div>
+    <div class="usage-meaning lang-en">The firm-vowed Bhīṣma did not waver.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>दृढव्रत भीष्म डगमगले नाहीत.</div>
+  </div>
+</article>
+
+<h2><span class="bl-en lang-en">Spiritual meaning</span><span class="bl-mr lang-mr">आध्यात्मिक अर्थ</span></h2>
+<div class="lang-en"><div class="trans-label">English</div><p>Vālmīki does not ask &#x27;who is powerful?&#x27; but &#x27;who is good?&#x27; — virtue comes before valour. The guṇas he seeks are the blueprint of the ideal human: excellence of character, the courage to act, knowledge of dharma, gratitude, truthfulness of speech, firmness of resolve. And &#x27;sāṃpratam&#x27; — now, in this present world — insists the ideal is not a myth of the past but a living possibility.</p></div><div class="lang-mr"><div class="trans-label">मराठी</div><p>वाल्मीकी &#x27;कोण बलवान आहे?&#x27; असे विचारत नाहीत, तर &#x27;कोण सद्गुणी आहे?&#x27; असे विचारतात — पराक्रमापेक्षा सद्गुण प्रथम. ते शोधत असलेले गुण आदर्श मानवाचे रूपरेखा आहेत: चारित्र्याची श्रेष्ठता, कृतीचे धैर्य, धर्मज्ञान, कृतज्ञता, वाणीचे सत्य, निश्चयाची दृढता. आणि &#x27;सांप्रतम्&#x27; — सध्या, या जगात — हा शब्द आग्रह धरतो की आदर्श हा भूतकाळातील मिथक नसून जिवंत शक्यता आहे.</p></div>
+
+<h2><span class="bl-en lang-en">Commentaries</span><span class="bl-mr lang-mr">टीका</span></h2>
+<div class="commentary"><div class="src">Govindarāja (ṭīkākāra)</div><div class="lang-en"><div class="trans-label">English</div><p>Govindarāja takes guṇavān as the sāmānya — the general quality — and the remaining guṇas as its viśeṣas, its particular limbs: guṇa here means śaurya, audārya and the like, while vīrya is the power to put them into effect. The question is thus a śāstrīya lakṣaṇa — a definition by genus and differentia, the way a śāstra defines its subject.</p></div><div class="lang-mr"><div class="trans-label">मराठी</div><p>गोविंदराजांच्या मते गुणवान् हे सामान्य — सर्वसाधारण गुण — आणि उरलेले गुण हे त्याचे विशेष, त्याचे अंगभूत भाग आहेत: गुण म्हणजे शौर्य, औदार्य इत्यादी, तर वीर्य म्हणजे ते प्रत्यक्षात आणण्याची शक्ती. हा प्रश्न म्हणजे शास्त्रीय लक्षण — जाति आणि भेदक लक्षणांनी केलेली विषयाची व्याख्या.</p></div></div><div class="commentary"><div class="src">Kataka (Amṛtakaṭaka)</div><div class="lang-en"><div class="trans-label">English</div><p>Kataka dwells on sāṃpratam — &#x27;at the present time&#x27;. Vālmīki does not ask about the heroes of old; he wants a living exemplar whom men can see and follow. That is why Nārada will answer not with legend but with Rāma — a contemporary king of Ayodhyā.</p></div><div class="lang-mr"><div class="trans-label">मराठी</div><p>कटक &#x27;सांप्रतम्&#x27; — &#x27;सध्या&#x27; या शब्दावर भर देतात. वाल्मीकी जुन्या नायकांबद्दल विचारत नाहीत; त्यांना जिवंत आदर्श हवा आहे, ज्याला लोक पाहू आणि अनुसरू शकतील. म्हणूनच नारद आख्यायिकेने नव्हे, तर रामाने — अयोध्येच्या समकालीन राजाने — उत्तर देतील.</p></div></div>
+
+<div class="pagenav"><a href="verse-1.html"><div class="lbl"><span class="bl-en lang-en">← Previous</span><span class="bl-mr lang-mr">← मागील</span></div><div>Verse 1.1.1</div></a><a class="next" href="verse-3.html"><div class="lbl"><span class="bl-en lang-en">Next →</span><span class="bl-mr lang-mr">पुढील →</span></div><div>Verse 1.1.3</div></a></div>
+
+<div class="jayjay end deva">॥ श्रीरामजयम् ॥</div>
+<div class="footer"><span class="bl-en lang-en">Vālmīki Rāmāyaṇa Study &middot; a local library &mdash; works offline, no internet needed.</span><span class="bl-mr lang-mr">वाल्मीकि रामायण अभ्यास &middot; स्थानिक ग्रंथालय &mdash; ऑफलाइन चालते, इंटरनेट लागत नाही.</span></div>
+</div>
+
+<script>
+(function(){
+  var LANG_KEY = 'ramayana-lang';
+  function applyLang(l){
+    document.body.setAttribute('data-lang', l);
+    var btns = document.querySelectorAll('[data-setlang]');
+    for(var i = 0; i < btns.length; i++)
+      btns[i].classList.toggle('on', btns[i].getAttribute('data-setlang') === l);
+    try { localStorage.setItem(LANG_KEY, l); } catch(e) {}
+  }
+  var initLang = 'both';
+  try { initLang = localStorage.getItem(LANG_KEY) || 'both'; } catch(e) {}
+  applyLang(initLang);
+  document.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('[data-setlang]') : null;
+    if(b) applyLang(b.getAttribute('data-setlang'));
+  });
+})();
+</script>
+
+</body>
+</html>

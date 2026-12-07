@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Rāmāyaṇa 1.5.3 — Bālakāṇḍa: “इक्ष्वाकूणामिदं तेषां राज्ञां वंशे महात्मनाम्।” — English and Marathi translation, word-by-word analysis and commentary. Rāmāyaṇa Study.">
+<title>Rāmāyaṇa 1.5.3 — Bālakāṇḍa</title>
+<style>:root{
+  --paper:#faf6ee; --ink:#2b241c; --muted:#6f6355;
+  --accent:#9a3b1e; --accent-soft:#f5e7d2; --card:#fffdf8;
+  --border:#e5d9c3; --gold:#a8791f;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:Georgia,'Times New Roman','Noto Serif Devanagari','Tiro Devanagari Sanskrit',serif;
+  line-height:1.7;font-size:17px}
+.deva{font-family:'Tiro Devanagari Sanskrit','Noto Sans Devanagari','Noto Serif Devanagari','Kokila','Mangal',serif}
+.wrap{max-width:780px;margin:0 auto;padding:1.25rem 1.25rem 4rem}
+a{color:var(--accent)}
+.apphead{display:flex;align-items:center;justify-content:space-between;gap:.6rem;
+  padding:.9rem 0;border-bottom:1px solid var(--border);margin-bottom:1.2rem}
+.apphead a.brand{text-decoration:none;color:var(--ink);font-weight:bold;font-size:1.1rem}
+.apphead a.brand span{color:var(--accent)}
+.topbar{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;
+  font-size:.95rem;margin-bottom:.6rem}
+.topbar .crumb{color:var(--muted);text-decoration:none}
+.topbar .crumb:hover{color:var(--accent)}
+.topbar .here{font-weight:bold}
+.speaker{display:inline-block;background:var(--accent-soft);color:var(--accent);
+  border-radius:20px;padding:.25rem 1rem;font-size:.95rem;margin-bottom:.8rem}
+.verse-block{background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:1.75rem 1.5rem;text-align:center;margin:1.5rem 0;box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.verse-deva{font-size:1.65rem;line-height:2.1;color:var(--ink)}
+.verse-iast{font-style:italic;color:var(--muted);margin-top:.9rem;line-height:1.9}
+.verse-trans{margin-top:1rem;padding-top:1rem;border-top:1px dashed var(--border);
+  font-size:1.05rem;text-align:left}
+.verse-vigraha{margin-top:.9rem;padding:.8rem 1rem;background:#f7f1e3;border-radius:8px;text-align:left}
+.verse-vigraha .lbl{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:.3rem}
+.verse-vigraha .deva{font-size:1.15rem;line-height:2}
+.vig-iast{font-style:italic;color:var(--muted);font-size:.9rem;margin-top:.3rem}
+.trans-label{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:.2rem}
+.lang-mr{margin-top:.7rem}
+body[data-lang="en"] .lang-mr{display:none}
+body[data-lang="mr"] .lang-en{display:none}
+body[data-lang="en"] .lang-sep,body[data-lang="mr"] .lang-sep{display:none}
+h2 .lang-mr,h3 .lang-mr{font-weight:normal}
+.langset{display:flex;gap:.25rem;background:var(--accent-soft);border-radius:20px;padding:.2rem}
+.langset button{border:0;background:transparent;border-radius:14px;padding:.25rem .7rem;
+  font-size:.8rem;cursor:pointer;color:var(--muted);font-family:inherit}
+.langset button.on{background:var(--card);color:var(--accent);font-weight:bold;
+  box-shadow:0 1px 3px rgba(0,0,0,.12)}
+h1{font-size:1.9rem;margin:.4rem 0 .2rem}
+h2{font-size:1.3rem;color:var(--accent);margin:2.2rem 0 .8rem;
+  padding-bottom:.3rem;border-bottom:2px solid var(--accent-soft)}
+.meta{color:var(--muted);font-size:.95rem}
+.themes{margin:0 0 1rem;padding-left:1.2rem}
+.themes li{margin:.3rem 0}
+.word{background:var(--card);border:1px solid var(--border);border-radius:10px;
+  padding:1rem 1.1rem;margin:0 0 .9rem}
+.word-head{display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap}
+.word-deva{font-size:1.35rem;font-weight:bold;color:var(--accent)}
+.word-iast{font-style:italic;color:var(--muted)}
+.word-grammar{display:inline-block;font-size:.8rem;background:var(--accent-soft);
+  color:#7a4a12;border-radius:20px;padding:.1rem .7rem;margin:.5rem 0}
+.word-meaning{margin:.4rem 0}
+.word-form{font-size:.85rem;color:var(--muted);font-style:italic}
+.word-usage{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:.7rem .9rem;margin-top:.7rem}
+.word-usage .deva{font-size:1.1rem}
+.usage-iast{font-style:italic;color:var(--muted);font-size:.92rem}
+.usage-meaning{font-size:.95rem}
+.commentary{background:var(--card);border:1px solid var(--border);border-radius:10px;
+  padding:1rem 1.2rem;margin:0 0 .9rem}
+.commentary .src{font-weight:bold;color:var(--accent);font-size:.95rem;
+  text-transform:uppercase;letter-spacing:.04em}
+.ch-card{display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:1.4rem;margin:0 0 1rem;text-decoration:none;color:var(--ink);
+  box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.ch-card:hover{border-color:var(--accent)}
+.ch-card h3{margin:0 0 .2rem;font-size:1.4rem;color:var(--accent)}
+.ch-card .deva{font-size:1.2rem;color:var(--muted)}
+.verse-link{display:flex;gap:1rem;align-items:baseline;background:var(--card);
+  border:1px solid var(--border);border-radius:10px;padding:.9rem 1.1rem;
+  margin:0 0 .7rem;text-decoration:none;color:var(--ink)}
+.verse-link:hover{border-color:var(--accent)}
+.verse-num{font-weight:bold;color:var(--accent);min-width:5.5rem;flex-shrink:0}
+.verse-first{font-size:1.05rem}
+.pagenav{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:2.5rem}
+.pagenav a{display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:10px;padding:.8rem 1rem;text-decoration:none;color:var(--ink)}
+.pagenav a:hover{border-color:var(--accent)}
+.pagenav .lbl{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.pagenav .next{text-align:right}
+.footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);
+  color:var(--muted);font-size:.85rem;text-align:center}
+.catch{font-size:1.25rem;color:var(--accent);margin:2.2rem 0 .7rem;
+  padding-bottom:.25rem;border-bottom:2px solid var(--accent-soft)}
+.recnote{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:.7rem .9rem;margin:1rem 0;font-size:.95rem}
+@media (max-width:600px){ .verse-deva{font-size:1.35rem} h1{font-size:1.5rem} }
+@media print{ .apphead,.pagenav{display:none} }
+.jayjay{text-align:center;color:var(--accent);font-size:1.2rem;letter-spacing:.02em;margin:.2rem 0 1.1rem}
+.jayjay.end{margin:2rem 0 1rem}
+.goto{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin:.9rem 0 .4rem;font-size:.92rem;color:var(--muted)}
+.goto select,.goto input{font:inherit;font-size:.92rem;padding:.2rem .5rem;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--ink)}
+.goto input{width:4.5rem}.goto button{font:inherit;font-size:.88rem;border:0;border-radius:14px;padding:.25rem .9rem;background:var(--accent);color:#fff;cursor:pointer}
+body[data-lang="both"] .goto .bl-mr{display:inline;margin:0}body[data-lang="both"] .goto .bl-mr::before{content:" / ";opacity:.6}
+body[data-lang="both"] .verse-num .bl-mr,body[data-lang="both"] .meta .bl-mr{display:inline;margin-top:0}
+body[data-lang="both"] .verse-num .bl-mr::before,body[data-lang="both"] .meta .bl-mr::before{content:" / ";font-weight:normal;opacity:.6}
+body[data-lang="both"] .tag .bl-mr,body[data-lang="both"] .toc a .bl-mr{display:inline;margin:0}
+body[data-lang="both"] .tag .bl-mr::before,body[data-lang="both"] .toc a .bl-mr::before{content:" / ";opacity:.6}
+body[data-lang="both"] .verse-link{flex-wrap:wrap;row-gap:.3rem}body[data-lang="both"] .verse-link .verse-num{min-width:0}
+body[data-lang="both"] .verse-link>span:last-child{flex:1 1 16rem}
+/*CSS-POLISH-2*/body[data-lang="both"] .bl-mr{display:block;margin-top:.12em}/*CSS-BLOCK*/
+/* verse-labels */
+.pillrow{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;justify-content:inherit;margin:0 0 .8rem}
+.pillrow .speaker,.pillrow .chandas{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:20px;padding:.25rem 1rem;font-size:.95rem;line-height:1.5;margin:0}
+.pillrow .lang-mr,.pillrow .lang-en{display:inline;margin:0;font-size:inherit;color:inherit}
+body[data-lang="en"] .pillrow .lang-mr{display:none}
+body[data-lang="mr"] .pillrow .lang-en{display:none}
+body[data-lang="en"] .pillrow .lang-sep,body[data-lang="mr"] .pillrow .lang-sep{display:none}
+</style>
+</head>
+<body data-lang="both">
+<div class="wrap">
+<div class="apphead">
+  <a class="brand" href="../../index.html"><span>&#x0950;</span> <span class="lang-en">Vālmīki Rāmāyaṇa Study</span><span class="lang-sep"> &middot; </span><span class="lang-mr">वाल्मीकि रामायण अभ्यास</span></a>
+  <div class="langset" role="group" aria-label="Language">
+    <button type="button" data-setlang="en">EN</button><button type="button" data-setlang="both" class="on">EN + मराठी</button><button type="button" data-setlang="mr">मराठी</button>
+  </div>
+</div>
+<div class="jayjay deva">॥ श्रीरामजयम् ॥</div>
+
+<div class="topbar">
+  <a class="crumb" href="../../index.html"><span class="lang-en">Vālmīki Rāmāyaṇa</span><span class="lang-sep"> &middot; </span><span class="lang-mr">वाल्मीकि रामायण</span></a><span>&rsaquo;</span>
+  <a class="crumb" href="../index.html"><span class="lang-en">Bālakāṇḍa</span><span class="lang-sep"> &middot; </span><span class="lang-mr">बालकाण्ड</span></a><span>&rsaquo;</span>
+  <a class="crumb" href="index.html">Sarga 5</a><span>&rsaquo;</span>
+  <span class="here"><span class="lang-en">Verse 1.5.3</span><span class="lang-sep"> &middot; </span><span class="lang-mr">श्लोक 1.5.3</span></span>
+</div>
+<h1><span class="bl-en lang-en">Verse 1.5.3</span><span class="bl-mr lang-mr">श्लोक 1.5.3</span></h1>
+<p class="meta">Bālakāṇḍa &middot; बालकाण्डम् &middot; Sarga 5</p>
+<div class="pillrow"><span class="speaker"><span class="lang-mr"><span class="deva">वाल्मीकिः</span></span><span class="lang-sep"> &middot; </span><span class="lang-en">Vālmīki</span></span><span class="chandas"><span class="lang-mr">छंद &middot; <span class="deva">अनुष्टुभ्</span></span><span class="lang-sep"> &middot; </span><span class="lang-en">Chandas &middot; Anuṣṭubh</span></span></div>
+<div class="verse-block">
+  <div class="deva verse-deva">इक्ष्वाकूणामिदं तेषां राज्ञां वंशे महात्मनाम्।<br>महदुत्पन्नमाख्यानं रामायणमिति श्रुतम्॥३॥</div>
+  <div class="verse-iast">ikṣvākūṇām idaṃ teṣāṃ rājñāṃ vaṃśe mahātmanām.<br>mahad utpannam ākhyānaṃ rāmāyaṇam iti śrutam..3..</div>
+  <div class="verse-vigraha"><div class="lbl">&#x0938;&#x0928;&#x094d;&#x0927;&#x093f;&#x0935;&#x093f;&#x0917;&#x094d;&#x0930;&#x0939; &middot; sandhi-vigraha (word by word)</div><div class="deva">इक्ष्वाकूणाम् इदम् तेषाम् राज्ञाम् वंशे महात्मनाम्।<br>महत् उत्पन्नम् आख्यानम् रामायणम् इति श्रुतम्॥</div><div class="vig-iast">ikṣvākūṇām idam teṣām rājñām vaṃśe mahātmanām.<br>mahat utpannam ākhyānam rāmāyaṇam iti śrutam..</div></div>
+  <div class="verse-vigraha"><div class="lbl">अन्वय · anvaya (prose order)</div><div class="deva">तेषाम् महात्मनाम् इक्ष्वाकूणाम् राज्ञाम् वंशे इदम् महत् आख्यानम् रामायणम् इति श्रुतम् उत्पन्नम् ।</div><div class="vig-iast">teṣām mahātmanām ikṣvākūṇām rājñām vaṃśe idam mahat ākhyānam rāmāyaṇam iti śrutam utpannam ।</div></div>
+  <div class="verse-trans"><div class="lang-en"><div class="trans-label">English</div><p>In the line of those great-souled kings, the Ikṣvākus, arose the great epic, celebrated as the Rāmāyaṇa.</p></div><div class="lang-mr"><div class="trans-label">मराठी</div><p>त्या महात्मा राजांच्या, इक्ष्वाकूंच्या वंशात महान आख्यान उत्पन्न झाले, रामायण म्हणून प्रसिद्ध.</p></div></div>
+</div>
+
+<h2><span class="bl-en lang-en">Word by word</span><span class="bl-mr lang-mr">शब्दार्थ</span></h2>
+
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">इक्ष्वाकूणाम्</span>
+    <span class="word-iast">ikṣvākūṇām</span>
+  </div>
+  <div><span class="word-grammar">proper noun इक्ष्वाकु, masculine genitive plural</span></div>
+  <div class="word-form">In this verse: इक्ष्वाकूणामिदं (इक्ष्वाकूणाम् + इदम्)</div>
+  <p class="word-meaning lang-en">of the Ikṣvākus</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>इक्ष्वाकूंच्या</p>
+  <div class="word-usage">
+    <div class="deva">इक्ष्वाकूणामिदम्।</div>
+    <div class="usage-iast">ikṣvākūṇām idam.</div>
+    <div class="usage-meaning lang-en">Of the Ikṣvākus, this.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>इक्ष्वाकूंचे, हे.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">इदम्</span>
+    <span class="word-iast">idam</span>
+  </div>
+  <div><span class="word-grammar">pronoun इदम्, neuter nominative singular</span></div>
+  
+  <p class="word-meaning lang-en">this</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>हे</p>
+  <div class="word-usage">
+    <div class="deva">इदं तेषाम्।</div>
+    <div class="usage-iast">idaṃ teṣām.</div>
+    <div class="usage-meaning lang-en">This, of them.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>हे, त्यांचे.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">तेषाम्</span>
+    <span class="word-iast">teṣām</span>
+  </div>
+  <div><span class="word-grammar">pronoun तद्, masculine genitive plural</span></div>
+  
+  <p class="word-meaning lang-en">of those</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>त्यांच्या</p>
+  <div class="word-usage">
+    <div class="deva">तेषां राज्ञाम्।</div>
+    <div class="usage-iast">teṣāṃ rājñām.</div>
+    <div class="usage-meaning lang-en">Of those kings.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>त्या राजांच्या.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">राज्ञाम्</span>
+    <span class="word-iast">rājñām</span>
+  </div>
+  <div><span class="word-grammar">noun राजन्, masculine genitive plural</span></div>
+  
+  <p class="word-meaning lang-en">of kings</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>राजांच्या</p>
+  <div class="word-usage">
+    <div class="deva">राज्ञां वंशे।</div>
+    <div class="usage-iast">rājñāṃ vaṃśe.</div>
+    <div class="usage-meaning lang-en">In the kings&#x27; race.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>राजांच्या वंशात.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">वंशे</span>
+    <span class="word-iast">vaṃśe</span>
+  </div>
+  <div><span class="word-grammar">noun वंश (race), masculine locative singular</span></div>
+  
+  <p class="word-meaning lang-en">in the race</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>वंशात</p>
+  <div class="word-usage">
+    <div class="deva">वंशे उत्पन्नम्।</div>
+    <div class="usage-iast">vaṃśe utpannam.</div>
+    <div class="usage-meaning lang-en">Arisen in the race.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>वंशात उत्पन्न.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">महात्मनाम्</span>
+    <span class="word-iast">mahātmanām</span>
+  </div>
+  <div><span class="word-grammar">compound (महत्-आत्मन्), masculine genitive plural</span></div>
+  
+  <p class="word-meaning lang-en">of the great-souled</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>महात्म्यांच्या</p>
+  <div class="word-usage">
+    <div class="deva">महात्मनां राज्ञाम्।</div>
+    <div class="usage-iast">mahātmanāṃ rājñām.</div>
+    <div class="usage-meaning lang-en">Of the noble kings.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>उदार राजांच्या.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">महत्</span>
+    <span class="word-iast">mahat</span>
+  </div>
+  <div><span class="word-grammar">adjective, neuter nominative singular</span></div>
+  <div class="word-form">In this verse: महदुत्पन्नमाख्यानं (महत् + उत्पन्नम् + आख्यानम्)</div>
+  <p class="word-meaning lang-en">great</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>महान</p>
+  <div class="word-usage">
+    <div class="deva">महदुत्पन्नम्।</div>
+    <div class="usage-iast">mahad utpannam.</div>
+    <div class="usage-meaning lang-en">Greatly arisen.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>महान उत्पन्न.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">उत्पन्नम्</span>
+    <span class="word-iast">utpannam</span>
+  </div>
+  <div><span class="word-grammar">past passive participle of उद्-√पद्, neuter nominative singular</span></div>
+  
+  <p class="word-meaning lang-en">arisen</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>उत्पन्न</p>
+  <div class="word-usage">
+    <div class="deva">उत्पन्नमाख्यानम्।</div>
+    <div class="usage-iast">utpannam ākhyānam.</div>
+    <div class="usage-meaning lang-en">The arisen tale.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>उत्पन्न आख्यान.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">आख्यानम्</span>
+    <span class="word-iast">ākhyānam</span>
+  </div>
+  <div><span class="word-grammar">noun आख्यान (tale), neuter nominative singular</span></div>
+  
+  <p class="word-meaning lang-en">tale, epic</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>आख्यान</p>
+  <div class="word-usage">
+    <div class="deva">आख्यानं श्रुतम्।</div>
+    <div class="usage-iast">ākhyānaṃ śrutam.</div>
+    <div class="usage-meaning lang-en">The famed tale.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>प्रसिद्ध कथा.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">रामायणम्</span>
+    <span class="word-iast">rāmāyaṇam</span>
+  </div>
+  <div><span class="word-grammar">proper noun रामायण, neuter nominative singular</span></div>
+  <div class="word-form">In this verse: रामायणमिति (रामायणम् + इति)</div>
+  <p class="word-meaning lang-en">Rāmāyaṇa</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>रामायण</p>
+  <div class="word-usage">
+    <div class="deva">रामायणमिति।</div>
+    <div class="usage-iast">rāmāyaṇam iti.</div>
+    <div class="usage-meaning lang-en">As the Rāmāyaṇa.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>रामायण म्हणून.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">श्रुतम्</span>
+    <span class="word-iast">śrutam</span>
+  </div>
+  <div><span class="word-grammar">past passive participle of √श्रु, neuter nominative singular</span></div>
+  
+  <p class="word-meaning lang-en">famed, heard</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>प्रसिद्ध</p>
+  <div class="word-usage">
+    <div class="deva">श्रुतम्।</div>
+    <div class="usage-iast">śrutam.</div>
+    <div class="usage-meaning lang-en">Celebrated.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>विख्यात.</div>
+  </div>
+</article>
+
+<h2><span class="bl-en lang-en">Spiritual meaning</span><span class="bl-mr lang-mr">आध्यात्मिक अर्थ</span></h2>
+<div class="lang-en"><div class="trans-label">English</div><p>In the race of those great-souled kings, the Ikṣvākus, arose the great tale, famed as the Rāmāyaṇa. Rāmāyaṇam iti śrutam — the poem named for its hero&#x27;s journey: the name as the story.</p></div><div class="lang-mr"><div class="trans-label">मराठी</div><p>तेषां महात्मनां राज्ञां इक्ष्वाकूणां वंशे महत् आख्यानं रामायणम् इति श्रुतम् उत्पन्नम्. &#x27;रामायणमिति श्रुतम्&#x27; — नायकाच्या गमनावरून कवितेचे नाव: कथा म्हणून नाव.</p></div>
+
+<h2><span class="bl-en lang-en">Commentaries</span><span class="bl-mr lang-mr">टीका</span></h2>
+<div class="commentary"><div class="src">Govindarāja (ṭīkākāra)</div><div class="lang-en"><div class="trans-label">English</div><p>Govindarāja notes ikṣvākūṇām idaṃ teṣāṃ rājñāṃ vaṃśe mahātmanām — &#x27;in the race of those kings, the Ikṣvākus, the great-souled&#x27;: the dynasty — Ikṣvāku: the solar race — the Rāmāyaṇa&#x27;s house: the poem&#x27;s family. Mahad utpannam ākhyānaṃ rāmāyaṇam iti śrutam — &#x27;the great tale arose, famed as the Rāmāyaṇa&#x27;: the birth — the epic&#x27;s origin: the tale&#x27;s greatness — śrutam, famed: the poem&#x27;s renown.</p></div><div class="lang-mr"><div class="trans-label">मराठी</div><p>गोविंदराज नोंदवतात &#x27;इक्ष्वाकूणामिदं तेषां राज्ञां वंशे महात्मनाम्&#x27; — &#x27;त्या राजांच्या वंशात, इक्ष्वाकूंच्या, महात्म्यांच्या&#x27;: राजवंश — इक्ष्वाकु: सूर्यवंश — रामायणाचे घर: कवितेचे कुटुंब. &#x27;महदुत्पन्नमाख्यानं रामायणमिति श्रुतम्&#x27; — &#x27;महान आख्यान उत्पन्न झाले, रामायण म्हणून प्रसिद्ध&#x27;: जन्म — महाकाव्याचा उगम: कथेची महत्ता — श्रुतम्, प्रसिद्ध: कवितेची कीर्ती.</p></div></div><div class="commentary"><div class="src">Kaṭaka (Amṛtakaṭaka)</div><div class="lang-en"><div class="trans-label">English</div><p>Kataka dwells on rāmāyaṇam iti śrutam — &#x27;famed as the Rāmāyaṇa&#x27;: the name — the epic&#x27;s title: Rāmāyaṇa, Rāma&#x27;s journey — the poem named for its hero&#x27;s going: the tradition&#x27;s title — the name as the story. The verse names: the epic&#x27;s identity.</p></div><div class="lang-mr"><div class="trans-label">मराठी</div><p>कटक &#x27;रामायणमिति श्रुतम्&#x27; यावर चिंतन करतात — &#x27;रामायण म्हणून प्रसिद्ध&#x27;: नाव — महाकाव्याचे शीर्षक: रामायण, रामाचे अयन — नायकाच्या गमनावरून कवितेचे नाव: परंपरेचे शीर्षक — कथा म्हणून नाव. श्लोक नामनिर्देश करतो: महाकाव्याची ओळख.</p></div></div>
+
+<div class="pagenav"><a href="verse-2.html"><div class="lbl"><span class="bl-en lang-en">← Previous</span><span class="bl-mr lang-mr">← मागील</span></div><div>Verse 1.5.2</div></a><a class="next" href="verse-4.html"><div class="lbl"><span class="bl-en lang-en">Next →</span><span class="bl-mr lang-mr">पुढील →</span></div><div>Verse 1.5.4</div></a></div>
+
+<div class="jayjay end deva">॥ श्रीरामजयम् ॥</div>
+<div class="footer"><span class="bl-en lang-en">Vālmīki Rāmāyaṇa Study &middot; a local library &mdash; works offline, no internet needed.</span><span class="bl-mr lang-mr">वाल्मीकि रामायण अभ्यास &middot; स्थानिक ग्रंथालय &mdash; ऑफलाइन चालते, इंटरनेट लागत नाही.</span></div>
+</div>
+
+<script>
+(function(){
+  var LANG_KEY = 'ramayana-lang';
+  function applyLang(l){
+    document.body.setAttribute('data-lang', l);
+    var btns = document.querySelectorAll('[data-setlang]');
+    for(var i = 0; i < btns.length; i++)
+      btns[i].classList.toggle('on', btns[i].getAttribute('data-setlang') === l);
+    try { localStorage.setItem(LANG_KEY, l); } catch(e) {}
+  }
+  var initLang = 'both';
+  try { initLang = localStorage.getItem(LANG_KEY) || 'both'; } catch(e) {}
+  applyLang(initLang);
+  document.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('[data-setlang]') : null;
+    if(b) applyLang(b.getAttribute('data-setlang'));
+  });
+})();
+</script>
+
+</body>
+</html>

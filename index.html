@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vālmīki Rāmāyaṇa — Verse by Verse</title>
+<style>:root{
+  --paper:#faf6ee; --ink:#2b241c; --muted:#6f6355;
+  --accent:#9a3b1e; --accent-soft:#f5e7d2; --card:#fffdf8;
+  --border:#e5d9c3; --gold:#a8791f;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:Georgia,'Times New Roman','Noto Serif Devanagari','Tiro Devanagari Sanskrit',serif;
+  line-height:1.7;font-size:17px}
+.deva{font-family:'Tiro Devanagari Sanskrit','Noto Sans Devanagari','Noto Serif Devanagari','Kokila','Mangal',serif}
+.wrap{max-width:780px;margin:0 auto;padding:1.25rem 1.25rem 4rem}
+a{color:var(--accent)}
+.apphead{display:flex;align-items:center;justify-content:space-between;gap:.6rem;
+  padding:.9rem 0;border-bottom:1px solid var(--border);margin-bottom:1.2rem}
+.apphead a.brand{text-decoration:none;color:var(--ink);font-weight:bold;font-size:1.1rem}
+.apphead a.brand span{color:var(--accent)}
+.topbar{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;
+  font-size:.95rem;margin-bottom:.6rem}
+.topbar .crumb{color:var(--muted);text-decoration:none}
+.topbar .crumb:hover{color:var(--accent)}
+.topbar .here{font-weight:bold}
+.speaker{display:inline-block;background:var(--accent-soft);color:var(--accent);
+  border-radius:20px;padding:.25rem 1rem;font-size:.95rem;margin-bottom:.8rem}
+.verse-block{background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:1.75rem 1.5rem;text-align:center;margin:1.5rem 0;box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.verse-deva{font-size:1.65rem;line-height:2.1;color:var(--ink)}
+.verse-iast{font-style:italic;color:var(--muted);margin-top:.9rem;line-height:1.9}
+.verse-trans{margin-top:1rem;padding-top:1rem;border-top:1px dashed var(--border);
+  font-size:1.05rem;text-align:left}
+.verse-vigraha{margin-top:.9rem;padding:.8rem 1rem;background:#f7f1e3;border-radius:8px;text-align:left}
+.verse-vigraha .lbl{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:.3rem}
+.verse-vigraha .deva{font-size:1.15rem;line-height:2}
+.vig-iast{font-style:italic;color:var(--muted);font-size:.9rem;margin-top:.3rem}
+.trans-label{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:.2rem}
+.lang-mr{margin-top:.7rem}
+body[data-lang="en"] .lang-mr{display:none}
+body[data-lang="mr"] .lang-en{display:none}
+body[data-lang="en"] .lang-sep,body[data-lang="mr"] .lang-sep{display:none}
+h2 .lang-mr,h3 .lang-mr{font-weight:normal}
+.langset{display:flex;gap:.25rem;background:var(--accent-soft);border-radius:20px;padding:.2rem}
+.langset button{border:0;background:transparent;border-radius:14px;padding:.25rem .7rem;
+  font-size:.8rem;cursor:pointer;color:var(--muted);font-family:inherit}
+.langset button.on{background:var(--card);color:var(--accent);font-weight:bold;
+  box-shadow:0 1px 3px rgba(0,0,0,.12)}
+h1{font-size:1.9rem;margin:.4rem 0 .2rem}
+h2{font-size:1.3rem;color:var(--accent);margin:2.2rem 0 .8rem;
+  padding-bottom:.3rem;border-bottom:2px solid var(--accent-soft)}
+.meta{color:var(--muted);font-size:.95rem}
+.themes{margin:0 0 1rem;padding-left:1.2rem}
+.themes li{margin:.3rem 0}
+.word{background:var(--card);border:1px solid var(--border);border-radius:10px;
+  padding:1rem 1.1rem;margin:0 0 .9rem}
+.word-head{display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap}
+.word-deva{font-size:1.35rem;font-weight:bold;color:var(--accent)}
+.word-iast{font-style:italic;color:var(--muted)}
+.word-grammar{display:inline-block;font-size:.8rem;background:var(--accent-soft);
+  color:#7a4a12;border-radius:20px;padding:.1rem .7rem;margin:.5rem 0}
+.word-meaning{margin:.4rem 0}
+.word-form{font-size:.85rem;color:var(--muted);font-style:italic}
+.word-usage{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:.7rem .9rem;margin-top:.7rem}
+.word-usage .deva{font-size:1.1rem}
+.usage-iast{font-style:italic;color:var(--muted);font-size:.92rem}
+.usage-meaning{font-size:.95rem}
+.commentary{background:var(--card);border:1px solid var(--border);border-radius:10px;
+  padding:1rem 1.2rem;margin:0 0 .9rem}
+.commentary .src{font-weight:bold;color:var(--accent);font-size:.95rem;
+  text-transform:uppercase;letter-spacing:.04em}
+.ch-card{display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:1.4rem;margin:0 0 1rem;text-decoration:none;color:var(--ink);
+  box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.ch-card:hover{border-color:var(--accent)}
+.ch-card h3{margin:0 0 .2rem;font-size:1.4rem;color:var(--accent)}
+.ch-card .deva{font-size:1.2rem;color:var(--muted)}
+.verse-link{display:flex;gap:1rem;align-items:baseline;background:var(--card);
+  border:1px solid var(--border);border-radius:10px;padding:.9rem 1.1rem;
+  margin:0 0 .7rem;text-decoration:none;color:var(--ink)}
+.verse-link:hover{border-color:var(--accent)}
+.verse-num{font-weight:bold;color:var(--accent);min-width:5.5rem;flex-shrink:0}
+.verse-first{font-size:1.05rem}
+.pagenav{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:2.5rem}
+.pagenav a{display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:10px;padding:.8rem 1rem;text-decoration:none;color:var(--ink)}
+.pagenav a:hover{border-color:var(--accent)}
+.pagenav .lbl{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.pagenav .next{text-align:right}
+.footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);
+  color:var(--muted);font-size:.85rem;text-align:center}
+.catch{font-size:1.25rem;color:var(--accent);margin:2.2rem 0 .7rem;
+  padding-bottom:.25rem;border-bottom:2px solid var(--accent-soft)}
+.recnote{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:.7rem .9rem;margin:1rem 0;font-size:.95rem}
+@media (max-width:600px){ .verse-deva{font-size:1.35rem} h1{font-size:1.5rem} }
+@media print{ .apphead,.pagenav{display:none} }
+.jayjay{text-align:center;color:var(--accent);font-size:1.2rem;letter-spacing:.02em;margin:.2rem 0 1.1rem}
+.jayjay.end{margin:2rem 0 1rem}
+.goto{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin:.9rem 0 .4rem;font-size:.92rem;color:var(--muted)}
+.goto select,.goto input{font:inherit;font-size:.92rem;padding:.2rem .5rem;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--ink)}
+.goto input{width:4.5rem}.goto button{font:inherit;font-size:.88rem;border:0;border-radius:14px;padding:.25rem .9rem;background:var(--accent);color:#fff;cursor:pointer}
+body[data-lang="both"] .goto .bl-mr{display:inline;margin:0}body[data-lang="both"] .goto .bl-mr::before{content:" / ";opacity:.6}
+body[data-lang="both"] .verse-num .bl-mr,body[data-lang="both"] .meta .bl-mr{display:inline;margin-top:0}
+body[data-lang="both"] .verse-num .bl-mr::before,body[data-lang="both"] .meta .bl-mr::before{content:" / ";font-weight:normal;opacity:.6}
+body[data-lang="both"] .tag .bl-mr,body[data-lang="both"] .toc a .bl-mr{display:inline;margin:0}
+body[data-lang="both"] .tag .bl-mr::before,body[data-lang="both"] .toc a .bl-mr::before{content:" / ";opacity:.6}
+body[data-lang="both"] .verse-link{flex-wrap:wrap;row-gap:.3rem}body[data-lang="both"] .verse-link .verse-num{min-width:0}
+body[data-lang="both"] .verse-link>span:last-child{flex:1 1 16rem}
+/*CSS-POLISH-2*/body[data-lang="both"] .bl-mr{display:block;margin-top:.12em}/*CSS-BLOCK*/.ovibar{height:6px;border-radius:3px;background:var(--accent-soft);margin:.5rem 0 .2rem;overflow:hidden}.ovibar i{display:block;height:100%;background:var(--accent);opacity:.75}/*BAR-CSS*/
+</style>
+</head>
+<body data-lang="both">
+<div class="wrap">
+<div class="apphead">
+  <a class="brand" href="index.html"><span>&#x0950;</span> <span class="lang-en">Vālmīki Rāmāyaṇa Study</span><span class="lang-sep"> &middot; </span><span class="lang-mr">वाल्मीकि रामायण अभ्यास</span></a>
+  <div class="langset" role="group" aria-label="Language">
+    <button type="button" data-setlang="en">EN</button><button type="button" data-setlang="both" class="on">EN + मराठी</button><button type="button" data-setlang="mr">मराठी</button>
+  </div>
+</div>
+<div class="jayjay deva">॥ श्रीरामजयम् ॥</div>
+
+<h1 class="deva">श्रीमद्वाल्मीकिरामायणम्</h1>
+<h2 class="catch" style="margin-top:0;border:0;padding:0"><span class="bl-en lang-en">Vālmīki Rāmāyaṇa — Verse by Verse</span><span class="bl-mr lang-mr">वाल्मीकि रामायण — श्लोकशः</span></h2>
+<p class="meta"><span class="bl-en lang-en">The ādikāvya — the first poem — of Śrīmad Vālmīki Muni: the life of Lord Śrī Rāma in seven kāṇḍas, some 24,000 ślokas. Each verse gets its own deep-dive page: Devanagari and IAST, sandhi-vigraha, word-by-word grammar with usage examples, English and Marathi translations, spiritual meaning, and commentaries.</span><span class="bl-mr lang-mr">आदिकाव्य — श्रीमद् वाल्मीकि मुनींचे पहिले काव्य: भगवान श्रीरामांचे जीवन सात काण्डांत, सुमारे २४,००० श्लोक. प्रत्येक श्लोकाला स्वतंत्र सखोल पान: देवनागरी व IAST, संधि-विग्रह, उपयोग-उदाहरणांसह शब्दशः व्याकरण, इंग्रजी व मराठी भाषांतर, आध्यात्मिक अर्थ आणि टीका.</span></p>
+<div class="recnote"><span class="lang-en"><b><a href="overview.html">Overview of the Rāmāyaṇa →</a></b> — the epic, its retellings, philosophy and commentaries. Also see: <a href="https://modhare88.github.io/ramcharitmanas/">Tulsīdās's Rāmcharitmānas</a>.</span><span class="lang-sep"> &middot; </span><span class="lang-mr"><b><a href="overview.html">रामायणाचे अवलोकन →</a></b> — महाकाव्य, त्याची पुनर्कथने, तत्त्वज्ञान आणि टीका. हेही पाहा: <a href="https://modhare88.github.io/ramcharitmanas/">तुलसीदासांचे रामचरितमानस</a>.</span></div>
+<h2 class="catch"><span class="bl-en lang-en">Seven Kāṇḍas</span><span class="bl-mr lang-mr">सात काण्डे</span></h2>
+
+<a class="ch-card" href="kanda-01-balakanda/index.html">
+  <h3><span class="bl-en lang-en">Kāṇḍa 1: Bālakāṇḍa</span><span class="bl-mr lang-mr">काण्ड 1: बालकाण्ड</span></h3>
+  <div class="deva">बालकाण्डम्</div>
+  <p class="meta"><span class="lang-en">The Book of Childhood</span><span class="lang-sep"> &middot; </span><span class="lang-mr">बालपणाचे पुस्तक</span><span class="lang-sep"> &middot; </span><span class="lang-en">77 sargas &middot; 2236 verses deep-dived</span><span class="lang-sep"> &middot; </span><span class="lang-mr">77 सर्ग · 2236 श्लोक अभ्यासित</span></p>
+  <div class="ovibar" title="2236 pages"><i style="width:39%"></i></div>
+  <p><span class="lang-en">Nārada narrates Rāma&#x27;s story; Brahmā commands the epic; Rāma is born, slays Tāṭakā, breaks Śiva&#x27;s bow, and marries Sītā.</span><span class="lang-sep"> &middot; </span><span class="lang-mr">नारद रामकथा सांगतात; ब्रह्मदेव महाकाव्याची आज्ञा देतात; रामाचा जन्म होतो, तो ताटकेचा वध करतो, शिवधनुष्य मोडतो आणि सीतेशी विवाह करतो.</span></p>
+</a>
+<a class="ch-card" href="kanda-02-ayodhyakanda/index.html">
+  <h3><span class="bl-en lang-en">Kāṇḍa 2: Ayodhyākāṇḍa</span><span class="bl-mr lang-mr">काण्ड 2: अयोध्याकाण्ड</span></h3>
+  <div class="deva">अयोध्याकाण्डम्</div>
+  <p class="meta"><span class="lang-en">The Book of Ayodhyā</span><span class="lang-sep"> &middot; </span><span class="lang-mr">अयोध्याकाण्ड</span><span class="lang-sep"> &middot; </span><span class="lang-en">119 sargas &middot; 4318 verses deep-dived</span><span class="lang-sep"> &middot; </span><span class="lang-mr">119 सर्ग · 4318 श्लोक अभ्यासित</span></p>
+  <div class="ovibar" title="4318 pages"><i style="width:75%"></i></div>
+  <p><span class="lang-en">Kaikeyī&#x27;s two boons send Rāma to fourteen years of exile; Daśaratha dies; Bharata rules from Nandigrāma as regent.</span><span class="lang-sep"> &middot; </span><span class="lang-mr">कैकेयीच्या दोन वरांमुळे रामाला चौदा वर्षांचा वनवास भोगावा लागतो; दशरथाचा मृत्यू होतो; भरत नंदिग्रामातून प्रतिनिधी म्हणून राज्यकारभार पाहतो.</span></p>
+</a>
+<a class="ch-card" href="kanda-03-aranyakanda/index.html">
+  <h3><span class="bl-en lang-en">Kāṇḍa 3: Araṇyakāṇḍa</span><span class="bl-mr lang-mr">काण्ड 3: अरण्यकाण्ड</span></h3>
+  <div class="deva">अरण्यकाण्डम्</div>
+  <p class="meta"><span class="lang-en">The Book of the Forest</span><span class="lang-sep"> &middot; </span><span class="lang-mr">वनपर्व</span><span class="lang-sep"> &middot; </span><span class="lang-en">75 sargas &middot; 2450 verses deep-dived</span><span class="lang-sep"> &middot; </span><span class="lang-mr">75 सर्ग · 2450 श्लोक अभ्यासित</span></p>
+  <div class="ovibar" title="2450 pages"><i style="width:43%"></i></div>
+  <p><span class="lang-en">Forest life, the war with Khara&#x27;s army, Rāvaṇa&#x27;s abduction of Sītā, Jaṭāyu&#x27;s sacrifice, and Śabarī&#x27;s devotion.</span><span class="lang-sep"> &middot; </span><span class="lang-mr">वनजीवन, खराच्या सैन्याशी युद्ध, रावणाकडून सीताहरण, जटायूचा त्याग आणि शबरीची भक्ती.</span></p>
+</a>
+<a class="ch-card" href="kanda-04-kishkindhakanda/index.html">
+  <h3><span class="bl-en lang-en">Kāṇḍa 4: Kiṣkindhākāṇḍa</span><span class="bl-mr lang-mr">काण्ड 4: किष्किन्धाकाण्ड</span></h3>
+  <div class="deva">किष्किन्धाकाण्डम्</div>
+  <p class="meta"><span class="lang-en">The Book of Kiṣkindhā</span><span class="lang-sep"> &middot; </span><span class="lang-mr">किष्किंधाकाण्ड</span><span class="lang-sep"> &middot; </span><span class="lang-en">67 sargas &middot; 2350 verses deep-dived</span><span class="lang-sep"> &middot; </span><span class="lang-mr">67 सर्ग · 2350 श्लोक अभ्यासित</span></p>
+  <div class="ovibar" title="2350 pages"><i style="width:41%"></i></div>
+  <p><span class="lang-en">Alliance with Sugrīva, the slaying of Vālin, the search parties, and the vānaras reach the southern ocean.</span><span class="lang-sep"> &middot; </span><span class="lang-mr">सुग्रीवाशी मैत्री, वालीचा वध, सीतेच्या शोधासाठी निघालेल्या टोळ्या, आणि वानरसेना दक्षिण समुद्रकिनारी पोहोचते.</span></p>
+</a>
+<a class="ch-card" href="kanda-05-sundarakanda/index.html">
+  <h3><span class="bl-en lang-en">Kāṇḍa 5: Sundarakāṇḍa</span><span class="bl-mr lang-mr">काण्ड 5: सुन्दरकाण्ड</span></h3>
+  <div class="deva">सुन्दरकाण्डम्</div>
+  <p class="meta"><span class="lang-en">The Book of Beauty</span><span class="lang-sep"> &middot; </span><span class="lang-mr">सुंदरकाण्ड</span><span class="lang-sep"> &middot; </span><span class="lang-en">68 sargas &middot; 2813 verses deep-dived</span><span class="lang-sep"> &middot; </span><span class="lang-mr">68 सर्ग · 2813 श्लोक अभ्यासित</span></p>
+  <div class="ovibar" title="2813 pages"><i style="width:49%"></i></div>
+  <p><span class="lang-en">Hanumān leaps to Laṅkā, finds Sītā, delivers Rāma&#x27;s message, and burns the golden city.</span><span class="lang-sep"> &middot; </span><span class="lang-mr">हनुमान् लंकेला झेप घेतो, सीतेला भेटतो, रामाचा संदेश पोहोचवतो आणि सोनेरी नगरी जाळतो.</span></p>
+</a>
+<a class="ch-card" href="kanda-06-yuddhakanda/index.html">
+  <h3><span class="bl-en lang-en">Kāṇḍa 6: Yuddhakāṇḍa</span><span class="bl-mr lang-mr">काण्ड 6: युद्धकाण्ड</span></h3>
+  <div class="deva">युद्धकाण्डम्</div>
+  <p class="meta"><span class="lang-en">The Book of War</span><span class="lang-sep"> &middot; </span><span class="lang-mr">युद्धकाण्ड</span><span class="lang-sep"> &middot; </span><span class="lang-en">131 sargas &middot; 5759 verses deep-dived</span><span class="lang-sep"> &middot; </span><span class="lang-mr">131 सर्ग · 5759 श्लोक अभ्यासित</span></p>
+  <div class="ovibar" title="5759 pages"><i style="width:100%"></i></div>
+  <p><span class="lang-en">The bridge to Laṅkā, the great battle, Rāvaṇa&#x27;s fall, Sītā&#x27;s fire-ordeal, and Rāma&#x27;s coronation at Ayodhyā.</span><span class="lang-sep"> &middot; </span><span class="lang-mr">लंकेपर्यंतचा सेतू, महायुद्ध, रावणाचा वध, सीतेची अग्निपरीक्षा आणि अयोध्येत रामाचा राज्याभिषेक.</span></p>
+</a>
+<a class="ch-card" href="kanda-07-uttarakanda/index.html">
+  <h3><span class="bl-en lang-en">Kāṇḍa 7: Uttarakāṇḍa</span><span class="bl-mr lang-mr">काण्ड 7: उत्तरकाण्ड</span></h3>
+  <div class="deva">उत्तरकाण्डम्</div>
+  <p class="meta"><span class="lang-en">The Final Book</span><span class="lang-sep"> &middot; </span><span class="lang-mr">शेवटचे पुस्तक</span><span class="lang-sep"> &middot; </span><span class="lang-en">111 sargas &middot; 3274 verses deep-dived</span><span class="lang-sep"> &middot; </span><span class="lang-mr">111 सर्ग · 3274 श्लोक अभ्यासित</span></p>
+  <div class="ovibar" title="3274 pages"><i style="width:57%"></i></div>
+  <p><span class="lang-en">Rāmarājya, Sītā&#x27;s exile and return to the earth, Lava-Kuśa sing the epic, and Rāma&#x27;s departure.</span><span class="lang-sep"> &middot; </span><span class="lang-mr">रामराज्याची स्थापना, सीतेचा त्याग आणि तिचे पृथ्वीमध्ये विलीन होणे, लव-कुशांनी गायलेले रामायण, आणि श्रीरामांचा महाप्रस्थान.</span></p>
+</a>
+<h2 class="catch"><span class="bl-en lang-en">Investigation</span><span class="bl-mr lang-mr">संशोधन</span></h2>
+
+<a class="ch-card" href="dating/index.html">
+  <h3><span class="bl-en lang-en">Dating the Rāmāyaṇa</span><span class="bl-mr lang-mr">रामायणाचा कालनिर्णय</span></h3>
+  <div class="deva">रामायणकालनिर्णयः</div>
+  <p class="meta"><span class="bl-en lang-en">Historical investigation &middot; archaeoastronomy</span><span class="bl-mr lang-mr">ऐतिहासिक संशोधन · पुरातत्त्व-खगोलशास्त्र</span></p>
+  <div class="ovibar" title="0 pages"><i style="width:2%"></i></div>
+  <p><span class="bl-en lang-en">Nilesh Oak's scientific timeline of Rāma's era, alongside other scholars' datings — from traditional Tretā-yuga reckoning to modern academic estimates.</span><span class="bl-mr lang-mr">निलेश ओक यांची रामकालाची वैज्ञानिक कालरेखा, तसेच इतर विद्वानांची कालनिश्चिती — पारंपरिक त्रेतायुग-गणनेपासून आधुनिक शैक्षणिक अंदाजांपर्यंत.</span></p>
+</a>
+
+<div class="jayjay end deva">॥ श्रीरामजयम् ॥</div>
+<div class="footer"><span class="bl-en lang-en">Vālmīki Rāmāyaṇa Study &middot; a local library &mdash; works offline, no internet needed.</span><span class="bl-mr lang-mr">वाल्मीकि रामायण अभ्यास &middot; स्थानिक ग्रंथालय &mdash; ऑफलाइन चालते, इंटरनेट लागत नाही.</span></div>
+</div>
+
+<script>
+(function(){
+  var LANG_KEY = 'ramayana-lang';
+  function applyLang(l){
+    document.body.setAttribute('data-lang', l);
+    var btns = document.querySelectorAll('[data-setlang]');
+    for(var i = 0; i < btns.length; i++)
+      btns[i].classList.toggle('on', btns[i].getAttribute('data-setlang') === l);
+    try { localStorage.setItem(LANG_KEY, l); } catch(e) {}
+  }
+  var initLang = 'both';
+  try { initLang = localStorage.getItem(LANG_KEY) || 'both'; } catch(e) {}
+  applyLang(initLang);
+  document.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('[data-setlang]') : null;
+    if(b) applyLang(b.getAttribute('data-setlang'));
+  });
+})();
+</script>
+
+</body>
+</html>

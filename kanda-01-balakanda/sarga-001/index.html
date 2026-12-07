@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sarga 1 — Bālakāṇḍa</title>
+<style>:root{
+  --paper:#faf6ee; --ink:#2b241c; --muted:#6f6355;
+  --accent:#9a3b1e; --accent-soft:#f5e7d2; --card:#fffdf8;
+  --border:#e5d9c3; --gold:#a8791f;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:Georgia,'Times New Roman','Noto Serif Devanagari','Tiro Devanagari Sanskrit',serif;
+  line-height:1.7;font-size:17px}
+.deva{font-family:'Tiro Devanagari Sanskrit','Noto Sans Devanagari','Noto Serif Devanagari','Kokila','Mangal',serif}
+.wrap{max-width:780px;margin:0 auto;padding:1.25rem 1.25rem 4rem}
+a{color:var(--accent)}
+.apphead{display:flex;align-items:center;justify-content:space-between;gap:.6rem;
+  padding:.9rem 0;border-bottom:1px solid var(--border);margin-bottom:1.2rem}
+.apphead a.brand{text-decoration:none;color:var(--ink);font-weight:bold;font-size:1.1rem}
+.apphead a.brand span{color:var(--accent)}
+.topbar{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;
+  font-size:.95rem;margin-bottom:.6rem}
+.topbar .crumb{color:var(--muted);text-decoration:none}
+.topbar .crumb:hover{color:var(--accent)}
+.topbar .here{font-weight:bold}
+.speaker{display:inline-block;background:var(--accent-soft);color:var(--accent);
+  border-radius:20px;padding:.25rem 1rem;font-size:.95rem;margin-bottom:.8rem}
+.verse-block{background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:1.75rem 1.5rem;text-align:center;margin:1.5rem 0;box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.verse-deva{font-size:1.65rem;line-height:2.1;color:var(--ink)}
+.verse-iast{font-style:italic;color:var(--muted);margin-top:.9rem;line-height:1.9}
+.verse-trans{margin-top:1rem;padding-top:1rem;border-top:1px dashed var(--border);
+  font-size:1.05rem;text-align:left}
+.verse-vigraha{margin-top:.9rem;padding:.8rem 1rem;background:#f7f1e3;border-radius:8px;text-align:left}
+.verse-vigraha .lbl{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:.3rem}
+.verse-vigraha .deva{font-size:1.15rem;line-height:2}
+.vig-iast{font-style:italic;color:var(--muted);font-size:.9rem;margin-top:.3rem}
+.trans-label{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:.2rem}
+.lang-mr{margin-top:.7rem}
+body[data-lang="en"] .lang-mr{display:none}
+body[data-lang="mr"] .lang-en{display:none}
+body[data-lang="en"] .lang-sep,body[data-lang="mr"] .lang-sep{display:none}
+h2 .lang-mr,h3 .lang-mr{font-weight:normal}
+.langset{display:flex;gap:.25rem;background:var(--accent-soft);border-radius:20px;padding:.2rem}
+.langset button{border:0;background:transparent;border-radius:14px;padding:.25rem .7rem;
+  font-size:.8rem;cursor:pointer;color:var(--muted);font-family:inherit}
+.langset button.on{background:var(--card);color:var(--accent);font-weight:bold;
+  box-shadow:0 1px 3px rgba(0,0,0,.12)}
+h1{font-size:1.9rem;margin:.4rem 0 .2rem}
+h2{font-size:1.3rem;color:var(--accent);margin:2.2rem 0 .8rem;
+  padding-bottom:.3rem;border-bottom:2px solid var(--accent-soft)}
+.meta{color:var(--muted);font-size:.95rem}
+.themes{margin:0 0 1rem;padding-left:1.2rem}
+.themes li{margin:.3rem 0}
+.word{background:var(--card);border:1px solid var(--border);border-radius:10px;
+  padding:1rem 1.1rem;margin:0 0 .9rem}
+.word-head{display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap}
+.word-deva{font-size:1.35rem;font-weight:bold;color:var(--accent)}
+.word-iast{font-style:italic;color:var(--muted)}
+.word-grammar{display:inline-block;font-size:.8rem;background:var(--accent-soft);
+  color:#7a4a12;border-radius:20px;padding:.1rem .7rem;margin:.5rem 0}
+.word-meaning{margin:.4rem 0}
+.word-form{font-size:.85rem;color:var(--muted);font-style:italic}
+.word-usage{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:.7rem .9rem;margin-top:.7rem}
+.word-usage .deva{font-size:1.1rem}
+.usage-iast{font-style:italic;color:var(--muted);font-size:.92rem}
+.usage-meaning{font-size:.95rem}
+.commentary{background:var(--card);border:1px solid var(--border);border-radius:10px;
+  padding:1rem 1.2rem;margin:0 0 .9rem}
+.commentary .src{font-weight:bold;color:var(--accent);font-size:.95rem;
+  text-transform:uppercase;letter-spacing:.04em}
+.ch-card{display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:1.4rem;margin:0 0 1rem;text-decoration:none;color:var(--ink);
+  box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.ch-card:hover{border-color:var(--accent)}
+.ch-card h3{margin:0 0 .2rem;font-size:1.4rem;color:var(--accent)}
+.ch-card .deva{font-size:1.2rem;color:var(--muted)}
+.verse-link{display:flex;gap:1rem;align-items:baseline;background:var(--card);
+  border:1px solid var(--border);border-radius:10px;padding:.9rem 1.1rem;
+  margin:0 0 .7rem;text-decoration:none;color:var(--ink)}
+.verse-link:hover{border-color:var(--accent)}
+.verse-num{font-weight:bold;color:var(--accent);min-width:5.5rem;flex-shrink:0}
+.verse-first{font-size:1.05rem}
+.pagenav{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:2.5rem}
+.pagenav a{display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:10px;padding:.8rem 1rem;text-decoration:none;color:var(--ink)}
+.pagenav a:hover{border-color:var(--accent)}
+.pagenav .lbl{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.pagenav .next{text-align:right}
+.footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);
+  color:var(--muted);font-size:.85rem;text-align:center}
+.catch{font-size:1.25rem;color:var(--accent);margin:2.2rem 0 .7rem;
+  padding-bottom:.25rem;border-bottom:2px solid var(--accent-soft)}
+.recnote{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:.7rem .9rem;margin:1rem 0;font-size:.95rem}
+@media (max-width:600px){ .verse-deva{font-size:1.35rem} h1{font-size:1.5rem} }
+@media print{ .apphead,.pagenav{display:none} }
+.jayjay{text-align:center;color:var(--accent);font-size:1.2rem;letter-spacing:.02em;margin:.2rem 0 1.1rem}
+.jayjay.end{margin:2rem 0 1rem}
+.goto{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin:.9rem 0 .4rem;font-size:.92rem;color:var(--muted)}
+.goto select,.goto input{font:inherit;font-size:.92rem;padding:.2rem .5rem;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--ink)}
+.goto input{width:4.5rem}.goto button{font:inherit;font-size:.88rem;border:0;border-radius:14px;padding:.25rem .9rem;background:var(--accent);color:#fff;cursor:pointer}
+body[data-lang="both"] .goto .bl-mr{display:inline;margin:0}body[data-lang="both"] .goto .bl-mr::before{content:" / ";opacity:.6}
+body[data-lang="both"] .verse-num .bl-mr,body[data-lang="both"] .meta .bl-mr{display:inline;margin-top:0}
+body[data-lang="both"] .verse-num .bl-mr::before,body[data-lang="both"] .meta .bl-mr::before{content:" / ";font-weight:normal;opacity:.6}
+body[data-lang="both"] .tag .bl-mr,body[data-lang="both"] .toc a .bl-mr{display:inline;margin:0}
+body[data-lang="both"] .tag .bl-mr::before,body[data-lang="both"] .toc a .bl-mr::before{content:" / ";opacity:.6}
+body[data-lang="both"] .verse-link{flex-wrap:wrap;row-gap:.3rem}body[data-lang="both"] .verse-link .verse-num{min-width:0}
+body[data-lang="both"] .verse-link>span:last-child{flex:1 1 16rem}
+/*CSS-POLISH-2*/body[data-lang="both"] .bl-mr{display:block;margin-top:.12em}/*CSS-BLOCK*/</style>
+</head>
+<body data-lang="both">
+<div class="wrap">
+<div class="apphead">
+  <a class="brand" href="../../index.html"><span>&#x0950;</span> <span class="lang-en">Vālmīki Rāmāyaṇa Study</span><span class="lang-sep"> &middot; </span><span class="lang-mr">वाल्मीकि रामायण अभ्यास</span></a>
+  <div class="langset" role="group" aria-label="Language">
+    <button type="button" data-setlang="en">EN</button><button type="button" data-setlang="both" class="on">EN + मराठी</button><button type="button" data-setlang="mr">मराठी</button>
+  </div>
+</div>
+<div class="jayjay deva">॥ श्रीरामजयम् ॥</div>
+
+<div class="topbar">
+  <a class="crumb" href="../../index.html"><span class="lang-en">Vālmīki Rāmāyaṇa</span><span class="lang-sep"> &middot; </span><span class="lang-mr">वाल्मीकि रामायण</span></a><span>&rsaquo;</span>
+  <a class="crumb" href="../index.html"><span class="lang-en">Bālakāṇḍa</span><span class="lang-sep"> &middot; </span><span class="lang-mr">बालकाण्ड</span></a><span>&rsaquo;</span>
+  <span class="here"><span class="lang-en">Sarga 1</span><span class="lang-sep"> &middot; </span><span class="lang-mr">सर्ग 1</span></span>
+</div>
+<h1><span class="lang-en">Sarga 1: Nārada&#x27;s Narration — The Saṅkṣepa Rāmāyaṇa</span><span class="lang-sep"> &middot; </span><span class="lang-mr">सर्ग 1: नारदांचे कथन — संक्षेप रामायण</span></h1>
+<p class="meta"><span class="bl-en lang-en">Bālakāṇḍa &middot; 100 verses</span><span class="bl-mr lang-mr">बालकाण्ड · 100 श्लोक</span></p>
+<div class="lang-en"><div class="trans-label">English</div><p>The opening sarga of the Bālakāṇḍa: Vālmīki, honoured after austerities, asks the all-knowing Nārada who in the world today is the embodiment of all virtues — and Nārada answers by narrating the entire Rāmāyaṇa in brief (saṅkṣepa). From Rāma&#x27;s birth and the breaking of Śiva&#x27;s bow, through the exile, Sītā&#x27;s abduction, the alliance with Sugrīva, the slaying of Vālin and Rāvaṇa, the rescue of Sītā and the return to Ayodhyā, to the blessings of the Rāmarājya and the phalaśruti promising merit to every reader — the whole epic in one hundred verses, ending in upajāti metre.</p></div><div class="lang-mr"><div class="trans-label">मराठी</div><p>बालकांडाचा प्रारंभिक सर्ग: तपानंतर सन्मानित वाल्मीकी सर्वज्ञ नारदांना विचारतात — या जगात सर्व गुणांचे मूर्तिमंत रूप आज कोण आहे? — आणि नारद संपूर्ण रामायण संक्षेपाने सांगून उत्तर देतात. रामजन्म व शिवधनुष्यभंग, वनवास, सीताहरण, सुग्रीवाशी मैत्री, वाली-रावण वध, सीतेची सुटका व अयोध्येस परतणे, रामराज्याचे आशीर्वाद आणि प्रत्येक वाचकाला पुण्य देणारी फलश्रुती — शंभर श्लोकांत संपूर्ण महाकाव्य, उपजाती छंदात समाप्त.</p></div>
+<form class="goto" data-pat="verse-{k}.html" data-min="1" data-max="100"><span><span class="bl-en lang-en">Go to</span><span class="bl-mr lang-mr">येथे जा</span>:</span><label><span class="bl-en lang-en">verse</span><span class="bl-mr lang-mr">श्लोक</span> <input name="k" type="number" min="1" max="100" required></label><button type="submit"><span class="bl-en lang-en">Go</span><span class="bl-mr lang-mr">जा</span></button></form>
+<h2><span class="lang-en">Verses</span><span class="lang-mr"><br>श्लोक</span></h2>
+
+<a class="verse-link" href="verse-1.html">
+  <span class="verse-num">1.1.1</span>
+  <span><span class="deva verse-first">तपःस्वाध्यायनिरतं तपस्वी वाग्विदां वरम्।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-2.html">
+  <span class="verse-num">1.1.2</span>
+  <span><span class="deva verse-first">कोऽन्वस्मिन्सांप्रतं लोके गुणवान्कश्च वीर्यवान्।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-3.html">
+  <span class="verse-num">1.1.3</span>
+  <span><span class="deva verse-first">चारित्रेण च को युक्तः सर्वभूतेषु को हितः।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-4.html">
+  <span class="verse-num">1.1.4</span>
+  <span><span class="deva verse-first">आत्मवान्को जितक्रोधो द्युतिमान्कोऽनसूयकः।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-5.html">
+  <span class="verse-num">1.1.5</span>
+  <span><span class="deva verse-first">एतदिच्छाम्यहं श्रोतुं परं कौतूहलं हि मे।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-6.html">
+  <span class="verse-num">1.1.6</span>
+  <span><span class="deva verse-first">श्रुत्वा चैतत्त्रिलोकज्ञो वाल्मीकेर्नारदो वचः।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-7.html">
+  <span class="verse-num">1.1.7</span>
+  <span><span class="deva verse-first">बहवो दुर्लभाश्चैव ये त्वया कीर्तिता गुणाः।</span> <span class="meta">· <span class="deva">नारदः</span></span></span>
+</a>
+<a class="verse-link" href="verse-8.html">
+  <span class="verse-num">1.1.8</span>
+  <span><span class="deva verse-first">इक्ष्वाकुवंशप्रभवो रामो नाम जनैः श्रुतः।</span> <span class="meta">· <span class="deva">नारदः</span></span></span>
+</a>
+<a class="verse-link" href="verse-9.html">
+  <span class="verse-num">1.1.9</span>
+  <span><span class="deva verse-first">बुद्धिमान् नीतिमान् वाग्मी श्रीमान् शत्रुनिबर्हणः।</span> <span class="meta">· <span class="deva">नारदः</span></span></span>
+</a>
+<a class="verse-link" href="verse-10.html">
+  <span class="verse-num">1.1.10</span>
+  <span><span class="deva verse-first">महोरस्को महेष्वासो गूढजत्रुररिन्दमः।</span> <span class="meta">· <span class="deva">नारदः</span></span></span>
+</a>
+<a class="verse-link" href="verse-11.html">
+  <span class="verse-num">1.1.11</span>
+  <span><span class="deva verse-first">समः समविभक्ताङ्गः स्निग्धवर्णः प्रतापवान्।</span> <span class="meta">· <span class="deva">नारदः</span></span></span>
+</a>
+<a class="verse-link" href="verse-12.html">
+  <span class="verse-num">1.1.12</span>
+  <span><span class="deva verse-first">धर्मज्ञः सत्यसन्धश्च प्रजानां च हिते रतः।</span> <span class="meta">· <span class="deva">नारदः</span></span></span>
+</a>
+<a class="verse-link" href="verse-13.html">
+  <span class="verse-num">1.1.13</span>
+  <span><span class="deva verse-first">प्रजापतिसमः श्रीमान् धाता रिपुनिषूदनः।</span> <span class="meta">· <span class="deva">नारदः</span></span></span>
+</a>
+<a class="verse-link" href="verse-14.html">
+  <span class="verse-num">1.1.14</span>
+  <span><span class="deva verse-first">रक्षिता स्वस्य धर्मस्य स्वजनस्य च रक्षिता।</span> <span class="meta">· <span class="deva">नारदः</span></span></span>
+</a>
+<a class="verse-link" href="verse-15.html">
+  <span class="verse-num">1.1.15</span>
+  <span><span class="deva verse-first">सर्वशास्त्रार्थतत्त्वज्ञः स्मृतिमान् प्रतिभानवान्।</span> <span class="meta">· <span class="deva">नारदः</span></span></span>
+</a>
+<a class="verse-link" href="verse-16.html">
+  <span class="verse-num">1.1.16</span>
+  <span><span class="deva verse-first">सर्वदाभिगतः सद्भिः समुद्र इव सिन्धुभिः।</span> <span class="meta">· <span class="deva">नारदः</span></span></span>
+</a>
+<a class="verse-link" href="verse-17.html">
+  <span class="verse-num">1.1.17</span>
+  <span><span class="deva verse-first">स च सर्वगुणोपेतः कौसल्यानन्दवर्धनः।</span> <span class="meta">· <span class="deva">नारदः</span></span></span>
+</a>
+<a class="verse-link" href="verse-18.html">
+  <span class="verse-num">1.1.18</span>
+  <span><span class="deva verse-first">विष्णुना सदृशो वीर्ये सोमवत्प्रियदर्शनः।</span> <span class="meta">· <span class="deva">नारदः</span></span></span>
+</a>
+<a class="verse-link" href="verse-19.html">
+  <span class="verse-num">1.1.19</span>
+  <span><span class="deva verse-first">धनदेन समस्त्यागे सत्ये धर्म इवापरः।</span> <span class="meta">· <span class="deva">नारदः</span></span></span>
+</a>
+<a class="verse-link" href="verse-20.html">
+  <span class="verse-num">1.1.20</span>
+  <span><span class="deva verse-first">ज्येष्ठं श्रेष्ठगुणैर्युक्तं प्रियं दशरथस्सुतम्।</span> <span class="meta">· <span class="deva">नारदः</span></span></span>
+</a>
+<a class="verse-link" href="verse-21.html">
+  <span class="verse-num">1.1.21</span>
+  <span><span class="deva verse-first">यौवराज्येन संयोक्तुमैच्छत्प्रीत्या महीपतिः।</span> <span class="meta">· <span class="deva">नारदः</span></span></span>
+</a>
+<a class="verse-link" href="verse-22.html">
+  <span class="verse-num">1.1.22</span>
+  <span><span class="deva verse-first">पूर्वं दत्तवरा देवी वरमेनमयाचत।</span> <span class="meta">· <span class="deva">नारदः</span></span></span>
+</a>
+<a class="verse-link" href="verse-23.html">
+  <span class="verse-num">1.1.23</span>
+  <span><span class="deva verse-first">स सत्यवचनाद् राजा धर्मपाशेन संयतः।</span> <span class="meta">· <span class="deva">नारदः</span></span></span>
+</a>
+<a class="verse-link" href="verse-24.html">
+  <span class="verse-num">1.1.24</span>
+  <span><span class="deva verse-first">स जगाम वनं वीरः प्रतिज्ञामनुपालयन्।</span> <span class="meta">· <span class="deva">नारदः</span></span></span>
+</a>
+<a class="verse-link" href="verse-25.html">
+  <span class="verse-num">1.1.25</span>
+  <span><span class="deva verse-first">तं व्रजन्तं प्रियो भ्राता लक्ष्मणोऽनुजगाम ह।</span> <span class="meta">· <span class="deva">नारदः</span></span></span>
+</a>
+<a class="verse-link" href="verse-26.html">
+  <span class="verse-num">1.1.26</span>
+  <span><span class="deva verse-first">भ्रातरं दयितो भ्रातुः सौभ्रात्रमनुदर्शयन्।</span> <span class="meta">· <span class="deva">नारदः</span></span></span>
+</a>
+<a class="verse-link" href="verse-27.html">
+  <span class="verse-num">1.1.27</span>
+  <span><span class="deva verse-first">जनकस्य कुले जाता देवमायेव निर्मिता।</span> <span class="meta">· <span class="deva">नारदः</span></span></span>
+</a>
+<a class="verse-link" href="verse-28.html">
+  <span class="verse-num">1.1.28</span>
+  <span><span class="deva verse-first">सीताप्यनुगता रामं शशिनं रोहिणी यथा।</span> <span class="meta">· <span class="deva">नारदः</span></span></span>
+</a>
+<a class="verse-link" href="verse-29.html">
+  <span class="verse-num">1.1.29</span>
+  <span><span class="deva verse-first">शृङ्गिबेरपुरे सूतं गङ्गाकूले व्यसर्जयत्।</span> <span class="meta">· <span class="deva">नारदः</span></span></span>
+</a>
+<a class="verse-link" href="verse-30.html">
+  <span class="verse-num">1.1.30</span>
+  <span><span class="deva verse-first">गुहेन सहितो रामो लक्ष्मणेन च सीतया।</span> <span class="meta">· <span class="deva">नारदः</span></span></span>
+</a>
+<a class="verse-link" href="verse-31.html">
+  <span class="verse-num">1.1.31</span>
+  <span><span class="deva verse-first">चित्रकूटमनुप्राप्य भरद्वाजस्य शासनात्।</span> <span class="meta">· <span class="deva">नारदः</span></span></span>
+</a>
+<a class="verse-link" href="verse-32.html">
+  <span class="verse-num">1.1.32</span>
+  <span><span class="deva verse-first">देवगन्धर्वसङ्काशास्तत्र ते न्यवसन् सुखम्।</span> <span class="meta">· <span class="deva">नारदः</span></span></span>
+</a>
+<a class="verse-link" href="verse-33.html">
+  <span class="verse-num">1.1.33</span>
+  <span><span class="deva verse-first">राजा दशरथस्स्वर्गं जगाम विलपन्सुतम्।</span> <span class="meta">· <span class="deva">नारदः</span></span></span>
+</a>
+<a class="verse-link" href="verse-34.html">
+  <span class="verse-num">1.1.34</span>
+  <span><span class="deva verse-first">नियुज्यमानो राज्याय नैच्छद्राज्यं महाबलः।</span> <span class="meta">· <span class="deva">नारदः</span></span></span>
+</a>
+<a class="verse-link" href="verse-35.html">
+  <span class="verse-num">1.1.35</span>
+  <span><span class="deva verse-first">गत्वा तु सुमहात्मानं रामं सत्यपराक्रमम्।</span> <span class="meta">· <span class="deva">नारदः</span></span></span>
+</a>
+<a class="verse-link" href="verse-36.html">
+  <span class="verse-num">1.1.36</span>
+  <span><span class="deva verse-first">त्वमेव राजा धर्मज्ञ इति रामं वचोऽब्रवीत्।</span> <span class="meta">· <span class="deva">नारदः</span></span></span>
+</a>
+<a class="verse-link" href="verse-37.html">
+  <span class="verse-num">1.1.37</span>
+  <span><span class="deva verse-first">पादुके चास्य राज्याय न्यासं दत्वा पुनःपुनः।</span> <span class="meta">· <span class="deva">नारदः</span></span></span>
+</a>
+<a class="verse-link" href="verse-38.html">
+  <span class="verse-num">1.1.38</span>
+  <span><span class="deva verse-first">स काममनवाप्यैव रामपादावुपस्पृशन्।</span> <span class="meta">· <span class="deva">नारदः</span></span></span>
+</a>
+<a class="verse-link" href="verse-39.html">
+  <span class="verse-num">1.1.39</span>
+  <span><span class="deva verse-first">गते तु भरते श्रीमान् सत्यसन्धो जितेन्द्रियः॥३९॥</span> <span class="meta">· <span class="deva">नारदः</span></span></span>
+</a>
+<a class="verse-link" href="verse-40.html">
+  <span class="verse-num">1.1.40</span>
+  <span><span class="deva verse-first">रामस्तु पुनरालक्ष्य नागरस्य जनस्य च।</span> <span class="meta">· <span class="deva">नारदः</span></span></span>
+</a>
+<a class="verse-link" href="verse-41.html">
+  <span class="verse-num">1.1.41</span>
+  <span><span class="deva verse-first">प्रविश्य तु महारण्यं रामो राजीवलोचनः।</span> <span class="meta">· <span class="deva">नारदः</span></span></span>
+</a>
+<a class="verse-link" href="verse-42.html">
+  <span class="verse-num">1.1.42</span>
+  <span><span class="deva verse-first">सुतीक्ष्णं चाप्यगस्त्यं च अगस्त्यभ्रातरं तथा।</span> <span class="meta">· <span class="deva">नारदः</span></span></span>
+</a>
+<a class="verse-link" href="verse-43.html">
+  <span class="verse-num">1.1.43</span>
+  <span><span class="deva verse-first">खड्गं च परमप्रीतस्तूणी चाक्षयसायकौ।</span> <span class="meta">· <span class="deva">नारदः</span></span></span>
+</a>
+<a class="verse-link" href="verse-44.html">
+  <span class="verse-num">1.1.44</span>
+  <span><span class="deva verse-first">स तेषां प्रतिशुश्राव राक्षसानां तथा वने॥४४॥</span> <span class="meta">· <span class="deva">नारदः</span></span></span>
+</a>
+<a class="verse-link" href="verse-45.html">
+  <span class="verse-num">1.1.45</span>
+  <span><span class="deva verse-first">प्रतिज्ञातश्च रामेण वधस्संयति रक्षसाम्।</span> <span class="meta">· <span class="deva">नारदः</span></span></span>
+</a>
+<a class="verse-link" href="verse-46.html">
+  <span class="verse-num">1.1.46</span>
+  <span><span class="deva verse-first">तेन तत्रैव वसता जनस्थाननिवासिनी।</span> <span class="meta">· <span class="deva">नारदः</span></span></span>
+</a>
+<a class="verse-link" href="verse-47.html">
+  <span class="verse-num">1.1.47</span>
+  <span><span class="deva verse-first">ततश्शूर्पणखावाक्यादुद्युक्तान्सर्वराक्षसान्।</span> <span class="meta">· <span class="deva">नारदः</span></span></span>
+</a>
+<a class="verse-link" href="verse-48.html">
+  <span class="verse-num">1.1.48</span>
+  <span><span class="deva verse-first">निजघान वने रामस्तेषां चैव पदानुगान्।</span> <span class="meta">· <span class="deva">नारदः</span></span></span>
+</a>
+<a class="verse-link" href="verse-49.html">
+  <span class="verse-num">1.1.49</span>
+  <span><span class="deva verse-first">रक्षसां निहतान्यासन्सहस्राणि चतुर्दश।</span> <span class="meta">· <span class="deva">नारदः</span></span></span>
+</a>
+<a class="verse-link" href="verse-50.html">
+  <span class="verse-num">1.1.50</span>
+  <span><span class="deva verse-first">सहायं वरयामास मारीचं नाम राक्षसम्।</span> <span class="meta">· <span class="deva">नारदः</span></span></span>
+</a>
+<a class="verse-link" href="verse-51.html">
+  <span class="verse-num">1.1.51</span>
+  <span><span class="deva verse-first">न विरोधो बलवता क्षमो रावण तेन ते।</span> <span class="meta">· <span class="deva">मारीचः</span></span></span>
+</a>
+<a class="verse-link" href="verse-52.html">
+  <span class="verse-num">1.1.52</span>
+  <span><span class="deva verse-first">जगाम सह मारीचस्तस्याश्रमपदं तदा।</span> <span class="meta">· <span class="deva">नारदः</span></span></span>
+</a>
+<a class="verse-link" href="verse-53.html">
+  <span class="verse-num">1.1.53</span>
+  <span><span class="deva verse-first">जहार भार्यां रामस्य गृध्रं हत्वा जटायुषम्।</span> <span class="meta">· <span class="deva">नारदः</span></span></span>
+</a>
+<a class="verse-link" href="verse-54.html">
+  <span class="verse-num">1.1.54</span>
+  <span><span class="deva verse-first">राघवश्शोकसन्तप्तो विललापाकुलेन्द्रियः।</span> <span class="meta">· <span class="deva">नारदः</span></span></span>
+</a>
+<a class="verse-link" href="verse-55.html">
+  <span class="verse-num">1.1.55</span>
+  <span><span class="deva verse-first">मार्गमाणो वने सीतां राक्षसं सन्ददर्श ह।</span> <span class="meta">· <span class="deva">नारदः</span></span></span>
+</a>
+<a class="verse-link" href="verse-56.html">
+  <span class="verse-num">1.1.56</span>
+  <span><span class="deva verse-first">तं निहत्य महाबाहुर्ददाह स्वर्गतश्च सः।</span> <span class="meta">· <span class="deva">नारदः</span></span></span>
+</a>
+<a class="verse-link" href="verse-57.html">
+  <span class="verse-num">1.1.57</span>
+  <span><span class="deva verse-first">श्रमणीं धर्मनिपुणामभिगच्छेति राघव।</span> <span class="meta">· <span class="deva">कबन्धः</span></span></span>
+</a>
+<a class="verse-link" href="verse-58.html">
+  <span class="verse-num">1.1.58</span>
+  <span><span class="deva verse-first">शबर्या पूजितस्सम्यग्रामो दशरथात्मजः।</span> <span class="meta">· <span class="deva">नारदः</span></span></span>
+</a>
+<a class="verse-link" href="verse-59.html">
+  <span class="verse-num">1.1.59</span>
+  <span><span class="deva verse-first">सुग्रीवाय च तत्सर्वं शंसद्रामो महाबलः।</span> <span class="meta">· <span class="deva">नारदः</span></span></span>
+</a>
+<a class="verse-link" href="verse-60.html">
+  <span class="verse-num">1.1.60</span>
+  <span><span class="deva verse-first">सुग्रीवश्चापि तत्सर्वं श्रुत्वा रामस्य वानरः।</span> <span class="meta">· <span class="deva">नारदः</span></span></span>
+</a>
+<a class="verse-link" href="verse-61.html">
+  <span class="verse-num">1.1.61</span>
+  <span><span class="deva verse-first">ततो वानरराजेन वैरानुकथनं प्रति।</span> <span class="meta">· <span class="deva">नारदः</span></span></span>
+</a>
+<a class="verse-link" href="verse-62.html">
+  <span class="verse-num">1.1.62</span>
+  <span><span class="deva verse-first">प्रतिज्ञातं च रामेण तदा वालिवधं प्रति।</span> <span class="meta">· <span class="deva">नारदः</span></span></span>
+</a>
+<a class="verse-link" href="verse-63.html">
+  <span class="verse-num">1.1.63</span>
+  <span><span class="deva verse-first">सुग्रीवश्शङ्कितश्चासीन्नित्यं वीर्येण राघवे।</span> <span class="meta">· <span class="deva">नारदः</span></span></span>
+</a>
+<a class="verse-link" href="verse-64.html">
+  <span class="verse-num">1.1.64</span>
+  <span><span class="deva verse-first">दर्शयामास सुग्रीवो महापर्वतसन्निभम्।</span> <span class="meta">· <span class="deva">नारदः</span></span></span>
+</a>
+<a class="verse-link" href="verse-65.html">
+  <span class="verse-num">1.1.65</span>
+  <span><span class="deva verse-first">पादाङ्गुष्ठेन चिक्षेप सम्पूर्णं दशयोजनम्।</span> <span class="meta">· <span class="deva">नारदः</span></span></span>
+</a>
+<a class="verse-link" href="verse-66.html">
+  <span class="verse-num">1.1.66</span>
+  <span><span class="deva verse-first">गिरिं रसातलं चैव जनयन्प्रत्ययं तथा।</span> <span class="meta">· <span class="deva">नारदः</span></span></span>
+</a>
+<a class="verse-link" href="verse-67.html">
+  <span class="verse-num">1.1.67</span>
+  <span><span class="deva verse-first">किष्किन्धां रामसहितो जगाम च गुहां तदा।</span> <span class="meta">· <span class="deva">नारदः</span></span></span>
+</a>
+<a class="verse-link" href="verse-68.html">
+  <span class="verse-num">1.1.68</span>
+  <span><span class="deva verse-first">तेन नादेन महता निर्जगाम हरीश्वरः।</span> <span class="meta">· <span class="deva">नारदः</span></span></span>
+</a>
+<a class="verse-link" href="verse-69.html">
+  <span class="verse-num">1.1.69</span>
+  <span><span class="deva verse-first">निजघान च तत्रैनं शरेणैकेन राघवः।</span> <span class="meta">· <span class="deva">नारदः</span></span></span>
+</a>
+<a class="verse-link" href="verse-70.html">
+  <span class="verse-num">1.1.70</span>
+  <span><span class="deva verse-first">सुग्रीवमेव तद्राज्ये राघवः प्रत्यपादयत्।</span> <span class="meta">· <span class="deva">नारदः</span></span></span>
+</a>
+<a class="verse-link" href="verse-71.html">
+  <span class="verse-num">1.1.71</span>
+  <span><span class="deva verse-first">दिशः प्रस्थापयामास दिदृक्षुर्जनकात्मजाम्।</span> <span class="meta">· <span class="deva">नारदः</span></span></span>
+</a>
+<a class="verse-link" href="verse-72.html">
+  <span class="verse-num">1.1.72</span>
+  <span><span class="deva verse-first">शतयोजनविस्तीर्णं पुप्लुवे लवणार्णवम्।</span> <span class="meta">· <span class="deva">नारदः</span></span></span>
+</a>
+<a class="verse-link" href="verse-73.html">
+  <span class="verse-num">1.1.73</span>
+  <span><span class="deva verse-first">ददर्श सीतां ध्यायन्तीमशोकवनिकां गताम्।</span> <span class="meta">· <span class="deva">नारदः</span></span></span>
+</a>
+<a class="verse-link" href="verse-74.html">
+  <span class="verse-num">1.1.74</span>
+  <span><span class="deva verse-first">समाश्वास्य च वैदेहीं मर्दयामास तोरणम्।</span> <span class="meta">· <span class="deva">नारदः</span></span></span>
+</a>
+<a class="verse-link" href="verse-75.html">
+  <span class="verse-num">1.1.75</span>
+  <span><span class="deva verse-first">शूरमक्षं च निष्पिष्य ग्रहणं समुपागमत्।</span> <span class="meta">· <span class="deva">नारदः</span></span></span>
+</a>
+<a class="verse-link" href="verse-76.html">
+  <span class="verse-num">1.1.76</span>
+  <span><span class="deva verse-first">मर्षयन्राक्षसान्वीरो यन्त्रिणस्तान्यदृच्छया।</span> <span class="meta">· <span class="deva">नारदः</span></span></span>
+</a>
+<a class="verse-link" href="verse-77.html">
+  <span class="verse-num">1.1.77</span>
+  <span><span class="deva verse-first">रामाय प्रियमाख्यातुं पुनरायान्महाकपिः।</span> <span class="meta">· <span class="deva">नारदः</span></span></span>
+</a>
+<a class="verse-link" href="verse-78.html">
+  <span class="verse-num">1.1.78</span>
+  <span><span class="deva verse-first">न्यवेदयदमेयात्मा दृष्टा सीतेति तत्त्वतः।</span> <span class="meta">· <span class="deva">नारदः</span></span></span>
+</a>
+<a class="verse-link" href="verse-79.html">
+  <span class="verse-num">1.1.79</span>
+  <span><span class="deva verse-first">समुद्रं क्षोभयामास शरैरादित्यसन्निभैः।</span> <span class="meta">· <span class="deva">नारदः</span></span></span>
+</a>
+<a class="verse-link" href="verse-80.html">
+  <span class="verse-num">1.1.80</span>
+  <span><span class="deva verse-first">समुद्रवचनाच्चैव नलं सेतुमकारयत्।</span> <span class="meta">· <span class="deva">नारदः</span></span></span>
+</a>
+<a class="verse-link" href="verse-81.html">
+  <span class="verse-num">1.1.81</span>
+  <span><span class="deva verse-first">रामः सीतामनुप्राप्य परां व्रीडामुपागमत्।</span> <span class="meta">· <span class="deva">नारदः</span></span></span>
+</a>
+<a class="verse-link" href="verse-82.html">
+  <span class="verse-num">1.1.82</span>
+  <span><span class="deva verse-first">अमृष्यमाणा सा सीता विवेश ज्वलनं सती।</span> <span class="meta">· <span class="deva">नारदः</span></span></span>
+</a>
+<a class="verse-link" href="verse-83.html">
+  <span class="verse-num">1.1.83</span>
+  <span><span class="deva verse-first">बभौ रामस्सम्प्रहृष्टः पूजितस्सर्वदैवतैः।</span> <span class="meta">· <span class="deva">नारदः</span></span></span>
+</a>
+<a class="verse-link" href="verse-84.html">
+  <span class="verse-num">1.1.84</span>
+  <span><span class="deva verse-first">सदेवर्षिगणं तुष्टं राघवस्य महात्मनः।</span> <span class="meta">· <span class="deva">नारदः</span></span></span>
+</a>
+<a class="verse-link" href="verse-85.html">
+  <span class="verse-num">1.1.85</span>
+  <span><span class="deva verse-first">कृतकृत्यस्तदा रामो विज्वरः प्रमुमोद ह।</span> <span class="meta">· <span class="deva">नारदः</span></span></span>
+</a>
+<a class="verse-link" href="verse-86.html">
+  <span class="verse-num">1.1.86</span>
+  <span><span class="deva verse-first">अयोध्यां प्रस्थितो रामः पुष्पकेण सुहृद्वृतः।</span> <span class="meta">· <span class="deva">नारदः</span></span></span>
+</a>
+<a class="verse-link" href="verse-87.html">
+  <span class="verse-num">1.1.87</span>
+  <span><span class="deva verse-first">भरतस्यान्तिकं रामो हनूमन्तं व्यसर्जयत्।</span> <span class="meta">· <span class="deva">नारदः</span></span></span>
+</a>
+<a class="verse-link" href="verse-88.html">
+  <span class="verse-num">1.1.88</span>
+  <span><span class="deva verse-first">पुष्पकं तत्समारुह्य नन्दिग्रामं ययौ तदा।</span> <span class="meta">· <span class="deva">नारदः</span></span></span>
+</a>
+<a class="verse-link" href="verse-89.html">
+  <span class="verse-num">1.1.89</span>
+  <span><span class="deva verse-first">रामस्सीतामनुप्राप्य राज्यं पुनरवाप्तवान्।</span> <span class="meta">· <span class="deva">नारदः</span></span></span>
+</a>
+<a class="verse-link" href="verse-90.html">
+  <span class="verse-num">1.1.90</span>
+  <span><span class="deva verse-first">निरामयो ह्यरोगश्च दुर्भिक्षभयवर्जितः।</span> <span class="meta">· <span class="deva">नारदः</span></span></span>
+</a>
+<a class="verse-link" href="verse-91.html">
+  <span class="verse-num">1.1.91</span>
+  <span><span class="deva verse-first">नार्यश्चाविधवा नित्यं भविष्यन्ति पतिव्रताः।</span> <span class="meta">· <span class="deva">नारदः</span></span></span>
+</a>
+<a class="verse-link" href="verse-92.html">
+  <span class="verse-num">1.1.92</span>
+  <span><span class="deva verse-first">न वातजं भयं किञ्चिन्नापि ज्वरकृतं तथा।</span> <span class="meta">· <span class="deva">नारदः</span></span></span>
+</a>
+<a class="verse-link" href="verse-93.html">
+  <span class="verse-num">1.1.93</span>
+  <span><span class="deva verse-first">नगराणि च राष्ट्राणि धनधान्ययुतानि च।</span> <span class="meta">· <span class="deva">नारदः</span></span></span>
+</a>
+<a class="verse-link" href="verse-94.html">
+  <span class="verse-num">1.1.94</span>
+  <span><span class="deva verse-first">अश्वमेधशतैरिष्ट्वा तथा बहुसुवर्णकैः।</span> <span class="meta">· <span class="deva">नारदः</span></span></span>
+</a>
+<a class="verse-link" href="verse-95.html">
+  <span class="verse-num">1.1.95</span>
+  <span><span class="deva verse-first">असंख्येयं धनं दत्वा ब्राह्मणेभ्यो महायशाः।</span> <span class="meta">· <span class="deva">नारदः</span></span></span>
+</a>
+<a class="verse-link" href="verse-96.html">
+  <span class="verse-num">1.1.96</span>
+  <span><span class="deva verse-first">चातुर्वर्ण्यं च लोकेऽस्मिन् स्वे स्वे धर्मे नियोक्ष्यति।</span> <span class="meta">· <span class="deva">नारदः</span></span></span>
+</a>
+<a class="verse-link" href="verse-97.html">
+  <span class="verse-num">1.1.97</span>
+  <span><span class="deva verse-first">रामो राज्यमुपासित्वा ब्रह्मलोकं प्रयास्यति।</span> <span class="meta">· <span class="deva">नारदः</span></span></span>
+</a>
+<a class="verse-link" href="verse-98.html">
+  <span class="verse-num">1.1.98</span>
+  <span><span class="deva verse-first">यः पठेद्रामचरितं सर्वपापैः प्रमुच्यते।</span> <span class="meta">· <span class="deva">नारदः</span></span></span>
+</a>
+<a class="verse-link" href="verse-99.html">
+  <span class="verse-num">1.1.99</span>
+  <span><span class="deva verse-first">सपुत्रपौत्रस्सगणः प्रेत्य स्वर्गे महीयते॥९९॥</span> <span class="meta">· <span class="deva">नारदः</span></span></span>
+</a>
+<a class="verse-link" href="verse-100.html">
+  <span class="verse-num">1.1.100</span>
+  <span><span class="deva verse-first">पठन्द्विजो वागृषभत्वमीयात्स्यात्क्षत्रियो भूमिपतित्वमीयात्।</span> <span class="meta">· <span class="deva">नारदः</span></span></span>
+</a>
+
+<div class="jayjay end deva">॥ श्रीरामजयम् ॥</div>
+<div class="footer"><span class="bl-en lang-en">Vālmīki Rāmāyaṇa Study &middot; a local library &mdash; works offline, no internet needed.</span><span class="bl-mr lang-mr">वाल्मीकि रामायण अभ्यास &middot; स्थानिक ग्रंथालय &mdash; ऑफलाइन चालते, इंटरनेट लागत नाही.</span></div>
+</div>
+
+<script>
+(function(){
+  var LANG_KEY = 'ramayana-lang';
+  function applyLang(l){
+    document.body.setAttribute('data-lang', l);
+    var btns = document.querySelectorAll('[data-setlang]');
+    for(var i = 0; i < btns.length; i++)
+      btns[i].classList.toggle('on', btns[i].getAttribute('data-setlang') === l);
+    try { localStorage.setItem(LANG_KEY, l); } catch(e) {}
+  }
+  var initLang = 'both';
+  try { initLang = localStorage.getItem(LANG_KEY) || 'both'; } catch(e) {}
+  applyLang(initLang);
+  document.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('[data-setlang]') : null;
+    if(b) applyLang(b.getAttribute('data-setlang'));
+  });
+})();
+</script>
+
+<script>(function(){document.querySelectorAll('form.goto').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();
+var k=parseInt(f.k.value,10),m=parseInt(f.getAttribute('data-max'),10),n=parseInt(f.getAttribute('data-min'),10)||1;
+if(!k||k<n||k>m){f.k.setCustomValidity(n+'–'+m);f.k.reportValidity();return;}f.k.setCustomValidity('');
+location.href=f.getAttribute('data-pat').replace('{k}',k);});});})();</script>
+</body>
+</html>

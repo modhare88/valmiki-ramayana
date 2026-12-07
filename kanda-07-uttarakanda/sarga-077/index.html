@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sarga 77 — Uttarakāṇḍa</title>
+<style>:root{
+  --paper:#faf6ee; --ink:#2b241c; --muted:#6f6355;
+  --accent:#9a3b1e; --accent-soft:#f5e7d2; --card:#fffdf8;
+  --border:#e5d9c3; --gold:#a8791f;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:Georgia,'Times New Roman','Noto Serif Devanagari','Tiro Devanagari Sanskrit',serif;
+  line-height:1.7;font-size:17px}
+.deva{font-family:'Tiro Devanagari Sanskrit','Noto Sans Devanagari','Noto Serif Devanagari','Kokila','Mangal',serif}
+.wrap{max-width:780px;margin:0 auto;padding:1.25rem 1.25rem 4rem}
+a{color:var(--accent)}
+.apphead{display:flex;align-items:center;justify-content:space-between;gap:.6rem;
+  padding:.9rem 0;border-bottom:1px solid var(--border);margin-bottom:1.2rem}
+.apphead a.brand{text-decoration:none;color:var(--ink);font-weight:bold;font-size:1.1rem}
+.apphead a.brand span{color:var(--accent)}
+.topbar{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;
+  font-size:.95rem;margin-bottom:.6rem}
+.topbar .crumb{color:var(--muted);text-decoration:none}
+.topbar .crumb:hover{color:var(--accent)}
+.topbar .here{font-weight:bold}
+.speaker{display:inline-block;background:var(--accent-soft);color:var(--accent);
+  border-radius:20px;padding:.25rem 1rem;font-size:.95rem;margin-bottom:.8rem}
+.verse-block{background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:1.75rem 1.5rem;text-align:center;margin:1.5rem 0;box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.verse-deva{font-size:1.65rem;line-height:2.1;color:var(--ink)}
+.verse-iast{font-style:italic;color:var(--muted);margin-top:.9rem;line-height:1.9}
+.verse-trans{margin-top:1rem;padding-top:1rem;border-top:1px dashed var(--border);
+  font-size:1.05rem;text-align:left}
+.verse-vigraha{margin-top:.9rem;padding:.8rem 1rem;background:#f7f1e3;border-radius:8px;text-align:left}
+.verse-vigraha .lbl{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:.3rem}
+.verse-vigraha .deva{font-size:1.15rem;line-height:2}
+.vig-iast{font-style:italic;color:var(--muted);font-size:.9rem;margin-top:.3rem}
+.trans-label{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:.2rem}
+.lang-mr{margin-top:.7rem}
+body[data-lang="en"] .lang-mr{display:none}
+body[data-lang="mr"] .lang-en{display:none}
+body[data-lang="en"] .lang-sep,body[data-lang="mr"] .lang-sep{display:none}
+h2 .lang-mr,h3 .lang-mr{font-weight:normal}
+.langset{display:flex;gap:.25rem;background:var(--accent-soft);border-radius:20px;padding:.2rem}
+.langset button{border:0;background:transparent;border-radius:14px;padding:.25rem .7rem;
+  font-size:.8rem;cursor:pointer;color:var(--muted);font-family:inherit}
+.langset button.on{background:var(--card);color:var(--accent);font-weight:bold;
+  box-shadow:0 1px 3px rgba(0,0,0,.12)}
+h1{font-size:1.9rem;margin:.4rem 0 .2rem}
+h2{font-size:1.3rem;color:var(--accent);margin:2.2rem 0 .8rem;
+  padding-bottom:.3rem;border-bottom:2px solid var(--accent-soft)}
+.meta{color:var(--muted);font-size:.95rem}
+.themes{margin:0 0 1rem;padding-left:1.2rem}
+.themes li{margin:.3rem 0}
+.word{background:var(--card);border:1px solid var(--border);border-radius:10px;
+  padding:1rem 1.1rem;margin:0 0 .9rem}
+.word-head{display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap}
+.word-deva{font-size:1.35rem;font-weight:bold;color:var(--accent)}
+.word-iast{font-style:italic;color:var(--muted)}
+.word-grammar{display:inline-block;font-size:.8rem;background:var(--accent-soft);
+  color:#7a4a12;border-radius:20px;padding:.1rem .7rem;margin:.5rem 0}
+.word-meaning{margin:.4rem 0}
+.word-form{font-size:.85rem;color:var(--muted);font-style:italic}
+.word-usage{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:.7rem .9rem;margin-top:.7rem}
+.word-usage .deva{font-size:1.1rem}
+.usage-iast{font-style:italic;color:var(--muted);font-size:.92rem}
+.usage-meaning{font-size:.95rem}
+.commentary{background:var(--card);border:1px solid var(--border);border-radius:10px;
+  padding:1rem 1.2rem;margin:0 0 .9rem}
+.commentary .src{font-weight:bold;color:var(--accent);font-size:.95rem;
+  text-transform:uppercase;letter-spacing:.04em}
+.ch-card{display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:1.4rem;margin:0 0 1rem;text-decoration:none;color:var(--ink);
+  box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.ch-card:hover{border-color:var(--accent)}
+.ch-card h3{margin:0 0 .2rem;font-size:1.4rem;color:var(--accent)}
+.ch-card .deva{font-size:1.2rem;color:var(--muted)}
+.verse-link{display:flex;gap:1rem;align-items:baseline;background:var(--card);
+  border:1px solid var(--border);border-radius:10px;padding:.9rem 1.1rem;
+  margin:0 0 .7rem;text-decoration:none;color:var(--ink)}
+.verse-link:hover{border-color:var(--accent)}
+.verse-num{font-weight:bold;color:var(--accent);min-width:5.5rem;flex-shrink:0}
+.verse-first{font-size:1.05rem}
+.pagenav{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:2.5rem}
+.pagenav a{display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:10px;padding:.8rem 1rem;text-decoration:none;color:var(--ink)}
+.pagenav a:hover{border-color:var(--accent)}
+.pagenav .lbl{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.pagenav .next{text-align:right}
+.footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);
+  color:var(--muted);font-size:.85rem;text-align:center}
+.catch{font-size:1.25rem;color:var(--accent);margin:2.2rem 0 .7rem;
+  padding-bottom:.25rem;border-bottom:2px solid var(--accent-soft)}
+.recnote{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:.7rem .9rem;margin:1rem 0;font-size:.95rem}
+@media (max-width:600px){ .verse-deva{font-size:1.35rem} h1{font-size:1.5rem} }
+@media print{ .apphead,.pagenav{display:none} }
+.jayjay{text-align:center;color:var(--accent);font-size:1.2rem;letter-spacing:.02em;margin:.2rem 0 1.1rem}
+.jayjay.end{margin:2rem 0 1rem}
+.goto{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin:.9rem 0 .4rem;font-size:.92rem;color:var(--muted)}
+.goto select,.goto input{font:inherit;font-size:.92rem;padding:.2rem .5rem;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--ink)}
+.goto input{width:4.5rem}.goto button{font:inherit;font-size:.88rem;border:0;border-radius:14px;padding:.25rem .9rem;background:var(--accent);color:#fff;cursor:pointer}
+body[data-lang="both"] .goto .bl-mr{display:inline;margin:0}body[data-lang="both"] .goto .bl-mr::before{content:" / ";opacity:.6}
+body[data-lang="both"] .verse-num .bl-mr,body[data-lang="both"] .meta .bl-mr{display:inline;margin-top:0}
+body[data-lang="both"] .verse-num .bl-mr::before,body[data-lang="both"] .meta .bl-mr::before{content:" / ";font-weight:normal;opacity:.6}
+body[data-lang="both"] .tag .bl-mr,body[data-lang="both"] .toc a .bl-mr{display:inline;margin:0}
+body[data-lang="both"] .tag .bl-mr::before,body[data-lang="both"] .toc a .bl-mr::before{content:" / ";opacity:.6}
+body[data-lang="both"] .verse-link{flex-wrap:wrap;row-gap:.3rem}body[data-lang="both"] .verse-link .verse-num{min-width:0}
+body[data-lang="both"] .verse-link>span:last-child{flex:1 1 16rem}
+/*CSS-POLISH-2*/body[data-lang="both"] .bl-mr{display:block;margin-top:.12em}/*CSS-BLOCK*/</style>
+</head>
+<body data-lang="both">
+<div class="wrap">
+<div class="apphead">
+  <a class="brand" href="../../index.html"><span>&#x0950;</span> <span class="lang-en">Vālmīki Rāmāyaṇa Study</span><span class="lang-sep"> &middot; </span><span class="lang-mr">वाल्मीकि रामायण अभ्यास</span></a>
+  <div class="langset" role="group" aria-label="Language">
+    <button type="button" data-setlang="en">EN</button><button type="button" data-setlang="both" class="on">EN + मराठी</button><button type="button" data-setlang="mr">मराठी</button>
+  </div>
+</div>
+<div class="jayjay deva">॥ श्रीरामजयम् ॥</div>
+
+<div class="topbar">
+  <a class="crumb" href="../../index.html"><span class="lang-en">Vālmīki Rāmāyaṇa</span><span class="lang-sep"> &middot; </span><span class="lang-mr">वाल्मीकि रामायण</span></a><span>&rsaquo;</span>
+  <a class="crumb" href="../index.html"><span class="lang-en">Uttarakāṇḍa</span><span class="lang-sep"> &middot; </span><span class="lang-mr">उत्तरकाण्ड</span></a><span>&rsaquo;</span>
+  <span class="here"><span class="lang-en">Sarga 77</span><span class="lang-sep"> &middot; </span><span class="lang-mr">सर्ग 77</span></span>
+</div>
+<h1><span class="lang-en">Sarga 77: Agastya begins Śveta&#x27;s tale — the corpse-eating denizen of heaven</span><span class="lang-sep"> &middot; </span><span class="lang-mr">सर्ग 77: अगस्त्य श्वेताची कथा सांगायला सुरुवात करतात — स्वर्गातला प्रेतभक्षक</span></h1>
+<p class="meta"><span class="bl-en lang-en">Uttarakāṇḍa &middot; 22 verses</span><span class="bl-mr lang-mr">उत्तरकाण्ड · 22 श्लोक</span></p>
+<div class="lang-en"><div class="trans-label">English</div><p>To explain how he came by his divine ornament, Agastya begins telling Rāma the tale of King Śveta. He describes how, in the Tretā age, he entered a vast lifeless forest and found a wondrous lake, where he saw a plump, undecaying corpse — and then a radiant celestial being descend from a swan-drawn vimāna amid a thousand apsarasas, devour the corpse, bathe, and reascend. Astonished at the contradiction of a divine being eating a reviled corpse, Agastya questions him about who he is and why he eats such food.</p></div><div class="lang-mr"><div class="trans-label">मराठी</div><p>आपल्याला हे दिव्य अलंकार कसे मिळाले हे स्पष्ट करण्यासाठी अगस्त्य रामाला राजा श्वेताची कथा सांगायला सुरुवात करतात. त्रेतायुगात ते एका विशाल निर्जीव अरण्यात कसे शिरले आणि एक अद्भुत सरोवर कसे सापडले याचे ते वर्णन करतात, जिथे त्यांनी एक पुष्ट, नासलेले नसलेले प्रेत पाहिले — आणि मग एक तेजस्वी दिव्य व्यक्ती हंसांनी ओढलेल्या विमानातून हजार अप्सरांमध्ये उतरून प्रेत खाते, स्नान करते आणि पुन्हा वर जाते. प्रेतासारखे निंद्य अन्न खाणाऱ्या दिव्य व्यक्तीच्या या विसंगतीने आश्चर्यचकित होऊन अगस्त्य त्याला विचारतात की तो कोण आहे आणि असे अन्न का खातो.</p></div>
+<form class="goto" data-pat="verse-{k}.html" data-min="1" data-max="22"><span><span class="bl-en lang-en">Go to</span><span class="bl-mr lang-mr">येथे जा</span>:</span><label><span class="bl-en lang-en">verse</span><span class="bl-mr lang-mr">श्लोक</span> <input name="k" type="number" min="1" max="22" required></label><button type="submit"><span class="bl-en lang-en">Go</span><span class="bl-mr lang-mr">जा</span></button></form>
+<h2><span class="lang-en">Verses</span><span class="lang-mr"><br>श्लोक</span></h2>
+
+<a class="verse-link" href="verse-1.html">
+  <span class="verse-num">7.77.1</span>
+  <span><span class="deva verse-first">पुरा त्रेतायुगे राम बभूव बहुविस्तरम्।</span> <span class="meta">· <span class="deva">अगस्त्यः</span></span></span>
+</a>
+<a class="verse-link" href="verse-2.html">
+  <span class="verse-num">7.77.2</span>
+  <span><span class="deva verse-first">तस्मिन्निर्मानुषेऽरण्ये कुर्वाणस्तप उत्तमम्।</span> <span class="meta">· <span class="deva">अगस्त्यः</span></span></span>
+</a>
+<a class="verse-link" href="verse-3.html">
+  <span class="verse-num">7.77.3</span>
+  <span><span class="deva verse-first">तस्य रूपमरण्यस्य निर्देष्टुं न शशाक ह।</span> <span class="meta">· <span class="deva">अगस्त्यः</span></span></span>
+</a>
+<a class="verse-link" href="verse-4.html">
+  <span class="verse-num">7.77.4</span>
+  <span><span class="deva verse-first">तस्यारण्यस्य मध्ये तु सरो योजनमायतम्।</span> <span class="meta">· <span class="deva">अगस्त्यः</span></span></span>
+</a>
+<a class="verse-link" href="verse-5.html">
+  <span class="verse-num">7.77.5</span>
+  <span><span class="deva verse-first">पद्मोत्पलसमाकीर्णं समतिक्रान्तशैवलम्।</span> <span class="meta">· <span class="deva">अगस्त्यः</span></span></span>
+</a>
+<a class="verse-link" href="verse-6.html">
+  <span class="verse-num">7.77.6</span>
+  <span><span class="deva verse-first">अरजस्कं तथाऽक्षोभ्यं श्रीमत्पक्षिगणायुतम्।</span> <span class="meta">· <span class="deva">अगस्त्यः</span></span></span>
+</a>
+<a class="verse-link" href="verse-7.html">
+  <span class="verse-num">7.77.7</span>
+  <span><span class="deva verse-first">पुराणं पुण्यमत्यर्थं तपस्विजनवर्जितम्।</span> <span class="meta">· <span class="deva">अगस्त्यः</span></span></span>
+</a>
+<a class="verse-link" href="verse-8.html">
+  <span class="verse-num">7.77.8</span>
+  <span><span class="deva verse-first">प्रभाते काल्यमुत्थाय सरस्तदुपचक्रमे।</span> <span class="meta">· <span class="deva">अगस्त्यः</span></span></span>
+</a>
+<a class="verse-link" href="verse-9.html">
+  <span class="verse-num">7.77.9</span>
+  <span><span class="deva verse-first">पङ्किभेदेन पुष्टाङ्गं समाश्रितसरोवरम्।</span> <span class="meta">· <span class="deva">अगस्त्यः</span></span></span>
+</a>
+<a class="verse-link" href="verse-10.html">
+  <span class="verse-num">7.77.10</span>
+  <span><span class="deva verse-first">तमर्थं चिन्तयानोऽहं मुहूर्तं तत्र राघव।</span> <span class="meta">· <span class="deva">अगस्त्यः</span></span></span>
+</a>
+<a class="verse-link" href="verse-11.html">
+  <span class="verse-num">7.77.11</span>
+  <span><span class="deva verse-first">अथापश्यं मुहूर्तेन दिव्यमद्भुतदर्शनम्।</span> <span class="meta">· <span class="deva">अगस्त्यः</span></span></span>
+</a>
+<a class="verse-link" href="verse-12.html">
+  <span class="verse-num">7.77.12</span>
+  <span><span class="deva verse-first">अत्यर्थं स्वर्गिणं तं विमाने रघुनन्दन।</span> <span class="meta">· <span class="deva">अगस्त्यः</span></span></span>
+</a>
+<a class="verse-link" href="verse-13.html">
+  <span class="verse-num">7.77.13</span>
+  <span><span class="deva verse-first">गायन्ति दिव्यगेयानि वादयन्ति तथाऽपराः।</span> <span class="meta">· <span class="deva">अगस्त्यः</span></span></span>
+</a>
+<a class="verse-link" href="verse-14.html">
+  <span class="verse-num">7.77.14</span>
+  <span><span class="deva verse-first">अपराश्चन्द्ररश्म्याभैर्हेमदण्डैश्च चामरैः।</span> <span class="meta">· <span class="deva">अगस्त्यः</span></span></span>
+</a>
+<a class="verse-link" href="verse-15.html">
+  <span class="verse-num">7.77.15</span>
+  <span><span class="deva verse-first">पश्यतो मे तदा राम विमानादवरुह्य च।</span> <span class="meta">· <span class="deva">अगस्त्यः</span></span></span>
+</a>
+<a class="verse-link" href="verse-16.html">
+  <span class="verse-num">7.77.16</span>
+  <span><span class="deva verse-first">तथा भुक्त्वा यथाकामं मांसं बहु सुपीवरम्।</span> <span class="meta">· <span class="deva">अगस्त्यः</span></span></span>
+</a>
+<a class="verse-link" href="verse-17.html">
+  <span class="verse-num">7.77.17</span>
+  <span><span class="deva verse-first">उपस्पृश्य यथान्यायं स स्वर्गी रघुपुङ्गव।</span> <span class="meta">· <span class="deva">अगस्त्यः</span></span></span>
+</a>
+<a class="verse-link" href="verse-18.html">
+  <span class="verse-num">7.77.18</span>
+  <span><span class="deva verse-first">तमहं देवसङ्काशमारोहन्तमुदीक्ष्य वै।</span> <span class="meta">· <span class="deva">अगस्त्यः</span></span></span>
+</a>
+<a class="verse-link" href="verse-19.html">
+  <span class="verse-num">7.77.19</span>
+  <span><span class="deva verse-first">को भवान्देवसङ्काश आहारश्च विगर्हितः।</span> <span class="meta">· <span class="deva">अगस्त्यः</span></span></span>
+</a>
+<a class="verse-link" href="verse-20.html">
+  <span class="verse-num">7.77.20</span>
+  <span><span class="deva verse-first">कस्य स्यादीदृशो भाव आहारो देवसम्मतः।</span> <span class="meta">· <span class="deva">अगस्त्यः</span></span></span>
+</a>
+<a class="verse-link" href="verse-21.html">
+  <span class="verse-num">7.77.21</span>
+  <span><span class="deva verse-first">नाहमौपयिकं मन्ये तव भक्ष्यमिदं शवम्॥२१॥</span> <span class="meta">· <span class="deva">अगस्त्यः</span></span></span>
+</a>
+<a class="verse-link" href="verse-22.html">
+  <span class="verse-num">7.77.22</span>
+  <span><span class="deva verse-first">इत्येवमुक्तः स नरेन्द्र नाकी कौतूहलात्सूनृतया गिरा च।</span> <span class="meta">· <span class="deva">अगस्त्यः</span></span></span>
+</a>
+
+<div class="jayjay end deva">॥ श्रीरामजयम् ॥</div>
+<div class="footer"><span class="bl-en lang-en">Vālmīki Rāmāyaṇa Study &middot; a local library &mdash; works offline, no internet needed.</span><span class="bl-mr lang-mr">वाल्मीकि रामायण अभ्यास &middot; स्थानिक ग्रंथालय &mdash; ऑफलाइन चालते, इंटरनेट लागत नाही.</span></div>
+</div>
+
+<script>
+(function(){
+  var LANG_KEY = 'ramayana-lang';
+  function applyLang(l){
+    document.body.setAttribute('data-lang', l);
+    var btns = document.querySelectorAll('[data-setlang]');
+    for(var i = 0; i < btns.length; i++)
+      btns[i].classList.toggle('on', btns[i].getAttribute('data-setlang') === l);
+    try { localStorage.setItem(LANG_KEY, l); } catch(e) {}
+  }
+  var initLang = 'both';
+  try { initLang = localStorage.getItem(LANG_KEY) || 'both'; } catch(e) {}
+  applyLang(initLang);
+  document.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('[data-setlang]') : null;
+    if(b) applyLang(b.getAttribute('data-setlang'));
+  });
+})();
+</script>
+
+<script>(function(){document.querySelectorAll('form.goto').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();
+var k=parseInt(f.k.value,10),m=parseInt(f.getAttribute('data-max'),10),n=parseInt(f.getAttribute('data-min'),10)||1;
+if(!k||k<n||k>m){f.k.setCustomValidity(n+'–'+m);f.k.reportValidity();return;}f.k.setCustomValidity('');
+location.href=f.getAttribute('data-pat').replace('{k}',k);});});})();</script>
+</body>
+</html>

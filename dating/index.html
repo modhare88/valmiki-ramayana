@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dating the Rāmāyaṇa — Investigation</title>
+<style>:root{
+  --paper:#faf6ee; --ink:#2b241c; --muted:#6f6355;
+  --accent:#9a3b1e; --accent-soft:#f5e7d2; --card:#fffdf8;
+  --border:#e5d9c3; --gold:#a8791f;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:Georgia,'Times New Roman','Noto Serif Devanagari','Tiro Devanagari Sanskrit',serif;
+  line-height:1.7;font-size:17px}
+.deva{font-family:'Tiro Devanagari Sanskrit','Noto Sans Devanagari','Noto Serif Devanagari','Kokila','Mangal',serif}
+.wrap{max-width:780px;margin:0 auto;padding:1.25rem 1.25rem 4rem}
+a{color:var(--accent)}
+.apphead{display:flex;align-items:center;justify-content:space-between;gap:.6rem;
+  padding:.9rem 0;border-bottom:1px solid var(--border);margin-bottom:1.2rem}
+.apphead a.brand{text-decoration:none;color:var(--ink);font-weight:bold;font-size:1.1rem}
+.apphead a.brand span{color:var(--accent)}
+.topbar{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;
+  font-size:.95rem;margin-bottom:.6rem}
+.topbar .crumb{color:var(--muted);text-decoration:none}
+.topbar .crumb:hover{color:var(--accent)}
+.topbar .here{font-weight:bold}
+.speaker{display:inline-block;background:var(--accent-soft);color:var(--accent);
+  border-radius:20px;padding:.25rem 1rem;font-size:.95rem;margin-bottom:.8rem}
+.verse-block{background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:1.75rem 1.5rem;text-align:center;margin:1.5rem 0;box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.verse-deva{font-size:1.65rem;line-height:2.1;color:var(--ink)}
+.verse-iast{font-style:italic;color:var(--muted);margin-top:.9rem;line-height:1.9}
+.verse-trans{margin-top:1rem;padding-top:1rem;border-top:1px dashed var(--border);
+  font-size:1.05rem;text-align:left}
+.verse-vigraha{margin-top:.9rem;padding:.8rem 1rem;background:#f7f1e3;border-radius:8px;text-align:left}
+.verse-vigraha .lbl{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:.3rem}
+.verse-vigraha .deva{font-size:1.15rem;line-height:2}
+.vig-iast{font-style:italic;color:var(--muted);font-size:.9rem;margin-top:.3rem}
+.trans-label{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:.2rem}
+.lang-mr{margin-top:.7rem}
+body[data-lang="en"] .lang-mr{display:none}
+body[data-lang="mr"] .lang-en{display:none}
+body[data-lang="en"] .lang-sep,body[data-lang="mr"] .lang-sep{display:none}
+h2 .lang-mr,h3 .lang-mr{font-weight:normal}
+.langset{display:flex;gap:.25rem;background:var(--accent-soft);border-radius:20px;padding:.2rem}
+.langset button{border:0;background:transparent;border-radius:14px;padding:.25rem .7rem;
+  font-size:.8rem;cursor:pointer;color:var(--muted);font-family:inherit}
+.langset button.on{background:var(--card);color:var(--accent);font-weight:bold;
+  box-shadow:0 1px 3px rgba(0,0,0,.12)}
+h1{font-size:1.9rem;margin:.4rem 0 .2rem}
+h2{font-size:1.3rem;color:var(--accent);margin:2.2rem 0 .8rem;
+  padding-bottom:.3rem;border-bottom:2px solid var(--accent-soft)}
+.meta{color:var(--muted);font-size:.95rem}
+.themes{margin:0 0 1rem;padding-left:1.2rem}
+.themes li{margin:.3rem 0}
+.word{background:var(--card);border:1px solid var(--border);border-radius:10px;
+  padding:1rem 1.1rem;margin:0 0 .9rem}
+.word-head{display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap}
+.word-deva{font-size:1.35rem;font-weight:bold;color:var(--accent)}
+.word-iast{font-style:italic;color:var(--muted)}
+.word-grammar{display:inline-block;font-size:.8rem;background:var(--accent-soft);
+  color:#7a4a12;border-radius:20px;padding:.1rem .7rem;margin:.5rem 0}
+.word-meaning{margin:.4rem 0}
+.word-form{font-size:.85rem;color:var(--muted);font-style:italic}
+.word-usage{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:.7rem .9rem;margin-top:.7rem}
+.word-usage .deva{font-size:1.1rem}
+.usage-iast{font-style:italic;color:var(--muted);font-size:.92rem}
+.usage-meaning{font-size:.95rem}
+.commentary{background:var(--card);border:1px solid var(--border);border-radius:10px;
+  padding:1rem 1.2rem;margin:0 0 .9rem}
+.commentary .src{font-weight:bold;color:var(--accent);font-size:.95rem;
+  text-transform:uppercase;letter-spacing:.04em}
+.ch-card{display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:1.4rem;margin:0 0 1rem;text-decoration:none;color:var(--ink);
+  box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.ch-card:hover{border-color:var(--accent)}
+.ch-card h3{margin:0 0 .2rem;font-size:1.4rem;color:var(--accent)}
+.ch-card .deva{font-size:1.2rem;color:var(--muted)}
+.verse-link{display:flex;gap:1rem;align-items:baseline;background:var(--card);
+  border:1px solid var(--border);border-radius:10px;padding:.9rem 1.1rem;
+  margin:0 0 .7rem;text-decoration:none;color:var(--ink)}
+.verse-link:hover{border-color:var(--accent)}
+.verse-num{font-weight:bold;color:var(--accent);min-width:5.5rem;flex-shrink:0}
+.verse-first{font-size:1.05rem}
+.pagenav{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:2.5rem}
+.pagenav a{display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:10px;padding:.8rem 1rem;text-decoration:none;color:var(--ink)}
+.pagenav a:hover{border-color:var(--accent)}
+.pagenav .lbl{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.pagenav .next{text-align:right}
+.footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);
+  color:var(--muted);font-size:.85rem;text-align:center}
+.catch{font-size:1.25rem;color:var(--accent);margin:2.2rem 0 .7rem;
+  padding-bottom:.25rem;border-bottom:2px solid var(--accent-soft)}
+.recnote{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:.7rem .9rem;margin:1rem 0;font-size:.95rem}
+@media (max-width:600px){ .verse-deva{font-size:1.35rem} h1{font-size:1.5rem} }
+@media print{ .apphead,.pagenav{display:none} }
+.jayjay{text-align:center;color:var(--accent);font-size:1.2rem;letter-spacing:.02em;margin:.2rem 0 1.1rem}
+.jayjay.end{margin:2rem 0 1rem}
+.goto{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin:.9rem 0 .4rem;font-size:.92rem;color:var(--muted)}
+.goto select,.goto input{font:inherit;font-size:.92rem;padding:.2rem .5rem;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--ink)}
+.goto input{width:4.5rem}.goto button{font:inherit;font-size:.88rem;border:0;border-radius:14px;padding:.25rem .9rem;background:var(--accent);color:#fff;cursor:pointer}
+body[data-lang="both"] .goto .bl-mr{display:inline;margin:0}body[data-lang="both"] .goto .bl-mr::before{content:" / ";opacity:.6}
+body[data-lang="both"] .verse-num .bl-mr,body[data-lang="both"] .meta .bl-mr{display:inline;margin-top:0}
+body[data-lang="both"] .verse-num .bl-mr::before,body[data-lang="both"] .meta .bl-mr::before{content:" / ";font-weight:normal;opacity:.6}
+body[data-lang="both"] .tag .bl-mr,body[data-lang="both"] .toc a .bl-mr{display:inline;margin:0}
+body[data-lang="both"] .tag .bl-mr::before,body[data-lang="both"] .toc a .bl-mr::before{content:" / ";opacity:.6}
+body[data-lang="both"] .verse-link{flex-wrap:wrap;row-gap:.3rem}body[data-lang="both"] .verse-link .verse-num{min-width:0}
+body[data-lang="both"] .verse-link>span:last-child{flex:1 1 16rem}
+/*CSS-POLISH-2*/body[data-lang="both"] .bl-mr{display:block;margin-top:.12em}/*CSS-BLOCK*/</style>
+</head>
+<body data-lang="both">
+<div class="wrap">
+<div class="apphead">
+  <a class="brand" href="../index.html"><span>&#x0950;</span> <span class="lang-en">Vālmīki Rāmāyaṇa Study</span><span class="lang-sep"> &middot; </span><span class="lang-mr">वाल्मीकि रामायण अभ्यास</span></a>
+  <div class="langset" role="group" aria-label="Language">
+    <button type="button" data-setlang="en">EN</button><button type="button" data-setlang="both" class="on">EN + मराठी</button><button type="button" data-setlang="mr">मराठी</button>
+  </div>
+</div>
+<div class="jayjay deva">॥ श्रीरामजयम् ॥</div>
+
+<div class="topbar">
+  <a class="crumb" href="../index.html"><span class="lang-en">Vālmīki Rāmāyaṇa</span><span class="lang-sep"> &middot; </span><span class="lang-mr">वाल्मीकि रामायण</span></a><span>&rsaquo;</span>
+  <span class="here"><span class="lang-en">Dating the Rāmāyaṇa</span><span class="lang-sep"> &middot; </span><span class="lang-mr">रामायणाचा कालनिर्णय</span></span>
+</div>
+<h1><span class="bl-en lang-en">Dating the Rāmāyaṇa</span><span class="bl-mr lang-mr">रामायणाचा कालनिर्णय</span></h1>
+<div class="deva" style="font-size:1.4rem;color:var(--muted)">रामायणकालनिर्णयः</div>
+<div class="lang-en"><div class="trans-label">English</div><p>When did the Rāmāyaṇa happen — as history, not only as poetry? Vālmīki packed his epic with hundreds of astronomical observations: planetary positions, nakṣatras, eclipses, seasons, comets. Because the sky is a clock — precession of the equinoxes moves the celestial markers in a fixed 26,000-year cycle — those observations can be dated. This page presents the investigations, with Nilesh Oak&#x27;s archaeoastronomical timeline as the preferred, most scientific one.</p></div><div class="lang-mr"><div class="trans-label">मराठी</div><p>रामायण कधी घडले — केवळ काव्य म्हणून नव्हे, तर इतिहास म्हणून? वाल्मीकींनी आपल्या महाकाव्यात शेकडो खगोलशास्त्रीय निरिक्षणे नोंदवली आहेत: ग्रहस्थिती, नक्षत्रे, ग्रहणे, ऋतू, धूमकेतू. आकाश हे एक घड्याळच आहे — विषुवसंपातांचे अयनचलन आकाशीय संदर्भबिंदूंना ठरावीक 26,000 वर्षांच्या चक्रात हलवते — त्यामुळे त्या निरिक्षणांचे कालनिर्धारण करता येते. हे पान त्या संशोधनांचा आढावा देते; त्यात निलेश ओक यांची पुरातत्त्व-खगोलशास्त्रीय कालरेषा सर्वात शास्त्रीय म्हणून अधिमान्य मानली आहे.</p></div>
+
+<h2 class="catch"><span class="bl-en lang-en">Nilesh Nilkanth Oak — The Historic Rama</span><span class="bl-mr lang-mr">निलेश नीळकंठ ओक — द हिस्टॉरिक राम</span></h2>
+<p class="meta"><span class="bl-en lang-en">Rāma-Rāvaṇa yuddha: 12209 BCE; Rāma-janma: ~12240 BCE (13th millennium BCE — &#x27;the Rāmāyaṇa Millennium&#x27;)</span><span class="bl-mr lang-mr">राम-रावण युद्ध: इ.स.पू. १२२०९; रामजन्म: सुमारे इ.स.पू. १२२४० (इ.स.पू. १३वे सहस्रक — 'रामायण-सहस्रक')</span></p>
+<div class="lang-en"><div class="recnote"><b>Preferred timeline.</b> This is the most scientific dating — grounded in verifiable astronomical observations recorded in the text itself.</div></div><div class="lang-mr"><div class="recnote"><b>प्राधान्य कालरेखा.</b> ही सर्वांत शास्त्रीय कालनिर्णय-पद्धत आहे — मजकुरातच नोंदवलेल्या तपासण्यायोग्य खगोलीय निरीक्षणांवर आधारित.</div></div>
+<div class="lang-en"><div class="trans-label">English</div><p>Nilesh Oak, author of &#x27;The Historic Rama: Indian Civilization at the End of Pleistocene&#x27;, treats the Vālmīki Rāmāyaṇa as a historical document and dates it through 600+ astronomical observations in the text. His method has two stages. First, four &#x27;astronomy poison pills&#x27; — independent precession-based observations that, he argues, make any date later than 10,000 BCE impossible. Second, a unique near-earth observation that pins the exact year: a comet (identified as 2P/Encke) seen near Mūla nakṣatra while Rāma&#x27;s army marched toward Laṅkā, brightest around 9–10 September 12209 BCE. Counting back from Rāma&#x27;s return to Ayodhyā on Chaitra Śuddha Navamī (~17 December 12209 BCE) at the end of the 14-year exile, he places Rāma&#x27;s birth around 12240 BCE. Oak further argues that Sugrīva&#x27;s famous search directions (Kiṣkindhākāṇḍa) describe Ice-Age geography — coastlines and landmasses as they were ~14,000 years ago — corroborating the deep date across oceanography, climatology and geology.</p></div><div class="lang-mr"><div class="trans-label">मराठी</div><p>&#x27;द हिस्टॉरिक राम: इंडियन सिव्हिलायझेशन अ‍ॅट द एंड ऑफ प्लाइस्टोसीन&#x27; या ग्रंथाचे लेखक निलेश ओक वाल्मीकी रामायणाकडे ऐतिहासिक दस्तऐवज म्हणून पाहतात आणि ग्रंथातील 600हून अधिक खगोलशास्त्रीय निरिक्षणांवरून त्याचे कालनिर्धारण करतात. त्यांची पद्धत दोन टप्प्यांची आहे. प्रथम, चार &#x27;खगोलशास्त्रीय पॉइझन पिल्स&#x27; — स्वतंत्र अयनचलन-आधारित निरिक्षणे, ज्यांच्या आधारे त्यांच्या मते 10,000 ईसापूर्वपेक्षा नंतरची कोणतीही तारीख अशक्य ठरते. दुसरे, नेमके वर्ष निश्चित करणारे एक अद्वितीय पृथ्वी-जवळचे निरिक्षण: रामाचे सैन्य लंकेकडे कूच करत असताना मूळ नक्षत्राजवळ दिसलेला धूमकेतू (2पी/एंके म्हणून ओळखला गेलेला), जो 9–10 सप्टेंबर 12209 ईसापूर्वच्या सुमारास सर्वाधिक तेजस्वी होता. 14 वर्षांच्या वनवासाच्या अखेरीस चैत्र शुद्ध नवमीस (~17 डिसेंबर 12209 ईसापूर्व) राम अयोध्येला परतले, तेथून मागे मोजून ओक रामाचा जन्म सुमारे 12240 ईसापूर्व ठरवतात. याशिवाय ओक यांचा युक्तिवाद आहे की सुग्रीवाच्या प्रसिद्ध शोध-दिशा (किष्किंधाकांड) हिमयुगीन भूगोलाचे वर्णन करतात — किनारपट्ट्या आणि भूखंड जसे ~14,000 वर्षांपूर्वी होते तसे — ज्यामुळे महासागरशास्त्र, हवामानशास्त्र आणि भूशास्त्र या क्षेत्रांतून खोल तारखेला पुष्टी मिळते.</p></div>
+<ul class="themes"><li><span class="lang-en">Four precession &#x27;linchpins&#x27; point to 10,000 BCE or earlier: (1) Chaitra month falling in Śarad season (10,500–15,000 BCE); (2) Āśvina month in Vasanta season (11,800–16,500 BCE); (3) the sun setting near Puṣya nakṣatra during Hemanta season (11,500–17,500 BCE); (4) Abhijit (Vega) as the pole star (10,000–14,000 BCE).</span><span class="lang-sep"> &middot; </span><span class="lang-mr">अयनचलनाचे चार &#x27;लिंचपिन&#x27; मुद्दे 10,000 ईसापूर्व किंवा त्यापूर्वीकडे निर्देश करतात: (1) शरद ऋतूत चैत्र महिना येणे (10,500–15,000 ईसापूर्व); (2) वसंत ऋतूत आश्विन महिना (11,800–16,500 ईसापूर्व); (3) हेमंत ऋतूत पुष्य नक्षत्राजवळ सूर्यास्त (11,500–17,500 ईसापूर्व); (4) अभिजित (वेगा) हा ध्रुवतारा असणे (10,000–14,000 ईसापूर्व).</span></li><li><span class="lang-en">Unique anchor: a comet near Mūla nakṣatra, brightest 9–10 September 12209 BCE, fixing the year of the Rāma-Rāvaṇa war.</span><span class="lang-sep"> &middot; </span><span class="lang-mr">अद्वितीय आधारबिंदू: मूळ नक्षत्राजवळचा धूमकेतू, 9–10 सप्टेंबर 12209 ईसापूर्व रोजी सर्वाधिक तेजस्वी, ज्यामुळे राम-रावण युद्धाचे वर्ष निश्चित झाले.</span></li><li><span class="lang-en">Rāma&#x27;s return to Ayodhyā dated to ~17 December 12209 BCE (Chaitra Śuddha Navamī, end of the 14th year of exile); birth therefore ~12240 BCE.</span><span class="lang-sep"> &middot; </span><span class="lang-mr">रामांचे अयोध्येस पुनरागमन ~17 डिसेंबर 12209 ईसापूर्व (चैत्र शुद्ध नवमी, 14व्या वनवासवर्षाचा अंत) असे ठरले; त्यामुळे जन्म ~12240 ईसापूर्व.</span></li><li><span class="lang-en">600+ supporting observations claimed across the epic; Sugrīva&#x27;s world-geography matched to Ice-Age coastlines.</span><span class="lang-sep"> &middot; </span><span class="lang-mr">संपूर्ण महाकाव्यात 600हून अधिक पूरक निरिक्षणे असल्याचा दावा; सुग्रीवाचा जगभूगोल हिमयुगीन किनारपट्ट्यांशी जुळतो.</span></li><li><span class="lang-en">Note: the thesis is debated — critics (e.g., Raja Ram Mohan Roy&#x27;s detailed refutation series) dispute the season-month readings and the reliability of planetarium software for 12,000 BCE. The investigation is presented here as the most systematic scientific attempt, not as settled consensus.</span><span class="lang-sep"> &middot; </span><span class="lang-mr">टीप: हा सिद्धांत वादग्रस्त आहे — टीकाकार (उदा., राजा राम मोहन रॉय यांची सविस्तर खंडन-मालिका) ऋतू-महिना वाचनांवर आणि 12,000 ईसापूर्वसाठी ग्रहालय-सॉफ्टवेअरच्या विश्वासार्हतेवर आक्षेप घेतात. हे संशोधन येथे सर्वात पद्धतशीर वैज्ञानिक प्रयत्न म्हणून सादर केले आहे, निश्चित एकमत म्हणून नव्हे.</span></li></ul>
+<p class="meta"><span class="bl-en lang-en">Sources: Nilesh Nilkanth Oak, 'The Historic Rama: Indian Civilization at the End of Pleistocene'; Nilesh Oak — 'Sugriva's Atlas: 14,000-Year-Old World Geography in Valmiki Ramayana' (talk); Raja Ram Mohan Roy — 10-part refutation series on the 12209 BCE dating (for the critical view)</span><span class="bl-mr lang-mr">स्रोत: Nilesh Nilkanth Oak, 'The Historic Rama: Indian Civilization at the End of Pleistocene'; Nilesh Oak — 'Sugriva's Atlas: 14,000-Year-Old World Geography in Valmiki Ramayana' (talk); Raja Ram Mohan Roy — 10-part refutation series on the 12209 BCE dating (for the critical view)</span></p>
+
+<h2 class="catch"><span class="bl-en lang-en">Dr. P. V. Vartak — archaeoastronomical dating</span><span class="bl-mr lang-mr">डॉ. पी. व्ही. वर्तक — पुरातत्त्व-खगोलशास्त्रीय कालनिश्चिती</span></h2>
+<p class="meta"><span class="bl-en lang-en">Rāma&#x27;s birth: 4 December 7323 BCE</span><span class="bl-mr lang-mr">रामजन्म: ४ डिसेंबर इ.स.पू. ७३२३</span></p>
+
+<div class="lang-en"><div class="trans-label">English</div><p>Dr. P. V. Vartak of Pune was the pioneer of astronomical dating of the epics. From Bālakāṇḍa 1.18.8–9 he took Vālmīki&#x27;s birth chart of Rāma — born on Chaitra Śuddha Navamī under Punarvasu nakṣatra, with five planets exalted: Sun in Meṣa, Mars exalted in Makara, Jupiter exalted in Karkaṭa, Venus exalted in Mīna, Saturn exalted in Tulā — and computed backwards from his Mahābhārata-war anchor (16 October 5561 BCE) to arrive at 4 December 7323 BCE. He then checked the sky described at Rāma&#x27;s exile (Ayodhyākāṇḍa) and other events against the same timeline. Oak&#x27;s work explicitly builds on Vartak&#x27;s foundation while pushing the date far deeper using precession evidence.</p></div><div class="lang-mr"><div class="trans-label">मराठी</div><p>पुण्याचे डॉ. प. वि. वर्तक हे महाकाव्यांच्या खगोलशास्त्रीय कालनिर्धारणाचे अग्रदूत होते. बालकांड 1.18.8–9 वरून त्यांनी वाल्मीकींनी दिलेली रामाची जन्मकुंडली घेतली — चैत्र शुद्ध नवमी, पुनर्वसू नक्षत्र यांवर जन्म, पाच ग्रह उच्चीचे: मेषेत सूर्य, मकरात उच्चीचा मंगळ, कर्काटात उच्चीचा गुरू, मीनात उच्चीचा शुक्र, तुळेत उच्चीचा शनी — आणि आपल्या महाभारत-युद्ध आधारबिंदूपासून (16 ऑक्टोबर 5561 ईसापूर्व) मागे गणना करून 4 डिसेंबर 7323 ईसापूर्व ही तारीख काढली. त्यानंतर त्यांनी रामाच्या वनवासाच्या (अयोध्याकांड) व इतर प्रसंगांच्या वेळी वर्णन केलेले आकाश त्याच कालरेषेशी तपासले. ओक यांचे कार्य वर्तकांच्या पायावरच उभे आहे, मात्र अयनचलन पुराव्याच्या आधारे तारीख खूप खोलवर नेते.</p></div>
+<ul class="themes"><li><span class="lang-en">Birth chart from Bālakāṇḍa 1.18: five exalted planets on Chaitra Śuddha Navamī, Punarvasu nakṣatra.</span><span class="lang-sep"> &middot; </span><span class="lang-mr">बालकांड 1.18 मधील जन्मकुंडली: चैत्र शुद्ध नवमी, पुनर्वसू नक्षत्र यांवर पाच उच्चीचे ग्रह.</span></li><li><span class="lang-en">Computed date: 4 December 7323 BCE; cross-checked against exile and war-time skies.</span><span class="lang-sep"> &middot; </span><span class="lang-mr">गणना केलेली तारीख: 4 डिसेंबर 7323 ईसापूर्व; वनवासकालीन व युद्धकालीन आकाशाशी पडताळणी.</span></li><li><span class="lang-en">Also dated the Mahābhārata war to 16 October 5561 BCE by the same method.</span><span class="lang-sep"> &middot; </span><span class="lang-mr">त्याच पद्धतीने महाभारत युद्धाची तारीख 16 ऑक्टोबर 5561 ईसापूर्व ठरवली.</span></li></ul>
+<p class="meta"><span class="bl-en lang-en">Sources: Dr. P. V. Vartak — 'Astronomical Dating of the Ramayan'; 'Scientific Dating of the Mahabharat War'</span><span class="bl-mr lang-mr">स्रोत: Dr. P. V. Vartak — 'Astronomical Dating of the Ramayan'; 'Scientific Dating of the Mahabharat War'</span></p>
+
+<h2 class="catch"><span class="bl-en lang-en">Pushkar Bhatnagar — software-based archaeoastronomy</span><span class="bl-mr lang-mr">पुष्कर भटनागर — संगणक-आधारित पुरातत्त्व-खगोलशास्त्र</span></h2>
+<p class="meta"><span class="bl-en lang-en">Rama&#x27;s birth: 10 January 5114 BCE</span><span class="bl-mr lang-mr">रामजन्म: १० जानेवारी इ.स.पू. ५११४</span></p>
+
+<div class="lang-en"><div class="trans-label">English</div><p>Pushkar Bhatnagar, an IRS officer, fed Vālmīki&#x27;s birth chart of Rāma (Bālakāṇḍa 1.18.8–9 — Chaitra Śukla Navamī, Punarvasu nakṣatra, five exalted planets) into &#x27;Planetarium Gold&#x27; software, which returned a match for noon on 10 January 5114 BCE, also falling on Chaitra Śukla Navamī. Published in &#x27;Dating the Era of Lord Ram&#x27; (Rupa &amp; Co.), his is the best-known software-computed alternative to Vartak&#x27;s hand-calculated date using the same textual anchor.</p></div><div class="lang-mr"><div class="trans-label">मराठी</div><p>भारतीय महसूल सेवेचे अधिकारी पुष्कर भटनागर यांनी वाल्मीकींनी दिलेली रामाची जन्मकुंडली (बालकांड 1.18.8–9 — चैत्र शुक्ल नवमी, पुनर्वसू नक्षत्र, पाच उच्चीचे ग्रह) &#x27;प्लॅनेटेरियम गोल्ड&#x27; सॉफ्टवेअरमध्ये टाकली, ज्याने 10 जानेवारी 5114 ईसापूर्व दुपारी जुळणी दिली — तीही चैत्र शुक्ल नवमीच होती. &#x27;डेटिंग द इरा ऑफ लॉर्ड राम&#x27; (रूपा अँड कंपनी) या ग्रंथात प्रकाशित, त्यांची तारीख वर्तकांच्या हातगणनेच्या तारखेला त्याच पाठ्य-आधारावरून सॉफ्टवेअरने काढलेला सर्वज्ञात पर्याय आहे.</p></div>
+<ul class="themes"><li><span class="lang-en">Same textual anchor as Vartak: the Bālakāṇḍa 1.18 birth chart.</span><span class="lang-sep"> &middot; </span><span class="lang-mr">वर्तकांसारखाच पाठ्य-आधार: बालकांड 1.18 मधील जन्मकुंडली.</span></li><li><span class="lang-en">Planetarium-software match: 10 January 5114 BCE, Chaitra Śukla Navamī.</span><span class="lang-sep"> &middot; </span><span class="lang-mr">ग्रहालय-सॉफ्टवेअर जुळणी: 10 जानेवारी 5114 ईसापूर्व, चैत्र शुक्ल नवमी.</span></li><li><span class="lang-en">Represents the computational-astronomy school of dating.</span><span class="lang-sep"> &middot; </span><span class="lang-mr">संगणकीय-खगोलशास्त्रीय कालनिर्धारण पंथाचे प्रतिनिधित्व.</span></li></ul>
+<p class="meta"><span class="bl-en lang-en">Sources: Pushkar Bhatnagar — 'Dating the Era of Lord Ram' (Rupa & Co.)</span><span class="bl-mr lang-mr">स्रोत: Pushkar Bhatnagar — 'Dating the Era of Lord Ram' (Rupa & Co.)</span></p>
+
+<h2 class="catch"><span class="bl-en lang-en">Traditional reckoning — Tretā Yuga</span><span class="bl-mr lang-mr">पारंपरिक गणना — त्रेतायुग</span></h2>
+<p class="meta"><span class="bl-en lang-en">~869,000 years ago (traditional yuga arithmetic); commonly cited as 14–20 lakh years ago</span><span class="bl-mr lang-mr">सुमारे ८,६९,००० वर्षांपूर्वी (पारंपरिक युगगणित); सामान्यतः १४–२० लाख वर्षांपूर्वी असे मानले जाते</span></p>
+
+<div class="lang-en"><div class="trans-label">English</div><p>Traditional Hindu chronology places the Rāmāyaṇa in the Tretā Yuga, the second of the four yugas. With Kali Yuga reckoned to have begun in 3102 BCE and yuga lengths in the ratio 4:3:2:1 (Kṛta 17,28,000; Tretā 12,96,000; Dvāpara 8,64,000; Kali 4,32,000 years), the Tretā Yuga ended roughly 869,000 years before the present. Vālmīki states in the epic itself that Rāma ruled Ayodhyā for 11,000 years. This is the faith-based traditional date, not an empirical one — but it is the oldest &#x27;dating&#x27; of the Rāmāyaṇa and the one embedded in living tradition.</p></div><div class="lang-mr"><div class="trans-label">मराठी</div><p>पारंपरिक हिंदू कालगणनेनुसार रामायण त्रेतायुगात घडले, जे चार युगांपैकी दुसरे आहे. कलियुग 3102 ईसापूर्वी सुरू झाले असे मानले जाते आणि युगांची लांबी 4:3:2:1 या गुणोत्तरात (कृत 17,28,000; त्रेता 12,96,000; द्वापर 8,64,000; कलि 4,32,000 वर्षे) असल्याने त्रेतायुग सध्यापासून सुमारे 8,69,000 वर्षांपूर्वी संपले. वाल्मीकी महाकाव्यातच सांगतात की रामाने अयोध्येत 11,000 वर्षे राज्य केले. ही श्रद्धेवर आधारित पारंपरिक तारीख आहे, प्रायोगिक नव्हे — पण रामायणाचे हे सर्वांत जुने &#x27;कालनिर्धारण&#x27; असून जिवंत परंपरेत रुजलेले आहे.</p></div>
+<ul class="themes"><li><span class="lang-en">Rāmāyaṇa belongs to Tretā Yuga per all traditional accounts.</span><span class="lang-sep"> &middot; </span><span class="lang-mr">सर्व पारंपरिक विवरणांनुसार रामायण त्रेतायुगातील आहे.</span></li><li><span class="lang-en">Yuga arithmetic: Tretā ended ~8.69 lakh years before Kali&#x27;s start in 3102 BCE.</span><span class="lang-sep"> &middot; </span><span class="lang-mr">युगगणित: 3102 ईसापूर्वी कलियुग सुरू होण्यापूर्वी ~8.69 लाख वर्षे त्रेतायुग संपले.</span></li><li><span class="lang-en">Vālmīki records Rāma&#x27;s 11,000-year reign (Yuddhakāṇḍa).</span><span class="lang-sep"> &middot; </span><span class="lang-mr">वाल्मीकी रामाच्या 11,000 वर्षांच्या राज्याची नोंद करतात (युद्धकांड).</span></li></ul>
+<p class="meta"><span class="bl-en lang-en">Sources: Bhāgavata Purāṇa — yuga durations; Vālmīki Rāmāyaṇa — references to Rāma's 11,000-year rule</span><span class="bl-mr lang-mr">स्रोत: Bhāgavata Purāṇa — yuga durations; Vālmīki Rāmāyaṇa — references to Rāma's 11,000-year rule</span></p>
+
+<h2 class="catch"><span class="bl-en lang-en">Āryabhaṭa and classical Indian astronomers</span><span class="bl-mr lang-mr">आर्यभट आणि प्राचीन भारतीय खगोलशास्त्रज्ञ</span></h2>
+<p class="meta"><span class="bl-en lang-en">Mahābhārata war ~3100 BCE (Āryabhaṭa); Rāmāyaṇa necessarily earlier</span><span class="bl-mr lang-mr">महाभारत युद्ध सुमारे इ.स.पू. ३१०० (आर्यभट); रामायण त्याहून आधीचे असणे अपरिहार्य</span></p>
+
+<div class="lang-en"><div class="trans-label">English</div><p>The 5th-century mathematician-astronomer Āryabhaṭa calculated the Mahābhārata war to about 3100 BCE from planetary positions recorded in that epic — a date echoed by later scholars such as C. V. Vaidya and Kota Venkatachalam (3101–3139 BCE). Since the Rāmāyaṇa&#x27;s events precede the Mahābhārata&#x27;s in traditional genealogy (Rāma&#x27;s line, the Ikṣvākus, long predate the Kurus), this classical Indian astronomy brackets the Rāmāyaṇa as older than ~3100 BCE without fixing its exact antiquity.</p></div><div class="lang-mr"><div class="trans-label">मराठी</div><p>5व्या शतकातील गणितज्ञ-खगोलशास्त्रज्ञ आर्यभट यांनी त्या महाकाव्यात नोंदवलेल्या ग्रहस्थितींवरून महाभारत युद्धाची तारीख सुमारे 3100 ईसापूर्व काढली — हीच तारीख नंतरच्या विद्वानांनी, उदा. चि. वि. वैद्य आणि कोटा वेंकटाचलम (3101–3139 ईसापूर्व), दुजोरा दिला. पारंपरिक वंशावळीत रामायणातील घटना महाभारतातील घटनांपूर्वीच्या असल्याने (रामाचा वंश, इक्ष्वाकू, कुरूंपेक्षा खूप आधीचे), हे शास्त्रीय भारतीय खगोलशास्त्र रामायणाला ~3100 ईसापूर्वपेक्षा प्राचीन ठरवते, पण नेमकी प्राचीनता निश्चित करत नाही.</p></div>
+<ul class="themes"><li><span class="lang-en">Āryabhaṭa: Mahābhārata war ≈ 3100 BCE from planetary data.</span><span class="lang-sep"> &middot; </span><span class="lang-mr">आर्यभट: ग्रहस्थिती-आधारे महाभारत युद्ध ≈ 3100 ईसापूर्व.</span></li><li><span class="lang-en">Later Indian scholars: 3101–3139 BCE for the same event.</span><span class="lang-sep"> &middot; </span><span class="lang-mr">नंतरचे भारतीय विद्वान: त्याच घटनेसाठी 3101–3139 ईसापूर्व.</span></li><li><span class="lang-en">Rāmāyaṇa placed earlier by genealogy, exact date unfixed.</span><span class="lang-sep"> &middot; </span><span class="lang-mr">वंशावळीने रामायण आधीचे; नेमकी तारीख अनिश्चित.</span></li></ul>
+<p class="meta"><span class="bl-en lang-en">Sources: Āryabhaṭīya — Kali Yuga epoch 3102 BCE; C. V. Vaidya; Kota Venkatachalam — Mahābhārata dating studies</span><span class="bl-mr lang-mr">स्रोत: Āryabhaṭīya — Kali Yuga epoch 3102 BCE; C. V. Vaidya; Kota Venkatachalam — Mahābhārata dating studies</span></p>
+
+<h2 class="catch"><span class="bl-en lang-en">Modern academic / textual dating</span><span class="bl-mr lang-mr">आधुनिक शैक्षणिक / पाठ-आधारित कालनिश्चिती</span></h2>
+<p class="meta"><span class="bl-en lang-en">Composition: ~5th–4th century BCE core (some scholars: 8th–6th century BCE); events: undetermined</span><span class="bl-mr lang-mr">रचना: मुख्य गाभा सुमारे इ.स.पू. ५वे–४थे शतक (काही विद्वान: इ.स.पू. ८वे–६वे शतक); घटनांचा काळ: अनिर्धारित</span></p>
+
+<div class="lang-en"><div class="trans-label">English</div><p>Mainstream historians and Indologists date the composition of the Vālmīki Rāmāyaṇa — as a written Sanskrit text — to roughly the 5th–4th centuries BCE for its core, with the Bālakāṇḍa and Uttarakāṇḍa widely regarded as later additions; some scholars push the oldest layers to the 8th–6th centuries BCE. This dates the text, not the events it describes: academic scholarship generally treats the historicity and date of Rāma himself as undetermined, distinguishing the epic&#x27;s literary formation from the astronomical dating attempts above.</p></div><div class="lang-mr"><div class="trans-label">मराठी</div><p>मुख्य प्रवाहातील इतिहासकार आणि भारतीयविद्या-तज्ज्ञ वाल्मीकी रामायणाच्या रचनेचे — लिखित संस्कृत ग्रंथ म्हणून — कालनिर्धारण त्याच्या गाभ्यासाठी सुमारे 5व्या–4थ्या शतक ईसापूर्व असे करतात; बालकांड व उत्तरकांड ही नंतरची भर मानली जाते; काही विद्वान सर्वांत जुने स्तर 8व्या–6व्या शतक ईसापूर्वपर्यंत नेतात. हे ग्रंथाचे कालनिर्धारण आहे, त्यात वर्णन केलेल्या घटनांचे नव्हे: शैक्षणिक संशोधन रामाची ऐतिहासिकता व तारीख सामान्यतः अनिर्णीत मानते आणि महाकाव्याच्या साहित्यिक घडणीला वरील खगोलशास्त्रीय कालनिर्धारण प्रयत्नांपासून वेगळे करते.</p></div>
+<ul class="themes"><li><span class="lang-en">Core text: ~5th–4th century BCE; Bāla and Uttara kāṇḍas considered later additions.</span><span class="lang-sep"> &middot; </span><span class="lang-mr">मूळ ग्रंथ: ~5वे–4थे शतक ईसापूर्व; बाल व उत्तर कांडे नंतरची भर मानली जातात.</span></li><li><span class="lang-en">Some scholars argue for 8th–6th century BCE origins of the oldest layers.</span><span class="lang-sep"> &middot; </span><span class="lang-mr">काही विद्वान सर्वांत जुन्या स्तरांचे मूळ 8व्या–6व्या शतक ईसापूर्वात मानतात.</span></li><li><span class="lang-en">Dates the poem&#x27;s composition, not the events — historicity left open.</span><span class="lang-sep"> &middot; </span><span class="lang-mr">काव्याच्या रचनेचे कालनिर्धारण, घटनांचे नव्हे — ऐतिहासिकता खुली ठेवली आहे.</span></li></ul>
+<p class="meta"><span class="bl-en lang-en">Sources: Standard Indological surveys of the epics (e.g., Brockington, Goldman translation introductions)</span><span class="bl-mr lang-mr">स्रोत: Standard Indological surveys of the epics (e.g., Brockington, Goldman translation introductions)</span></p>
+
+
+<div class="jayjay end deva">॥ श्रीरामजयम् ॥</div>
+<div class="footer"><span class="bl-en lang-en">Vālmīki Rāmāyaṇa Study &middot; a local library &mdash; works offline, no internet needed.</span><span class="bl-mr lang-mr">वाल्मीकि रामायण अभ्यास &middot; स्थानिक ग्रंथालय &mdash; ऑफलाइन चालते, इंटरनेट लागत नाही.</span></div>
+</div>
+
+<script>
+(function(){
+  var LANG_KEY = 'ramayana-lang';
+  function applyLang(l){
+    document.body.setAttribute('data-lang', l);
+    var btns = document.querySelectorAll('[data-setlang]');
+    for(var i = 0; i < btns.length; i++)
+      btns[i].classList.toggle('on', btns[i].getAttribute('data-setlang') === l);
+    try { localStorage.setItem(LANG_KEY, l); } catch(e) {}
+  }
+  var initLang = 'both';
+  try { initLang = localStorage.getItem(LANG_KEY) || 'both'; } catch(e) {}
+  applyLang(initLang);
+  document.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('[data-setlang]') : null;
+    if(b) applyLang(b.getAttribute('data-setlang'));
+  });
+})();
+</script>
+
+</body>
+</html>

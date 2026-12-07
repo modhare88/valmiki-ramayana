@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sarga 28 — Ayodhyākāṇḍa</title>
+<style>:root{
+  --paper:#faf6ee; --ink:#2b241c; --muted:#6f6355;
+  --accent:#9a3b1e; --accent-soft:#f5e7d2; --card:#fffdf8;
+  --border:#e5d9c3; --gold:#a8791f;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:Georgia,'Times New Roman','Noto Serif Devanagari','Tiro Devanagari Sanskrit',serif;
+  line-height:1.7;font-size:17px}
+.deva{font-family:'Tiro Devanagari Sanskrit','Noto Sans Devanagari','Noto Serif Devanagari','Kokila','Mangal',serif}
+.wrap{max-width:780px;margin:0 auto;padding:1.25rem 1.25rem 4rem}
+a{color:var(--accent)}
+.apphead{display:flex;align-items:center;justify-content:space-between;gap:.6rem;
+  padding:.9rem 0;border-bottom:1px solid var(--border);margin-bottom:1.2rem}
+.apphead a.brand{text-decoration:none;color:var(--ink);font-weight:bold;font-size:1.1rem}
+.apphead a.brand span{color:var(--accent)}
+.topbar{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;
+  font-size:.95rem;margin-bottom:.6rem}
+.topbar .crumb{color:var(--muted);text-decoration:none}
+.topbar .crumb:hover{color:var(--accent)}
+.topbar .here{font-weight:bold}
+.speaker{display:inline-block;background:var(--accent-soft);color:var(--accent);
+  border-radius:20px;padding:.25rem 1rem;font-size:.95rem;margin-bottom:.8rem}
+.verse-block{background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:1.75rem 1.5rem;text-align:center;margin:1.5rem 0;box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.verse-deva{font-size:1.65rem;line-height:2.1;color:var(--ink)}
+.verse-iast{font-style:italic;color:var(--muted);margin-top:.9rem;line-height:1.9}
+.verse-trans{margin-top:1rem;padding-top:1rem;border-top:1px dashed var(--border);
+  font-size:1.05rem;text-align:left}
+.verse-vigraha{margin-top:.9rem;padding:.8rem 1rem;background:#f7f1e3;border-radius:8px;text-align:left}
+.verse-vigraha .lbl{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:.3rem}
+.verse-vigraha .deva{font-size:1.15rem;line-height:2}
+.vig-iast{font-style:italic;color:var(--muted);font-size:.9rem;margin-top:.3rem}
+.trans-label{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:.2rem}
+.lang-mr{margin-top:.7rem}
+body[data-lang="en"] .lang-mr{display:none}
+body[data-lang="mr"] .lang-en{display:none}
+body[data-lang="en"] .lang-sep,body[data-lang="mr"] .lang-sep{display:none}
+h2 .lang-mr,h3 .lang-mr{font-weight:normal}
+.langset{display:flex;gap:.25rem;background:var(--accent-soft);border-radius:20px;padding:.2rem}
+.langset button{border:0;background:transparent;border-radius:14px;padding:.25rem .7rem;
+  font-size:.8rem;cursor:pointer;color:var(--muted);font-family:inherit}
+.langset button.on{background:var(--card);color:var(--accent);font-weight:bold;
+  box-shadow:0 1px 3px rgba(0,0,0,.12)}
+h1{font-size:1.9rem;margin:.4rem 0 .2rem}
+h2{font-size:1.3rem;color:var(--accent);margin:2.2rem 0 .8rem;
+  padding-bottom:.3rem;border-bottom:2px solid var(--accent-soft)}
+.meta{color:var(--muted);font-size:.95rem}
+.themes{margin:0 0 1rem;padding-left:1.2rem}
+.themes li{margin:.3rem 0}
+.word{background:var(--card);border:1px solid var(--border);border-radius:10px;
+  padding:1rem 1.1rem;margin:0 0 .9rem}
+.word-head{display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap}
+.word-deva{font-size:1.35rem;font-weight:bold;color:var(--accent)}
+.word-iast{font-style:italic;color:var(--muted)}
+.word-grammar{display:inline-block;font-size:.8rem;background:var(--accent-soft);
+  color:#7a4a12;border-radius:20px;padding:.1rem .7rem;margin:.5rem 0}
+.word-meaning{margin:.4rem 0}
+.word-form{font-size:.85rem;color:var(--muted);font-style:italic}
+.word-usage{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:.7rem .9rem;margin-top:.7rem}
+.word-usage .deva{font-size:1.1rem}
+.usage-iast{font-style:italic;color:var(--muted);font-size:.92rem}
+.usage-meaning{font-size:.95rem}
+.commentary{background:var(--card);border:1px solid var(--border);border-radius:10px;
+  padding:1rem 1.2rem;margin:0 0 .9rem}
+.commentary .src{font-weight:bold;color:var(--accent);font-size:.95rem;
+  text-transform:uppercase;letter-spacing:.04em}
+.ch-card{display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:1.4rem;margin:0 0 1rem;text-decoration:none;color:var(--ink);
+  box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.ch-card:hover{border-color:var(--accent)}
+.ch-card h3{margin:0 0 .2rem;font-size:1.4rem;color:var(--accent)}
+.ch-card .deva{font-size:1.2rem;color:var(--muted)}
+.verse-link{display:flex;gap:1rem;align-items:baseline;background:var(--card);
+  border:1px solid var(--border);border-radius:10px;padding:.9rem 1.1rem;
+  margin:0 0 .7rem;text-decoration:none;color:var(--ink)}
+.verse-link:hover{border-color:var(--accent)}
+.verse-num{font-weight:bold;color:var(--accent);min-width:5.5rem;flex-shrink:0}
+.verse-first{font-size:1.05rem}
+.pagenav{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:2.5rem}
+.pagenav a{display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:10px;padding:.8rem 1rem;text-decoration:none;color:var(--ink)}
+.pagenav a:hover{border-color:var(--accent)}
+.pagenav .lbl{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.pagenav .next{text-align:right}
+.footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);
+  color:var(--muted);font-size:.85rem;text-align:center}
+.catch{font-size:1.25rem;color:var(--accent);margin:2.2rem 0 .7rem;
+  padding-bottom:.25rem;border-bottom:2px solid var(--accent-soft)}
+.recnote{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:.7rem .9rem;margin:1rem 0;font-size:.95rem}
+@media (max-width:600px){ .verse-deva{font-size:1.35rem} h1{font-size:1.5rem} }
+@media print{ .apphead,.pagenav{display:none} }
+.jayjay{text-align:center;color:var(--accent);font-size:1.2rem;letter-spacing:.02em;margin:.2rem 0 1.1rem}
+.jayjay.end{margin:2rem 0 1rem}
+.goto{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin:.9rem 0 .4rem;font-size:.92rem;color:var(--muted)}
+.goto select,.goto input{font:inherit;font-size:.92rem;padding:.2rem .5rem;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--ink)}
+.goto input{width:4.5rem}.goto button{font:inherit;font-size:.88rem;border:0;border-radius:14px;padding:.25rem .9rem;background:var(--accent);color:#fff;cursor:pointer}
+body[data-lang="both"] .goto .bl-mr{display:inline;margin:0}body[data-lang="both"] .goto .bl-mr::before{content:" / ";opacity:.6}
+body[data-lang="both"] .verse-num .bl-mr,body[data-lang="both"] .meta .bl-mr{display:inline;margin-top:0}
+body[data-lang="both"] .verse-num .bl-mr::before,body[data-lang="both"] .meta .bl-mr::before{content:" / ";font-weight:normal;opacity:.6}
+body[data-lang="both"] .tag .bl-mr,body[data-lang="both"] .toc a .bl-mr{display:inline;margin:0}
+body[data-lang="both"] .tag .bl-mr::before,body[data-lang="both"] .toc a .bl-mr::before{content:" / ";opacity:.6}
+body[data-lang="both"] .verse-link{flex-wrap:wrap;row-gap:.3rem}body[data-lang="both"] .verse-link .verse-num{min-width:0}
+body[data-lang="both"] .verse-link>span:last-child{flex:1 1 16rem}
+/*CSS-POLISH-2*/body[data-lang="both"] .bl-mr{display:block;margin-top:.12em}/*CSS-BLOCK*/</style>
+</head>
+<body data-lang="both">
+<div class="wrap">
+<div class="apphead">
+  <a class="brand" href="../../index.html"><span>&#x0950;</span> <span class="lang-en">Vālmīki Rāmāyaṇa Study</span><span class="lang-sep"> &middot; </span><span class="lang-mr">वाल्मीकि रामायण अभ्यास</span></a>
+  <div class="langset" role="group" aria-label="Language">
+    <button type="button" data-setlang="en">EN</button><button type="button" data-setlang="both" class="on">EN + मराठी</button><button type="button" data-setlang="mr">मराठी</button>
+  </div>
+</div>
+<div class="jayjay deva">॥ श्रीरामजयम् ॥</div>
+
+<div class="topbar">
+  <a class="crumb" href="../../index.html"><span class="lang-en">Vālmīki Rāmāyaṇa</span><span class="lang-sep"> &middot; </span><span class="lang-mr">वाल्मीकि रामायण</span></a><span>&rsaquo;</span>
+  <a class="crumb" href="../index.html"><span class="lang-en">Ayodhyākāṇḍa</span><span class="lang-sep"> &middot; </span><span class="lang-mr">अयोध्याकाण्ड</span></a><span>&rsaquo;</span>
+  <span class="here"><span class="lang-en">Sarga 28</span><span class="lang-sep"> &middot; </span><span class="lang-mr">सर्ग 28</span></span>
+</div>
+<h1><span class="lang-en">Sarga 28: Rāma describes the hardships of forest life to dissuade Sītā</span><span class="lang-sep"> &middot; </span><span class="lang-mr">सर्ग 28: सीतेला परावृत्त करण्यासाठी राम वनजीवनाचे कष्ट वर्णन करतो</span></h1>
+<p class="meta"><span class="bl-en lang-en">Ayodhyākāṇḍa &middot; 26 verses</span><span class="bl-mr lang-mr">अयोध्याकाण्ड · 26 श्लोक</span></p>
+<div class="lang-en"><div class="trans-label">English</div><p>Rāma, knower and lover of dharma, reflecting on the forest&#x27;s difficulties, does not resolve to take Sītā. Having consoled the tear-eyed one, the righteous one speaks again to turn her back: nobly born, ever devoted to dharma, let her practise her own dharma here — that will delight his mind. Let her do as he tells: the forest has many faults — let her hear them. Let her give up the resolve to dwell in the forest; the dreary jungle is said to have many faults. From goodwill he speaks: he knows no happiness in the forest — ever only suffering. Lion-roars from mountain waterfalls are fearful to hear. Wild great beasts sporting fearlessly in deserted places attack on seeing one. Rivers with crocodiles and mud are hard to cross even for rutting elephants. Paths full of thorny creepers, echoing with wild fowl, waterless, most impassable. At night, exhausted, one sleeps on leaf-beds fallen on the ground. Day and night, senses controlled, one must be content with windfallen fruits. One must fast, bear matted locks, wear bark. Gods and ancestors must be worshipped duly, guests ever honoured. Three daily baths at fixed hours while wandering by rule. Flowers gathered by oneself offered on the altar per Vedic rite. Contentment with whatever little food. Extreme wind, darkness, constant hunger, great fears. Many fierce reptiles of many forms. Serpents dwelling in rivers, meandering like rivers, blocking paths. Moths, scorpions, insects, gnats with mosquitoes ever tormenting. Thorny trees, kuśa and kāśa, tangled branch-tops. Bodily afflictions and diverse fears. Anger and greed abandoned, mind on austerity, fearlessness before the fearful. Enough of going to the forest — it is not fit for her; on reflection he sees it most full of faults. But when the great Rāma had resolved not to take her, Sītā did not heed his word and, deeply grieved, spoke these words to Rāma.</p></div><div class="lang-mr"><div class="trans-label">मराठी</div><p>धर्मज्ञ आणि धर्मप्रेमी राम वनाच्या अडचणींचा विचार करून सीतेला नेण्याचा निश्चय करत नाही. अश्रुनयना तिचे सांत्वन करून धर्मात्मा तिला परतवण्यासाठी पुन्हा बोलतो: कुलीन जन्मलेली, नित्य धर्मनिष्ठ असलेली तिने आपलाच धर्म येथे पाळावा — त्याने त्याचे मन आनंदेल. त्याच्या सांगण्याप्रमाणे तिने करावे: वनात अनेक दोष आहेत — तिने ते ऐकावेत. वनात सुखाची त्याला कल्पनाही नाही — केवळ दुःखच दुःख आहे: पर्वतधबधब्यांतून येणाऱ्या सिंहगर्जना ऐकायला भयंकर; निर्जन स्थळी निर्भयपणे खेळणारे वन्य महापशू पाहताच हल्ला करतात; मगरी आणि चिखल असलेल्या नद्या मदोन्मत्त हत्तींनाही ओलांडणे कठीण; काटेरी वेलींनी भरलेले, वन्य पक्ष्यांच्या किलबिलाटाने घुमणारे, पाणीविरहित, अत्यंत दुर्गम मार्ग; रात्री थकून जमिनीवर पडलेल्या पानांच्या शय्येवर झोप; रात्रंदिवस इंद्रिये आवरून पडलेल्या फळांवर संतोष; उपवास, जटाभार, वल्कलवस्त्र; देव आणि पितरांची यथाविधी पूजा, अतिथींचा नित्य सत्कार; ठरलेल्या वेळी दिवसातून तीन स्नाने; स्वतः गोळा केलेली फुले वेदविधीने वेदीवर अर्पण; जे थोडे अन्न मिळेल त्यात संतोष; प्रचंड वारा, अंधार, नित्य भूक, महाभये; अनेक रूपांचे अनेक उग्र सरीसृप; नद्यांसारख्या वळणाऱ्या, मार्ग अडवणाऱ्या नद्यांतील साप; पतंग, विंचू, कीटक, डासांसह चिलटे नित्य छळणारी; काटेरी झाडे, कुश आणि काश, गुंतलेली फांद्यांची शिखरे; शारीरिक व्याधी आणि विविध भये; क्रोध आणि लोभ त्यागून तपावर मन, भयंकरापुढे निर्भयता. वनात जाणे पुरे — ते तिच्यासाठी योग्य नाही; विचारांती त्याला ते दोषांनी अत्यंत भरलेले दिसते. पण महात्मा रामाने तिला न नेण्याचा निश्चय केल्यावर सीतेने त्याचे वचन ऐकले नाही आणि अतिशय दुःखी होऊन रामाला हे शब्द बोलली.</p></div>
+<form class="goto" data-pat="verse-{k}.html" data-min="1" data-max="26"><span><span class="bl-en lang-en">Go to</span><span class="bl-mr lang-mr">येथे जा</span>:</span><label><span class="bl-en lang-en">verse</span><span class="bl-mr lang-mr">श्लोक</span> <input name="k" type="number" min="1" max="26" required></label><button type="submit"><span class="bl-en lang-en">Go</span><span class="bl-mr lang-mr">जा</span></button></form>
+<h2><span class="lang-en">Verses</span><span class="lang-mr"><br>श्लोक</span></h2>
+
+<a class="verse-link" href="verse-1.html">
+  <span class="verse-num">2.28.1</span>
+  <span><span class="deva verse-first">स एवं ब्रुवतीं सीतां धर्मज्ञो धर्मवत्सलः।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-2.html">
+  <span class="verse-num">2.28.2</span>
+  <span><span class="deva verse-first">सान्त्वयित्वा पुनस्तां तु बाष्पदूषितलोचनाम्।</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+<a class="verse-link" href="verse-3.html">
+  <span class="verse-num">2.28.3</span>
+  <span><span class="deva verse-first">सीते महाकुलीनाऽसि धर्मे च निरता सदा।</span> <span class="meta">· <span class="deva">रामः</span></span></span>
+</a>
+<a class="verse-link" href="verse-4.html">
+  <span class="verse-num">2.28.4</span>
+  <span><span class="deva verse-first">सीते यथा त्वां वक्ष्यामि तथा कार्यं त्वयाऽबले।</span> <span class="meta">· <span class="deva">रामः</span></span></span>
+</a>
+<a class="verse-link" href="verse-5.html">
+  <span class="verse-num">2.28.5</span>
+  <span><span class="deva verse-first">सीते विमुच्यतामेषा वनवासकृता मतिः।</span> <span class="meta">· <span class="deva">रामः</span></span></span>
+</a>
+<a class="verse-link" href="verse-6.html">
+  <span class="verse-num">2.28.6</span>
+  <span><span class="deva verse-first">हितबुद्ध्या खलु वचो मयैतदभिधीयते।</span> <span class="meta">· <span class="deva">रामः</span></span></span>
+</a>
+<a class="verse-link" href="verse-7.html">
+  <span class="verse-num">2.28.7</span>
+  <span><span class="deva verse-first">गिरिनिर्झरसम्भूता गिरिकन्दर वासिनाम्।</span> <span class="meta">· <span class="deva">रामः</span></span></span>
+</a>
+<a class="verse-link" href="verse-8.html">
+  <span class="verse-num">2.28.8</span>
+  <span><span class="deva verse-first">क्रीडमानाश्च विस्रब्धा मत्ता श्शून्ये महामृगाः।</span> <span class="meta">· <span class="deva">रामः</span></span></span>
+</a>
+<a class="verse-link" href="verse-9.html">
+  <span class="verse-num">2.28.9</span>
+  <span><span class="deva verse-first">सग्राहा स्सरितश्चैव पङ्कवत्यस्सु दुस्तराः।</span> <span class="meta">· <span class="deva">रामः</span></span></span>
+</a>
+<a class="verse-link" href="verse-10.html">
+  <span class="verse-num">2.28.10</span>
+  <span><span class="deva verse-first">लताकण्टकसङ्कीर्णाः कृकवाकूपनादिताः।</span> <span class="meta">· <span class="deva">रामः</span></span></span>
+</a>
+<a class="verse-link" href="verse-11.html">
+  <span class="verse-num">2.28.11</span>
+  <span><span class="deva verse-first">सुप्यते पर्णशय्यासु स्वयं भग्नासु भूतले।</span> <span class="meta">· <span class="deva">रामः</span></span></span>
+</a>
+<a class="verse-link" href="verse-12.html">
+  <span class="verse-num">2.28.12</span>
+  <span><span class="deva verse-first">अहोरात्रं च सन्तोषः कर्तव्यो नियतात्मना।</span> <span class="meta">· <span class="deva">रामः</span></span></span>
+</a>
+<a class="verse-link" href="verse-13.html">
+  <span class="verse-num">2.28.13</span>
+  <span><span class="deva verse-first">उपवासश्च कर्तव्यो यथा प्राणेन मैथिलि।</span> <span class="meta">· <span class="deva">रामः</span></span></span>
+</a>
+<a class="verse-link" href="verse-14.html">
+  <span class="verse-num">2.28.14</span>
+  <span><span class="deva verse-first">देवतानां पित्रूणां कर्तव्यं विधिपूर्वकम्।</span> <span class="meta">· <span class="deva">रामः</span></span></span>
+</a>
+<a class="verse-link" href="verse-15.html">
+  <span class="verse-num">2.28.15</span>
+  <span><span class="deva verse-first">कार्यस्त्रिरभिषेकश्च काले काले च नित्यशः।</span> <span class="meta">· <span class="deva">रामः</span></span></span>
+</a>
+<a class="verse-link" href="verse-16.html">
+  <span class="verse-num">2.28.16</span>
+  <span><span class="deva verse-first">उपहारश्च कर्तव्यः कुसुमै स्स्वयमाहृतैः।</span> <span class="meta">· <span class="deva">रामः</span></span></span>
+</a>
+<a class="verse-link" href="verse-17.html">
+  <span class="verse-num">2.28.17</span>
+  <span><span class="deva verse-first">यथालब्धेन कर्तव्यः सन्तोषस्तेन मैथिलि।</span> <span class="meta">· <span class="deva">रामः</span></span></span>
+</a>
+<a class="verse-link" href="verse-18.html">
+  <span class="verse-num">2.28.18</span>
+  <span><span class="deva verse-first">अतीव वातास्तिमिरं बुभुक्षा चात्र नित्यशः।</span> <span class="meta">· <span class="deva">रामः</span></span></span>
+</a>
+<a class="verse-link" href="verse-19.html">
+  <span class="verse-num">2.28.19</span>
+  <span><span class="deva verse-first">सरीसृपाश्च बहवो बहुरूपाश्च भामिनि।</span> <span class="meta">· <span class="deva">रामः</span></span></span>
+</a>
+<a class="verse-link" href="verse-20.html">
+  <span class="verse-num">2.28.20</span>
+  <span><span class="deva verse-first">नदी निलयना स्सर्पा नदीकुटिलगामिनः।</span> <span class="meta">· <span class="deva">रामः</span></span></span>
+</a>
+<a class="verse-link" href="verse-21.html">
+  <span class="verse-num">2.28.21</span>
+  <span><span class="deva verse-first">पतङ्गा वृश्चिकाः कीटा दंशाश्च मशकै स्सह।</span> <span class="meta">· <span class="deva">रामः</span></span></span>
+</a>
+<a class="verse-link" href="verse-22.html">
+  <span class="verse-num">2.28.22</span>
+  <span><span class="deva verse-first">द्रुमाः कण्टकिनश्चैव कुशाः काशाश्च भामिनि।</span> <span class="meta">· <span class="deva">रामः</span></span></span>
+</a>
+<a class="verse-link" href="verse-23.html">
+  <span class="verse-num">2.28.23</span>
+  <span><span class="deva verse-first">कायक्लेशाश्च बहवो भयानि विविधानि च।</span> <span class="meta">· <span class="deva">रामः</span></span></span>
+</a>
+<a class="verse-link" href="verse-24.html">
+  <span class="verse-num">2.28.24</span>
+  <span><span class="deva verse-first">क्रोधलोभौ विमोक्तव्यौ कर्तव्या तपसे मतिः।</span> <span class="meta">· <span class="deva">रामः</span></span></span>
+</a>
+<a class="verse-link" href="verse-25.html">
+  <span class="verse-num">2.28.25</span>
+  <span><span class="deva verse-first">तदलं ते वनं गत्वा क्षमं न हि वनं तव।</span> <span class="meta">· <span class="deva">रामः</span></span></span>
+</a>
+<a class="verse-link" href="verse-26.html">
+  <span class="verse-num">2.28.26</span>
+  <span><span class="deva verse-first">वनन्तु नेतुं न कृता मतिस्तदा</span> <span class="meta">· <span class="deva">वाल्मीकिः</span></span></span>
+</a>
+
+<div class="jayjay end deva">॥ श्रीरामजयम् ॥</div>
+<div class="footer"><span class="bl-en lang-en">Vālmīki Rāmāyaṇa Study &middot; a local library &mdash; works offline, no internet needed.</span><span class="bl-mr lang-mr">वाल्मीकि रामायण अभ्यास &middot; स्थानिक ग्रंथालय &mdash; ऑफलाइन चालते, इंटरनेट लागत नाही.</span></div>
+</div>
+
+<script>
+(function(){
+  var LANG_KEY = 'ramayana-lang';
+  function applyLang(l){
+    document.body.setAttribute('data-lang', l);
+    var btns = document.querySelectorAll('[data-setlang]');
+    for(var i = 0; i < btns.length; i++)
+      btns[i].classList.toggle('on', btns[i].getAttribute('data-setlang') === l);
+    try { localStorage.setItem(LANG_KEY, l); } catch(e) {}
+  }
+  var initLang = 'both';
+  try { initLang = localStorage.getItem(LANG_KEY) || 'both'; } catch(e) {}
+  applyLang(initLang);
+  document.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('[data-setlang]') : null;
+    if(b) applyLang(b.getAttribute('data-setlang'));
+  });
+})();
+</script>
+
+<script>(function(){document.querySelectorAll('form.goto').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();
+var k=parseInt(f.k.value,10),m=parseInt(f.getAttribute('data-max'),10),n=parseInt(f.getAttribute('data-min'),10)||1;
+if(!k||k<n||k>m){f.k.setCustomValidity(n+'–'+m);f.k.reportValidity();return;}f.k.setCustomValidity('');
+location.href=f.getAttribute('data-pat').replace('{k}',k);});});})();</script>
+</body>
+</html>
