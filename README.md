@@ -17,6 +17,6 @@ Sister library: [Tulasīdāsa's Rāmcharitmānas](https://github.com/modhare88/r
 ## Notes
 
 - Pure static HTML: open `index.html` locally, or use the site above.
-- Verse text follows the vulgate numbering (kāṇḍa.sarga.verse) used by the IIT Kanpur Vālmīki site and Sanskrit Wikisource. Three verses (2.114.26, 3.11.58, 3.20.23) are marked missing in that source and are left as placeholders rather than invented.
+- Verse text follows the vulgate numbering (kāṇḍa.sarga.verse) used by the IIT Kanpur Vālmīki site and Sanskrit Wikisource. Two verse numbers (2.114.26 and 3.11.58) are absent from that source and have no page, and 3.20.23 is marked missing there and is a placeholder; none were invented. The 23,200 figure counts the pages present, including that placeholder; the traditional round number is 24,000, and the Baroda critical edition has about 18,670.
 - Translations, grammar and commentary are the work of this library, written with AI assistance and not reviewed by a traditional scholar. They may contain errors; check anything important against the ācāryas' own works.
 - Released under the MIT License (see `LICENSE`): take it, use it, change it.
